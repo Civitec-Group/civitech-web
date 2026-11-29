@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://civitech.es/empresas/lavanderias/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -70,6 +70,12 @@
   <url>
     <loc>https://civitech.es/empresas/hoteles/</loc>
     <lastmod>2026-08-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/empresas/trasteros/</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

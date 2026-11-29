@@ -98,15 +98,15 @@ export class SeoService {
             },
             '/empresas': {
                 title: 'Domótica para empresas en Zaragoza · Civitec',
-                description: 'Domótica para negocios en Zaragoza: lavanderías, gimnasios, oficinas, clínicas. Control móvil, sin cuotas. Presupuesto gratis en 24h.',
+                description: 'Domótica para negocios en Zaragoza: lavanderías, trasteros, gimnasios, oficinas, clínicas. Control desde el móvil. Presupuesto gratis en 24h.',
                 keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras vigilancia sin cuotas, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
                 url: `${this.baseUrl}/empresas`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
             '/empresas/lavanderias': {
-                title: 'Domótica para lavanderías · Civitec Zaragoza',
-                description: 'Domótica para lavanderías en Zaragoza: control de secadoras, medición de consumos y aperturas remotas. Sin cuotas.',
-                keywords: 'domotica lavanderias zaragoza, control lavanderia, automatizacion lavanderia autoservicio, civitech empresas',
+                title: 'Domótica para Lavanderías Autoservicio en Zaragoza | Civitec Domótica',
+                description: 'Abre, cierra y vigila tu lavandería autoservicio desde el móvil: cámaras con aviso, luces y persianas por horario y consumo de cada máquina. En Zaragoza.',
+                keywords: 'domotica lavanderias zaragoza, lavanderia autoservicio zaragoza, control lavanderia, automatizacion lavanderia autoservicio, civitech empresas',
                 url: `${this.baseUrl}/empresas/lavanderias`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
@@ -129,6 +129,13 @@ export class SeoService {
                 description: 'Domótica para comercios en Zaragoza: control iluminación, escaparate programado, alarmas conectadas. Sin cuotas.',
                 keywords: 'domotica comercios zaragoza, tienda inteligente, automatizacion comercio, civitech empresas',
                 url: `${this.baseUrl}/empresas/comercio`,
+                image: `${this.baseUrl}/assets/images/usecase-business.png`
+            },
+            '/empresas/trasteros': {
+                title: 'Control de Acceso para Trasteros en Zaragoza | Civitec Domótica',
+                description: 'Control de acceso para trasteros en Zaragoza: PIN por inquilino que das y quitas en remoto, registro de entradas y cámaras con aviso. Mantenimiento incluido.',
+                keywords: 'control de acceso trasteros, trasteros zaragoza, acceso con pin trasteros, videovigilancia trasteros, civitech empresas',
+                url: `${this.baseUrl}/empresas/trasteros`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
             '/empresas/hoteles': {

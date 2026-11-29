@@ -78,7 +78,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                     '@type': 'Offer',
                     priceCurrency: 'EUR',
                     availability: 'https://schema.org/InStock',
-                    description: 'Presupuesto gratuito en 24 horas. Sin cuotas mensuales.'
+                    description: s.ofertaSchema || 'Presupuesto gratuito en 24 horas. Sin cuotas mensuales.'
                 }
             }, 'schema-service');
 
@@ -92,6 +92,20 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                     { '@type': 'ListItem', position: 3, name: s.nombre, item: `https://civitech.es/empresas/${slug}` }
                 ]
             }, 'schema-breadcrumb');
+
+            // JSON-LD: FAQPage del sector. Usa el MISMO id que el FAQPage genérico de index.html
+            // (schema-FAQPage) para sustituirlo en esta página: dos FAQPage en una página es un error para Google.
+            if (s.faqs?.length) {
+                this.seo.addStructuredData({
+                    '@context': 'https://schema.org',
+                    '@type': 'FAQPage',
+                    mainEntity: s.faqs.map(f => ({
+                        '@type': 'Question',
+                        name: f.pregunta,
+                        acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+                    }))
+                }, 'schema-FAQPage');
+            }
 
             // Vídeo(s) (solo públicos). Se resetea en cada cambio de slug.
             this.videoSchemaIds.forEach(id => this.seo.removeStructuredData(id));
@@ -123,6 +137,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {
         this.seo.removeStructuredData('schema-service');
         this.seo.removeStructuredData('schema-breadcrumb');
+        if (this.segmento?.faqs?.length) { this.seo.removeStructuredData('schema-FAQPage'); }
         this.videoSchemaIds.forEach(id => this.seo.removeStructuredData(id));
     }
 }

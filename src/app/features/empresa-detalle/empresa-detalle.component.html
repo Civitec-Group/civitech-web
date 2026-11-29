@@ -142,6 +142,32 @@
     </section>
 
     <!-- ===== CTA FINAL ===== -->
+    <!-- ===== CASO REAL ===== -->
+    <section class="section-white caso-real" *ngIf="segmento.caso">
+        <div class="container">
+            <a class="caso-real__link" [routerLink]="['/proyectos', segmento.caso.slug]">
+                <span class="caso-real__label">Caso real</span>
+                <span class="caso-real__titulo">{{ segmento.caso.titulo }}</span>
+                <span class="caso-real__ver">Ver el proyecto <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <section class="section-white faq-section" *ngIf="segmento.faqs?.length">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Preguntas frecuentes</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" *ngFor="let f of segmento.faqs">
+                    <summary>{{ f.pregunta }}</summary>
+                    <p>{{ f.respuesta }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <section class="section-cta">
         <div class="container" data-aos="fade-up">
             <div class="cta-inner">

@@ -23,6 +23,11 @@ export interface Beneficio {
     label: string;
 }
 
+export interface PreguntaFrecuente {
+    pregunta: string;
+    respuesta: string;
+}
+
 export interface EmpresaSegmento {
     slug: string;
     nombre: string;
@@ -37,6 +42,12 @@ export interface EmpresaSegmento {
     comoFunciona: PasoFuncionamiento[];
     beneficios: Beneficio[];
     seo: { title: string; description: string; keywords: string };
+    /** Preguntas frecuentes: se pintan antes del CTA y salen como FAQPage en el JSON-LD. */
+    faqs?: PreguntaFrecuente[];
+    /** Caso real publicado en /proyectos/<slug>, enlazado desde la página. */
+    caso?: { titulo: string; slug: string };
+    /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas. Sin cuotas mensuales.» */
+    ofertaSchema?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -46,13 +57,13 @@ export class EmpresaSegmentosService {
         {
             slug: 'lavanderias',
             nombre: 'Lavanderías',
-            seoTitle: 'Domótica para Lavanderías en Zaragoza',
+            seoTitle: 'Domótica para Lavanderías Autoservicio en Zaragoza',
             icon: 'fa-soap',
             colorClass: 'azul',
             heroSubtitulo: 'Gestiona tu lavandería desde el móvil. Sin desplazamientos. Sin sorpresas.',
             introParrafo: 'Las lavanderías son negocios con mucha autonomía pero también muchos problemas operativos: hay que estar presente para abrir y cerrar, las máquinas consumen aunque no haya nadie, y cualquier incidencia obliga a desplazarse. Con domótica cambia todo eso.',
             painPoints: [
-                { icon: 'fa-car', titulo: 'Desplazamientos innecesarios', desc: 'Abriries y cierres, incidencias con máquinas, revisiones... Si vives lejos, cada visita cuesta tiempo y dinero.' },
+                { icon: 'fa-car', titulo: 'Desplazamientos innecesarios', desc: 'Aperturas y cierres, incidencias con máquinas, revisiones... Si vives lejos, cada visita cuesta tiempo y dinero.' },
                 { icon: 'fa-bolt', titulo: 'Consumo aunque nadie esté', desc: 'Las máquinas en standby, la iluminación permanente y la calefacción mal gestionada disparan la factura.' },
                 { icon: 'fa-eye-slash', titulo: 'Sin visibilidad remota', desc: 'No sabes si hay clientes, si alguna máquina falla o si alguien accede fuera de horario.' }
             ],
@@ -71,15 +82,21 @@ export class EmpresaSegmentosService {
             ],
             beneficios: [
                 { numero: '0', label: 'Cuotas mensuales' },
-                { numero: '40%', label: 'Ahorro en factura típico' },
+                { numero: 'Móvil', label: 'Abres, cierras y miras las cámaras desde él' },
                 { numero: '1 día', label: 'Instalación completa' },
                 { numero: '24/7', label: 'Acceso y monitorización' }
             ],
             seo: {
-                title: 'Domótica Lavanderías Zaragoza | Control Remoto | Civitec Domótica',
-                description: 'Gestiona tu lavandería desde el móvil: apertura remota, cámaras sin cuotas y control de consumo por circuito. Instalación en 1 día. Sin cuotas mensuales.',
-                keywords: 'domótica lavanderías zaragoza, control remoto lavandería, apertura remota negocio, cámaras vigilancia lavandería, ahorro energético lavandería'
-            }
+                title: 'Domótica para Lavanderías Autoservicio en Zaragoza | Civitec Domótica',
+                description: 'Abre, cierra y vigila tu lavandería autoservicio desde el móvil: cámaras con aviso, luces y persianas por horario y consumo de cada máquina. En Zaragoza.',
+                keywords: 'domótica lavanderías zaragoza, lavandería autoservicio zaragoza, control remoto lavandería, apertura remota lavandería, cámaras vigilancia lavandería, consumo máquinas lavandería'
+            },
+            faqs: [
+                { pregunta: '¿Puedo abrir y cerrar la lavandería desde el móvil?', respuesta: 'Sí. La apertura, las luces y las persianas se programan por horario, y también las puedes mover a mano desde la app cuando lo necesites.' },
+                { pregunta: '¿Dónde se guardan las grabaciones de las cámaras?', respuesta: 'En un grabador dentro del propio local. Las ves en directo y repasas lo grabado desde el móvil.' },
+                { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos en la visita: organizamos la instalación para que afecte lo menos posible a tu horario.' }
+            ],
+            caso: { titulo: 'Lavandería Autowash', slug: 'lavanderia-autowash' }
         },
         {
             slug: 'hosteleria',
@@ -346,6 +363,51 @@ export class EmpresaSegmentosService {
                 description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real, cero cuotas de mantenimiento. Ahorro de hasta 8.500€/año en un hotel de 30 habitaciones.',
                 keywords: 'domótica hoteles zaragoza, control temperatura habitación hotel, monitorización consumo hotel, ahorro energético hotel, gestión hotel inteligente zaragoza, válvula termostata hotel, climatización hotel por zonas'
             }
+        },
+        {
+            slug: 'trasteros',
+            nombre: 'Trasteros',
+            seoTitle: 'Control de Acceso y Vigilancia para Trasteros en Zaragoza',
+            icon: 'fa-warehouse',
+            colorClass: 'azul',
+            heroSubtitulo: 'Tus inquilinos entran con su PIN a cualquier hora. Tú das y quitas accesos desde el móvil, sin ir.',
+            introParrafo: 'Un centro de trasteros funciona sin nadie dentro, pero alguien tiene que entregar llaves, saber quién entra y actuar cuando un inquilino deja de pagar. Con un control de acceso conectado, cada inquilino tiene su PIN, todo queda registrado y las cámaras avisan si pasa algo. Ya lo estamos instalando en un centro de trasteros de Zaragoza.',
+            painPoints: [
+                { icon: 'fa-key', titulo: 'Llaves y códigos sin control', desc: 'Entregar llaves, cambiar cilindros cuando alguien se va, códigos compartidos que acaban en manos de cualquiera.' },
+                { icon: 'fa-user-clock', titulo: 'No sabes quién entra ni cuándo', desc: 'Sin registro, si falta algo o hay un problema no hay forma de saber qué pasó ni a qué hora.' },
+                { icon: 'fa-ban', titulo: 'Cortar un acceso obliga a ir', desc: 'Cuando un inquilino deja de pagar o termina el contrato, hay que desplazarse para impedirle la entrada.' }
+            ],
+            solucionIntro: 'Instalamos un teclado de acceso con un PIN para cada inquilino, cámaras que avisan y luces que se encienden solas al entrar. Lo gestionas desde el móvil, y nosotros lo vigilamos y lo mantenemos con una cuota mensual.',
+            dispositivos: [
+                { icon: 'fa-keyboard', nombre: 'Teclado de acceso con PIN', desc: 'Cada inquilino tiene su código. Lo das de alta o de baja en remoto, sin tocar cerraduras ni hacer copias de llaves.' },
+                { icon: 'fa-list-check', nombre: 'Registro de entradas', desc: 'Cada apertura queda apuntada: quién ha entrado y a qué hora.' },
+                { icon: 'fa-video', nombre: 'Cámaras con aviso', desc: 'Graban la entrada y los pasillos, y te avisan si hay movimiento fuera del horario que tú marques.' },
+                { icon: 'fa-lightbulb', nombre: 'Luces por presencia', desc: 'Se encienden al entrar y se apagan solas. Nadie se deja encendida la luz del pasillo.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Visitamos el centro', desc: 'Vemos las puertas, los pasillos y dónde va cada cámara, y te decimos qué hace falta antes de empezar.' },
+                { paso: 2, titulo: 'Instalamos y damos de alta a tus inquilinos', desc: 'Cada inquilino recibe su PIN. Tú decides a qué horas puede entrar cada uno.' },
+                { paso: 3, titulo: 'Lo gestionas desde el móvil', desc: 'Das y quitas accesos, ves quién ha entrado y miras las cámaras desde cualquier sitio.' },
+                { paso: 4, titulo: 'Nosotros lo vigilamos', desc: 'Si el teclado o una cámara dejan de responder, nos avisa nuestro sistema de vigilancia y nos ponemos a arreglarlo.' }
+            ],
+            beneficios: [
+                { numero: 'PIN', label: 'Uno por inquilino, se da y se quita en remoto' },
+                { numero: '24 h', label: 'Acceso sin nadie en el local' },
+                { numero: 'Aviso', label: 'Si alguien entra fuera de horario' },
+                { numero: 'Cuota', label: 'Vigilancia y mantenimiento incluidos' }
+            ],
+            seo: {
+                title: 'Control de Acceso para Trasteros en Zaragoza | Civitec Domótica',
+                description: 'Control de acceso para trasteros en Zaragoza: PIN por inquilino que das y quitas en remoto, registro de entradas y cámaras con aviso. Mantenimiento incluido.',
+                keywords: 'control de acceso trasteros, trasteros zaragoza, acceso con pin trasteros, videovigilancia trasteros, trasteros sin personal, automatizar trasteros'
+            },
+            faqs: [
+                { pregunta: '¿Hace falta cambiar la cerradura de la puerta?', respuesta: 'Depende de la puerta. En la visita vemos si la cerradura actual sirve o hace falta una eléctrica, y te lo decimos antes de empezar.' },
+                { pregunta: '¿Puedo quitarle el acceso a un inquilino desde casa?', respuesta: 'Sí. Su PIN se da de baja desde el móvil y deja de abrir.' },
+                { pregunta: '¿Qué pasa si se va internet?', respuesta: 'El teclado guarda los PIN y sigue abriendo sin internet. Lo que no puedes hacer hasta que vuelva es dar o quitar accesos en remoto.' },
+                { pregunta: '¿Qué incluye la cuota mensual?', respuesta: 'La vigilancia del sistema, el mantenimiento, las actualizaciones y el soporte cuando lo necesitas. Te la detallamos en el presupuesto.' }
+            ],
+            ofertaSchema: 'Presupuesto gratuito. Instalación más cuota mensual de vigilancia y mantenimiento.'
         }
     ];
 
