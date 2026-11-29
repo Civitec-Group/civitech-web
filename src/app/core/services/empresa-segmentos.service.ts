@@ -70,20 +70,20 @@ export class EmpresaSegmentosService {
             solucionIntro: 'Instalamos un sistema que te permite controlar todo desde el móvil: apertura remota, medición de consumo y videovigilancia sin cuotas. Tú decides cuándo abrir.',
             dispositivos: [
                 { icon: 'fa-plug', nombre: 'Shelly Pro', desc: 'Relé inteligente para encender/apagar circuitos de máquinas y luces remotamente. Mide el consumo real en tiempo real.' },
-                { icon: 'fa-video', nombre: 'Cámaras con IA (Frigate)', desc: 'Detectan personas vs. movimiento irrelevante. Grabación local, sin cloud, sin cuotas. Alerta al móvil en segundos.' },
+                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Distinguen personas de movimientos sin importancia. Grabación local, sin cloud, sin cuotas. Alerta al móvil en segundos.' },
                 { icon: 'fa-door-open', nombre: 'Cerradura inteligente', desc: 'Abre y cierra el local desde cualquier lugar. Puedes programar horarios automáticos o abrir puntualmente.' },
                 { icon: 'fa-mobile-screen', nombre: 'App de control central', desc: 'Un panel desde el que ver cámaras, gestionar el acceso y consultar el consumo. Sin suscripción.' }
             ],
             comoFunciona: [
-                { paso: 1, titulo: 'Instalación en un día', desc: 'Visitamos el local, instalamos los dispositivos sin obras, integramos todo en la plataforma de control.' },
+                { paso: 1, titulo: 'Instalación sin obras', desc: 'Visitamos el local, instalamos los dispositivos sin obras, integramos todo en la plataforma de control.' },
                 { paso: 2, titulo: 'Configuras tus horarios', desc: 'Decides a qué hora se encienden las luces, cuándo se activa la cerradura, qué circuitos se apagan a las 22h.' },
                 { paso: 3, titulo: 'Gestionas desde el móvil', desc: 'Desde cualquier lugar, ves si hay alguien en el local, abres si un cliente te llama, recibes alertas si algo falla.' },
-                { paso: 4, titulo: 'Ahorras desde el primer mes', desc: 'Al eliminar el standby innecesario y los desplazamientos, la factura cae notablemente desde el primer mes.' }
+                { paso: 4, titulo: 'Gastas menos', desc: 'Lo que no se usa se apaga solo y ya no tienes que ir al local para abrir o mirar qué pasa.' }
             ],
             beneficios: [
                 { numero: '0', label: 'Cuotas mensuales' },
                 { numero: 'Móvil', label: 'Abres, cierras y miras las cámaras desde él' },
-                { numero: '1 día', label: 'Instalación completa' },
+                { numero: 'Sin obras', label: 'Instalación en el local' },
                 { numero: '24/7', label: 'Acceso y monitorización' }
             ],
             seo: {
@@ -94,7 +94,8 @@ export class EmpresaSegmentosService {
             faqs: [
                 { pregunta: '¿Puedo abrir y cerrar la lavandería desde el móvil?', respuesta: 'Sí. La apertura, las luces y las persianas se programan por horario, y también las puedes mover a mano desde la app cuando lo necesites.' },
                 { pregunta: '¿Dónde se guardan las grabaciones de las cámaras?', respuesta: 'En un grabador dentro del propio local. Las ves en directo y repasas lo grabado desde el móvil.' },
-                { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos en la visita: organizamos la instalación para que afecte lo menos posible a tu horario.' }
+                { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos en la visita: organizamos la instalación para que afecte lo menos posible a tu horario.' },
+                { pregunta: '¿Podéis poner taquillas inteligentes para dejar y recoger la ropa?', respuesta: 'Sí, como proyecto a medida: taquillas con cerradura electrónica y código, controladas desde el mismo sistema que el resto de la lavandería. Lo estudiamos contigo en la visita.' }
             ],
             caso: { titulo: 'Lavandería Autowash', slug: 'lavanderia-autowash' }
         },
@@ -115,7 +116,7 @@ export class EmpresaSegmentosService {
             dispositivos: [
                 { icon: 'fa-sun', nombre: 'Iluminación inteligente', desc: 'Escenas programadas por momento: apertura tranquila, servicio animado, cierre tenue. Philips Hue o Shelly según la instalación.' },
                 { icon: 'fa-temperature-half', nombre: 'Termostato inteligente', desc: 'Se apaga automáticamente al cierre y se pre-calienta antes de abrir. Nunca climatizas de más.' },
-                { icon: 'fa-video', nombre: 'Cámaras IA Frigate', desc: 'Vigilancia interior y exterior con detección de personas. Grabación local, 0€ de cuota, alertas instantáneas.' },
+                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Vigilancia interior y exterior con detección de personas. Grabación local, 0€ de cuota, alertas instantáneas.' },
                 { icon: 'fa-mobile-screen', nombre: 'Panel de control único', desc: 'Enciendes todo con un tap al abrir y lo apagas todo al cerrar. O lo automatizas por completo.' }
             ],
             comoFunciona: [
@@ -125,10 +126,10 @@ export class EmpresaSegmentosService {
                 { paso: 4, titulo: 'Recibes alertas si algo falla', desc: 'Si hay movimiento fuera de horario o un dispositivo da error, te avisamos al instante.' }
             ],
             beneficios: [
-                { numero: '35%', label: 'Ahorro en climatización' },
+                { numero: 'Auto', label: 'Clima según el horario real' },
                 { numero: '0 €', label: 'Cuotas de vigilancia' },
                 { numero: '3', label: 'Escenas de luz configurables' },
-                { numero: '1 día', label: 'Instalación sin cerrar' }
+                { numero: 'Sin cerrar', label: 'Instalamos con el local abierto' }
             ],
             seo: {
                 title: 'Domótica para Bares y Restaurantes Zaragoza | Civitec Domótica',
@@ -165,7 +166,7 @@ export class EmpresaSegmentosService {
             beneficios: [
                 { numero: '0', label: 'Llaves físicas' },
                 { numero: '24h', label: 'Check-in autónomo' },
-                { numero: '30%', label: 'Ahorro entre estancias' },
+                { numero: 'Auto', label: 'Todo apagado entre estancias' },
                 { numero: '0€', label: 'Cuotas mensuales' }
             ],
             seo: {
@@ -202,7 +203,7 @@ export class EmpresaSegmentosService {
             ],
             beneficios: [
                 { numero: '24/7', label: 'Acceso sin recepcionista' },
-                { numero: '40%', label: 'Ahorro en climatización' },
+                { numero: 'Por zonas', label: 'Climatización según el uso' },
                 { numero: '0', label: 'Cuotas mensuales' },
                 { numero: '100%', label: 'Trazabilidad de accesos' }
             ],
@@ -228,7 +229,7 @@ export class EmpresaSegmentosService {
             solucionIntro: 'Implementamos acceso por zona con tarjeta NFC, grabación local de cámaras (sin cloud, sin cuotas) y termostatos independientes por sala.',
             dispositivos: [
                 { icon: 'fa-shield-halved', nombre: 'Control de acceso NFC por zona', desc: 'Cada puerta tiene su lector. El personal solo accede a las zonas asignadas. Registro completo de movimientos.' },
-                { icon: 'fa-video', nombre: 'Cámaras Frigate (grabación local)', desc: 'Todo el vídeo se almacena en tu servidor local. Sin cloud, sin cuotas, sin datos fuera de la clínica.' },
+                { icon: 'fa-video', nombre: 'Cámaras con grabación local', desc: 'Todo el vídeo se almacena en tu servidor local. Sin cloud, sin cuotas, sin datos fuera de la clínica.' },
                 { icon: 'fa-temperature-half', nombre: 'Termostatos by room', desc: 'Consulta 1, Consulta 2, sala de espera: cada espacio con su temperatura, programada por horario de uso.' },
                 { icon: 'fa-tablet-screen-button', nombre: 'Panel de gestión', desc: 'El director médico o responsable ve en tiempo real qué puertas están abiertas y qué temperaturas hay.' }
             ],
@@ -277,7 +278,7 @@ export class EmpresaSegmentosService {
                 { paso: 4, titulo: 'Control desde dirección', desc: 'El responsable ve en el móvil consumo, accesos y puede abrir/cerrar puertas a distancia.' }
             ],
             beneficios: [
-                { numero: '40%', label: 'Reducción en factura eléctrica' },
+                { numero: 'Móvil', label: 'La oficina, controlada desde el móvil' },
                 { numero: '0', label: 'Llaves físicas' },
                 { numero: 'Auto', label: 'Apagado al salir la oficina' },
                 { numero: '100%', label: 'Trazabilidad de accesos' }
@@ -301,23 +302,23 @@ export class EmpresaSegmentosService {
                 { icon: 'fa-moon', titulo: 'Consumo nocturno innecesario', desc: 'Escaparates, refrigeración comercial mal gestionada, iluminación de fondo encendida toda la noche.' },
                 { icon: 'fa-triangle-exclamation', titulo: 'Falsas alarmas constantes', desc: 'Los sistemas tradicionales disparan la alarma por gatos, coches pasando o cambios de luz. Nadie los toma en serio.' }
             ],
-            solucionIntro: 'Instalamos un sistema de seguridad con IA que distingue personas reales, apagado automático nocturno y apertura programada. Sin cuotas, sin falsas alarmas.',
+            solucionIntro: 'Instalamos un sistema de seguridad con IA que distingue personas reales, apagado automático nocturno y apertura programada. Sin cuotas y con menos falsas alarmas.',
             dispositivos: [
-                { icon: 'fa-video', nombre: 'Cámaras IA Frigate', desc: 'Detectan personas específicamente, ignorando coches, animales y cambios de luz. 0 falsas alarmas. Alerta real al móvil.' },
+                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Detectan personas e ignoran coches, animales y cambios de luz, así que hay muchas menos falsas alarmas. Alerta al móvil.' },
                 { icon: 'fa-shield-halved', nombre: 'Alarma perimetral local', desc: 'Sensores en puertas y ventanas conectados al sistema. Grabación de todo evento. Sin dependencia de central externa.' },
                 { icon: 'fa-plug', nombre: 'Shelly para circuitos nocturnos', desc: 'Al cierre, corta automáticamente iluminación interior, rótulos y cualquier circuito no esencial.' },
-                { icon: 'fa-mobile-screen', nombre: 'Alertas instantáneas', desc: 'Si Frigate detecta una persona en el local fuera de horario, recibes notificación con clip de vídeo en segundos.' }
+                { icon: 'fa-mobile-screen', nombre: 'Alertas instantáneas', desc: 'Si la cámara detecta una persona en el local fuera de horario, recibes notificación con clip de vídeo en segundos.' }
             ],
             comoFunciona: [
                 { paso: 1, titulo: 'Mapeamos el local', desc: 'Identificamos puntos de acceso, zonas de mayor riesgo y circuitos que deben apagarse al cierre.' },
                 { paso: 2, titulo: 'Instalamos sin cerrar', desc: 'La instalación es rápida y no requiere que el comercio cierre. Trabajamos en horas de menor afluencia.' },
                 { paso: 3, titulo: 'Defines el horario de protección', desc: 'A partir de X hora, el sistema activa la alarma y monitoriza. Las cámaras solo alertan fuera de horario comercial.' },
-                { paso: 4, titulo: 'Olvídares de la alarma', desc: 'El sistema funciona solo. Tú recibes alerta solo si hay un evento real. Sin falsas alarmas, sin cuotas.' }
+                { paso: 4, titulo: 'Olvídate de la alarma', desc: 'El sistema funciona solo y te avisa cuando detecta a una persona, no por cualquier movimiento. Sin cuotas.' }
             ],
             beneficios: [
                 { numero: '0 €', label: 'Cuotas de alarma al mes' },
-                { numero: '0', label: 'Falsas alarmas con IA' },
-                { numero: '30%', label: 'Ahorro energético nocturno' },
+                { numero: 'IA', label: 'Distingue personas de coches y animales' },
+                { numero: 'Auto', label: 'Apagado total al cerrar' },
                 { numero: '3 años', label: 'Garantía completa' }
             ],
             seo: {
@@ -333,7 +334,7 @@ export class EmpresaSegmentosService {
             icon: 'fa-bed',
             colorClass: 'morado',
             heroSubtitulo: 'Control de temperatura por habitación, monitorización de consumo real y cero cuotas mensuales.',
-            introParrafo: 'Un hotel de 30 habitaciones puede desperdiciar hasta 8.500€ al año en climatización: huéspedes que dejan la ventana abierta con el AC al máximo, habitaciones vacías climatizando, sin visibilidad del consumo real por zona. Con nuestros sistemas instalados por Civitec Domótica, cada habitación tiene control independiente y el gestor ve en tiempo real dónde se va la energía.',
+            introParrafo: 'En un hotel, buena parte de la climatización se pierde: huéspedes que dejan la ventana abierta con el aire al máximo, habitaciones vacías climatizando y ninguna visibilidad del consumo real por zona. Con nuestros sistemas instalados por Civitec Domótica, cada habitación tiene control independiente y el gestor ve en tiempo real dónde se va la energía.',
             painPoints: [
                 { icon: 'fa-temperature-arrow-up', titulo: 'Consumo incontrolado por habitación', desc: 'Sin TRV individual, el sistema climatiza igual una habitación ocupada que una vacía, o una con la ventana abierta. No hay manera de detectarlo ni corregirlo.' },
                 { icon: 'fa-eye-slash', titulo: 'Sin visibilidad de eficiencia', desc: 'El gestor del hotel recibe una factura eléctrica global. No sabe qué planta, qué zona o qué habitación consume más. Imposible tomar decisiones de mejora.' },
@@ -350,17 +351,17 @@ export class EmpresaSegmentosService {
                 { paso: 1, titulo: 'Auditoría inicial del hotel', desc: 'Analizamos la instalación existente, el número de habitaciones, el sistema de climatización actual (fancoil, radiadores, splits) y diseñamos la solución óptima para el hotel.' },
                 { paso: 2, titulo: 'Instalación por fases, sin cerrar el hotel', desc: 'Instalamos habitación a habitación o planta a planta. El hotel no interrumpe su actividad. Cada válvula inteligente se instala en 15-20 minutos por habitación.' },
                 { paso: 3, titulo: 'Configuración del panel centralizado', desc: 'Programamos las temperaturas por tipo de habitación, horarios de limpieza, gestión de check-in/check-out y alertas de consumo anómalo.' },
-                { paso: 4, titulo: 'Ahorro desde el primer mes', desc: 'Con presencia detectada y ventanas monitorizadas, el consumo HVAC cae entre un 35-45%. En un hotel de 30 habitaciones, el retorno de inversión típico es en 18-24 meses.' }
+                { paso: 4, titulo: 'Gastas solo lo que se usa', desc: 'Con la presencia detectada y las ventanas vigiladas, el clima solo trabaja cuando hace falta, y ves el consumo real de cada zona.' }
             ],
             beneficios: [
-                { numero: '~8.500€', label: 'Ahorro anual estimado en hotel de 30 hab.' },
+                { numero: 'Real', label: 'Consumo medido por zona' },
                 { numero: '0 €', label: 'Contrato de mantenimiento anual' },
                 { numero: 'Por hab.', label: 'Control de temperatura individual' },
-                { numero: '18-24m', label: 'Retorno típico de inversión' }
+                { numero: 'Ventana', label: 'El clima se apaga si se abre' }
             ],
             seo: {
                 title: 'Domótica para Hoteles Zaragoza | Control por Habitación | Civitec Domótica',
-                description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real, cero cuotas de mantenimiento. Ahorro de hasta 8.500€/año en un hotel de 30 habitaciones.',
+                description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real y cero cuotas de mantenimiento.',
                 keywords: 'domótica hoteles zaragoza, control temperatura habitación hotel, monitorización consumo hotel, ahorro energético hotel, gestión hotel inteligente zaragoza, válvula termostata hotel, climatización hotel por zonas'
             }
         },
