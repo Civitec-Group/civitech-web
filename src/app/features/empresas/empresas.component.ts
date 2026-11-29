@@ -17,12 +17,12 @@ export class EmpresasComponent implements OnInit {
             icon: 'fa-shield-halved',
             nombre: 'Pack Seguridad Pro',
             tag: 'Protección total',
-            descripcion: 'Para negocios que necesitan vigilancia y control de acceso sin pagar mensualidades.',
+            descripcion: 'Para negocios que necesitan vigilancia y control de acceso, con la grabación en su propio local.',
             incluye: [
                 'Cámaras con IA (detección de personas)',
                 'Control de acceso digital (tarjeta / PIN / app)',
                 'Alarma perimetral integrada',
-                'Grabación local, sin cloud ni cuotas',
+                'Grabación en tu local, sin depender de la nube',
                 'Alertas al móvil en tiempo real'
             ],
             precio: 'Desde 1.500 €',
@@ -78,9 +78,9 @@ export class EmpresasComponent implements OnInit {
         this.segmentos = this.segmentosService.getAll();
 
         this.seo.updateSeo({
-            title: 'Domótica para Empresas en Zaragoza | Sin Cuotas | Civitec Domótica',
-            description: 'Domótica profesional para negocios en Zaragoza: lavanderías, hostelería, oficinas, apartamentos turísticos, gimnasios, clínicas y comercios. Control total desde el móvil. Sin cuotas. Presupuesto gratis en 24h.',
-            keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras vigilancia sin cuotas, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
+            title: 'Domótica para Empresas en Zaragoza | Sin Obras | Civitec Domótica',
+            description: 'Domótica profesional para negocios en Zaragoza: lavanderías, hostelería, oficinas, apartamentos turísticos, gimnasios, clínicas y comercios. Control total desde el móvil. Presupuesto gratis en 24h.',
+            keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras con grabación local, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
             url: 'https://civitech.es/empresas'
         });
     }

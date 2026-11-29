@@ -15,7 +15,7 @@ export class DomoticaInformacionComponent {
   ) {
     this.seoService.updateSeo({
       title: 'Qué es la Domótica | Hogar Inteligente en Zaragoza | Civitec Domótica',
-      description: 'Descubre qué es la domótica y cómo convertir tu casa en un hogar inteligente en Zaragoza: luces, persianas, climatización, seguridad y ahorro de energía desde el móvil. Sin cuotas.',
+      description: 'Descubre qué es la domótica y cómo convertir tu casa en un hogar inteligente en Zaragoza: luces, persianas, climatización, seguridad y ahorro de energía desde el móvil.',
       keywords: 'qué es la domótica, hogar inteligente zaragoza, casa inteligente, domótica para el hogar, automatización vivienda zaragoza',
       url: 'https://civitech.es/domotica-informacion'
     });

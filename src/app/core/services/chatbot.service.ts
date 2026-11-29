@@ -63,7 +63,7 @@ export class ChatbotService {
             type: 'options',
             options: [
                 { label: '☀️ Ahorro energético', value: 'Me interesa el ahorro energético y gestión solar' },
-                { label: '🛡️ Seguridad', value: 'Quiero saber sobre seguridad inteligente sin cuotas' },
+                { label: '🛡️ Seguridad', value: 'Quiero saber sobre seguridad inteligente y cámaras con grabación local' },
                 { label: '🛋️ Confort y automatización', value: 'Me interesa automatizar el confort de mi hogar' },
                 { label: '💬 Tengo una pregunta', value: 'Tengo una pregunta sobre domótica' }
             ]
@@ -153,10 +153,10 @@ export class ChatbotService {
             return { text: 'La gestión solar es nuestro punto fuerte. ☀️ Con nuestro sistema de automatización y el hardware adecuado conseguimos que los excedentes fotovoltaicos carguen el coche, calienten el agua o enfríen la casa según prioridades. ¿Tienes ya instalación solar?', isUser: false, timestamp: new Date(), type: 'text' };
         }
         if (lower.includes('seguridad') || lower.includes('camara') || lower.includes('alarma')) {
-            return { text: 'Sin cuotas y sin nube externa. 🛡️ Usamos Frigate (IA local) para distinguir personas, coches o animales. Notificaciones instantáneas al móvil con vídeo clip. ¿Es para una vivienda principal o segunda residencia?', isUser: false, timestamp: new Date(), type: 'text' };
+            return { text: 'Grabación en tu casa o tu local, sin depender de la nube. 🛡️ Usamos Frigate (IA local) para distinguir personas, coches o animales. Notificaciones instantáneas al móvil con vídeo clip. ¿Es para una vivienda principal o segunda residencia?', isUser: false, timestamp: new Date(), type: 'text' };
         }
 
-        return { text: '¿En qué te puedo ayudar exactamente? Cuéntame tu situación y te oriento. Somos especialistas en domótica en Zaragoza, sin cuotas ni complicaciones. ☎️ +34 624 074 920', isUser: false, timestamp: new Date(), type: 'text' };
+        return { text: '¿En qué te puedo ayudar exactamente? Cuéntame tu situación y te oriento. Somos especialistas en domótica en Zaragoza, sin obras ni complicaciones. ☎️ +34 624 074 920', isUser: false, timestamp: new Date(), type: 'text' };
     }
 
     private looksLikeContact(text: string): boolean {

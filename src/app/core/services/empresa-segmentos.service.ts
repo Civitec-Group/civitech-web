@@ -46,7 +46,7 @@ export interface EmpresaSegmento {
     faqs?: PreguntaFrecuente[];
     /** Caso real publicado en /proyectos/<slug>, enlazado desde la página. */
     caso?: { titulo: string; slug: string };
-    /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas. Sin cuotas mensuales.» */
+    /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas.» */
     ofertaSchema?: string;
 }
 
@@ -67,12 +67,12 @@ export class EmpresaSegmentosService {
                 { icon: 'fa-bolt', titulo: 'Consumo aunque nadie esté', desc: 'Las máquinas en standby, la iluminación permanente y la calefacción mal gestionada disparan la factura.' },
                 { icon: 'fa-eye-slash', titulo: 'Sin visibilidad remota', desc: 'No sabes si hay clientes, si alguna máquina falla o si alguien accede fuera de horario.' }
             ],
-            solucionIntro: 'Instalamos un sistema que te permite controlar todo desde el móvil: apertura remota, medición de consumo y videovigilancia sin cuotas. Tú decides cuándo abrir.',
+            solucionIntro: 'Instalamos un sistema que te permite controlar todo desde el móvil: apertura remota, medición de consumo y videovigilancia con la grabación en el propio local. Tú decides cuándo abrir.',
             dispositivos: [
                 { icon: 'fa-plug', nombre: 'Shelly Pro', desc: 'Relé inteligente para encender/apagar circuitos de máquinas y luces remotamente. Mide el consumo real en tiempo real.' },
-                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Distinguen personas de movimientos sin importancia. Grabación local, sin cloud, sin cuotas. Alerta al móvil en segundos.' },
+                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Distinguen personas de movimientos sin importancia. Grabación en el local, sin depender de la nube. Alerta al móvil en segundos.' },
                 { icon: 'fa-door-open', nombre: 'Cerradura inteligente', desc: 'Abre y cierra el local desde cualquier lugar. Puedes programar horarios automáticos o abrir puntualmente.' },
-                { icon: 'fa-mobile-screen', nombre: 'App de control central', desc: 'Un panel desde el que ver cámaras, gestionar el acceso y consultar el consumo. Sin suscripción.' }
+                { icon: 'fa-mobile-screen', nombre: 'App de control central', desc: 'Un panel desde el que ver cámaras, gestionar el acceso y consultar el consumo.' }
             ],
             comoFunciona: [
                 { paso: 1, titulo: 'Instalación sin obras', desc: 'Visitamos el local, instalamos los dispositivos sin obras, integramos todo en la plataforma de control.' },
@@ -81,7 +81,7 @@ export class EmpresaSegmentosService {
                 { paso: 4, titulo: 'Gastas menos', desc: 'Lo que no se usa se apaga solo y ya no tienes que ir al local para abrir o mirar qué pasa.' }
             ],
             beneficios: [
-                { numero: '0', label: 'Cuotas mensuales' },
+                { numero: 'Local', label: 'Grabación de las cámaras dentro del local' },
                 { numero: 'Móvil', label: 'Abres, cierras y miras las cámaras desde él' },
                 { numero: 'Sin obras', label: 'Instalación en el local' },
                 { numero: '24/7', label: 'Acceso y monitorización' }
@@ -110,13 +110,13 @@ export class EmpresaSegmentosService {
             painPoints: [
                 { icon: 'fa-thermometer-half', titulo: 'Climatización que nadie apaga', desc: 'El aire o la calefacción funcionan horas después del cierre porque alguien se olvida. O recalientas un local vacío.' },
                 { icon: 'fa-lightbulb', titulo: 'Iluminación rígida sin ambiente', desc: 'Las mismas luces en el servicio del mediodía que a las 10 de la noche. Sin escenas, sin personalidad.' },
-                { icon: 'fa-shield', titulo: 'Sin seguridad fuera de horario', desc: 'El local vacío de noche sin vigilancia real. Las alarmas tradicionales con cuotas mensuales encarecen todo.' }
+                { icon: 'fa-shield', titulo: 'Sin seguridad fuera de horario', desc: 'El local se queda vacío de noche sin vigilancia real, y las alarmas tradicionales te atan a pagar una central externa.' }
             ],
-            solucionIntro: 'Automatizamos la iluminación por escenas, la climatización por horario real y añadimos vigilancia sin cuotas. Tu local se gestiona solo.',
+            solucionIntro: 'Automatizamos la iluminación por escenas, la climatización por horario real y añadimos cámaras que graban en el propio local. Tu local se gestiona solo.',
             dispositivos: [
                 { icon: 'fa-sun', nombre: 'Iluminación inteligente', desc: 'Escenas programadas por momento: apertura tranquila, servicio animado, cierre tenue. Philips Hue o Shelly según la instalación.' },
                 { icon: 'fa-temperature-half', nombre: 'Termostato inteligente', desc: 'Se apaga automáticamente al cierre y se pre-calienta antes de abrir. Nunca climatizas de más.' },
-                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Vigilancia interior y exterior con detección de personas. Grabación local, 0€ de cuota, alertas instantáneas.' },
+                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Vigilancia interior y exterior con detección de personas. Grabación en el local, sin pagar nube por las cámaras. Alertas instantáneas.' },
                 { icon: 'fa-mobile-screen', nombre: 'Panel de control único', desc: 'Enciendes todo con un tap al abrir y lo apagas todo al cerrar. O lo automatizas por completo.' }
             ],
             comoFunciona: [
@@ -127,14 +127,14 @@ export class EmpresaSegmentosService {
             ],
             beneficios: [
                 { numero: 'Auto', label: 'Clima según el horario real' },
-                { numero: '0 €', label: 'Cuotas de vigilancia' },
+                { numero: 'Local', label: 'Grabación dentro del local' },
                 { numero: '3', label: 'Escenas de luz configurables' },
                 { numero: 'Sin cerrar', label: 'Instalamos con el local abierto' }
             ],
             seo: {
                 title: 'Domótica para Bares y Restaurantes Zaragoza | Civitec Domótica',
-                description: 'Automatiza la iluminación, climatización y seguridad de tu bar o restaurante en Zaragoza. Escenas de luz automáticas, termostato inteligente y cámaras sin cuotas.',
-                keywords: 'domótica hostelería zaragoza, automatización restaurantes, iluminación inteligente bar, climatización automática restaurante, cámaras sin cuotas hostelería'
+                description: 'Automatiza la iluminación, climatización y seguridad de tu bar o restaurante en Zaragoza. Escenas de luz automáticas, termostato inteligente y cámaras con grabación en el local.',
+                keywords: 'domótica hostelería zaragoza, automatización restaurantes, iluminación inteligente bar, climatización automática restaurante, cámaras grabación local hostelería'
             }
         },
         {
@@ -167,11 +167,11 @@ export class EmpresaSegmentosService {
                 { numero: '0', label: 'Llaves físicas' },
                 { numero: '24h', label: 'Check-in autónomo' },
                 { numero: 'Auto', label: 'Todo apagado entre estancias' },
-                { numero: '0€', label: 'Cuotas mensuales' }
+                { numero: 'Móvil', label: 'Accesos y consumo, desde el móvil' }
             ],
             seo: {
                 title: 'Domótica Apartamentos Turísticos Zaragoza | Civitec Domótica',
-                description: 'Gestiona tus apartamentos turísticos en Zaragoza de forma autónoma: cerraduras inteligentes, códigos temporales, control de consumo entre estancias. Sin cuotas.',
+                description: 'Gestiona tus apartamentos turísticos en Zaragoza de forma autónoma: cerraduras inteligentes, códigos temporales, control de consumo entre estancias. Todo desde el móvil.',
                 keywords: 'domótica apartamentos turísticos zaragoza, check-in sin llaves, cerradura inteligente apartamento, gestión remota apartamento, Nuki zaragoza'
             }
         },
@@ -204,13 +204,13 @@ export class EmpresaSegmentosService {
             beneficios: [
                 { numero: '24/7', label: 'Acceso sin recepcionista' },
                 { numero: 'Por zonas', label: 'Climatización según el uso' },
-                { numero: '0', label: 'Cuotas mensuales' },
+                { numero: 'Local', label: 'Grabación de las cámaras en el propio gimnasio' },
                 { numero: '100%', label: 'Trazabilidad de accesos' }
             ],
             seo: {
                 title: 'Domótica para Gimnasios Zaragoza | Control de Acceso | Civitec Domótica',
-                description: 'Automatiza el acceso de abonados, climatización por zonas y seguridad en tu gimnasio en Zaragoza. Sin cuotas. Control total desde el móvil.',
-                keywords: 'domótica gimnasios zaragoza, control acceso gimnasio, lector RFID gimnasio, climatización inteligente gimnasio, seguridad gimnasio sin cuotas'
+                description: 'Automatiza el acceso de abonados, climatización por zonas y seguridad en tu gimnasio en Zaragoza. Control total desde el móvil.',
+                keywords: 'domótica gimnasios zaragoza, control acceso gimnasio, lector RFID gimnasio, climatización inteligente gimnasio, seguridad gimnasio zaragoza'
             }
         },
         {
@@ -220,16 +220,16 @@ export class EmpresaSegmentosService {
             icon: 'fa-stethoscope',
             colorClass: 'cian',
             heroSubtitulo: 'Control de acceso por zonas, cámaras sin cloud y climatización sala a sala.',
-            introParrafo: 'Las clínicas y consultas tienen zonas de acceso restringido, necesitan discreción en las grabaciones y un ambiente controlado sala por sala. Todo sin depender de sistemas de terceros con costes recurrentes.',
+            introParrafo: 'Las clínicas y consultas tienen zonas de acceso restringido, necesitan discreción en las grabaciones y un ambiente controlado sala por sala. Todo sin depender de la nube de un tercero.',
             painPoints: [
                 { icon: 'fa-lock-open', titulo: 'Zonas sin control de acceso', desc: 'El almacén de medicamentos, el archivo de historiales o el área de diagnóstico accesibles para cualquiera.' },
                 { icon: 'fa-cloud', titulo: 'Cámaras con datos en la nube', desc: 'Los sistemas de vigilancia cloud almacenan vídeo fuera de tu clínica. Problema de privacidad y coste mensual.' },
                 { icon: 'fa-temperature-arrow-up', titulo: 'Temperatura igual en todas las salas', desc: 'La sala de espera y la de consulta necesitan temperaturas distintas, pero el termostato es el mismo para todo.' }
             ],
-            solucionIntro: 'Implementamos acceso por zona con tarjeta NFC, grabación local de cámaras (sin cloud, sin cuotas) y termostatos independientes por sala.',
+            solucionIntro: 'Implementamos acceso por zona con tarjeta NFC, grabación local de cámaras (el vídeo no sale de la clínica) y termostatos independientes por sala.',
             dispositivos: [
                 { icon: 'fa-shield-halved', nombre: 'Control de acceso NFC por zona', desc: 'Cada puerta tiene su lector. El personal solo accede a las zonas asignadas. Registro completo de movimientos.' },
-                { icon: 'fa-video', nombre: 'Cámaras con grabación local', desc: 'Todo el vídeo se almacena en tu servidor local. Sin cloud, sin cuotas, sin datos fuera de la clínica.' },
+                { icon: 'fa-video', nombre: 'Cámaras con grabación local', desc: 'Todo el vídeo se almacena en tu servidor local. Sin depender de la nube y sin datos fuera de la clínica.' },
                 { icon: 'fa-temperature-half', nombre: 'Termostatos by room', desc: 'Consulta 1, Consulta 2, sala de espera: cada espacio con su temperatura, programada por horario de uso.' },
                 { icon: 'fa-tablet-screen-button', nombre: 'Panel de gestión', desc: 'El director médico o responsable ve en tiempo real qué puertas están abiertas y qué temperaturas hay.' }
             ],
@@ -240,14 +240,14 @@ export class EmpresaSegmentosService {
                 { paso: 4, titulo: 'Monitorización continua', desc: 'Sabes en tiempo real quién está en cada zona, qué temperatura tiene cada sala y recibes alertas de accesos extraños.' }
             ],
             beneficios: [
-                { numero: '0 €', label: 'Cuotas cloud de cámaras' },
+                { numero: 'Por sala', label: 'Temperatura propia en cada consulta' },
                 { numero: '100%', label: 'Datos dentro de la clínica' },
                 { numero: 'Por zona', label: 'Control de acceso granular' },
                 { numero: '3 años', label: 'Garantía de equipamiento' }
             ],
             seo: {
                 title: 'Domótica para Clínicas y Consultas Zaragoza | Control Acceso | Civitec Domótica',
-                description: 'Seguridad y control para clínicas en Zaragoza: acceso por zonas con NFC, cámaras de grabación local sin cuotas y climatización por sala.',
+                description: 'Seguridad y control para clínicas en Zaragoza: acceso por zonas con NFC, cámaras con grabación local y climatización por sala.',
                 keywords: 'domótica clínicas zaragoza, control acceso consulta médica, cámaras sin cloud clínica, seguridad clínica zaragoza, termostato por sala consulta'
             }
         },
@@ -285,7 +285,7 @@ export class EmpresaSegmentosService {
             ],
             seo: {
                 title: 'Domótica para Oficinas y Talleres Zaragoza | Civitec Domótica',
-                description: 'Automatiza tu oficina o taller en Zaragoza: apagado automático al cierre, control de acceso con tarjeta y climatización programada. Sin cuotas. Presupuesto gratis.',
+                description: 'Automatiza tu oficina o taller en Zaragoza: apagado automático al cierre, control de acceso con tarjeta y climatización programada. Presupuesto gratis.',
                 keywords: 'domótica oficinas zaragoza, control acceso empresas, apagado automático oficina, ahorro energético taller, domótica pymes zaragoza'
             }
         },
@@ -295,14 +295,14 @@ export class EmpresaSegmentosService {
             seoTitle: 'Domótica para Comercios y Tiendas en Zaragoza',
             icon: 'fa-store',
             colorClass: 'rojo',
-            heroSubtitulo: 'Alarma con IA sin cuotas, apertura automatizada y apagado total al cerrar.',
-            introParrafo: 'El comercio tiene dos grandes necesidades: seguridad (sin pagar mensualidades de alarma) y ahorro energético (el local consume de noche aunque nadie esté). La domótica resuelve ambas con una sola instalación.',
+            heroSubtitulo: 'Alarma con IA sin central externa, apertura automatizada y apagado total al cerrar.',
+            introParrafo: 'El comercio tiene dos grandes necesidades: seguridad (sin pagar una central de alarmas) y ahorro energético (el local consume de noche aunque nadie esté). La domótica resuelve ambas con una sola instalación.',
             painPoints: [
-                { icon: 'fa-sack-xmark', titulo: 'Cuotas mensuales de alarma', desc: 'Las empresas de seguridad tradicionales cobran entre 30 y 80€ al mes por un servicio que a veces falla o da falsas alarmas.' },
+                { icon: 'fa-sack-xmark', titulo: 'Pagar una central de alarmas', desc: 'Las empresas de seguridad tradicionales te cobran cada mes la conexión a su central, por un servicio que a veces falla o da falsas alarmas.' },
                 { icon: 'fa-moon', titulo: 'Consumo nocturno innecesario', desc: 'Escaparates, refrigeración comercial mal gestionada, iluminación de fondo encendida toda la noche.' },
                 { icon: 'fa-triangle-exclamation', titulo: 'Falsas alarmas constantes', desc: 'Los sistemas tradicionales disparan la alarma por gatos, coches pasando o cambios de luz. Nadie los toma en serio.' }
             ],
-            solucionIntro: 'Instalamos un sistema de seguridad con IA que distingue personas reales, apagado automático nocturno y apertura programada. Sin cuotas y con menos falsas alarmas.',
+            solucionIntro: 'Instalamos un sistema de seguridad con IA que distingue personas reales, apagado automático nocturno y apertura programada. Sin central externa y con menos falsas alarmas.',
             dispositivos: [
                 { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Detectan personas e ignoran coches, animales y cambios de luz, así que hay muchas menos falsas alarmas. Alerta al móvil.' },
                 { icon: 'fa-shield-halved', nombre: 'Alarma perimetral local', desc: 'Sensores en puertas y ventanas conectados al sistema. Grabación de todo evento. Sin dependencia de central externa.' },
@@ -313,18 +313,18 @@ export class EmpresaSegmentosService {
                 { paso: 1, titulo: 'Mapeamos el local', desc: 'Identificamos puntos de acceso, zonas de mayor riesgo y circuitos que deben apagarse al cierre.' },
                 { paso: 2, titulo: 'Instalamos sin cerrar', desc: 'La instalación es rápida y no requiere que el comercio cierre. Trabajamos en horas de menor afluencia.' },
                 { paso: 3, titulo: 'Defines el horario de protección', desc: 'A partir de X hora, el sistema activa la alarma y monitoriza. Las cámaras solo alertan fuera de horario comercial.' },
-                { paso: 4, titulo: 'Olvídate de la alarma', desc: 'El sistema funciona solo y te avisa cuando detecta a una persona, no por cualquier movimiento. Sin cuotas.' }
+                { paso: 4, titulo: 'Olvídate de la alarma', desc: 'El sistema funciona solo y te avisa cuando detecta a una persona, no por cualquier movimiento.' }
             ],
             beneficios: [
-                { numero: '0 €', label: 'Cuotas de alarma al mes' },
+                { numero: 'Local', label: 'Alarma y grabación sin central externa' },
                 { numero: 'IA', label: 'Distingue personas de coches y animales' },
                 { numero: 'Auto', label: 'Apagado total al cerrar' },
                 { numero: '3 años', label: 'Garantía completa' }
             ],
             seo: {
-                title: 'Domótica Comercios y Tiendas Zaragoza | Alarma Sin Cuotas | Civitec Domótica',
-                description: 'Protege tu comercio en Zaragoza con alarma IA sin cuotas, apagado automático nocturno y control total desde el móvil. Presupuesto gratis en 24h.',
-                keywords: 'alarma sin cuotas comercio zaragoza, domótica tiendas zaragoza, seguridad retail sin mensualidad, cámaras IA comercio, ahorro energético tienda zaragoza'
+                title: 'Domótica Comercios y Tiendas Zaragoza | Alarma con IA | Civitec Domótica',
+                description: 'Protege tu comercio en Zaragoza con alarma IA sin central externa, apagado automático nocturno y control total desde el móvil. Presupuesto gratis en 24h.',
+                keywords: 'alarma comercio zaragoza, domótica tiendas zaragoza, seguridad retail grabación local, cámaras IA comercio, ahorro energético tienda zaragoza'
             }
         },
         {
@@ -333,12 +333,12 @@ export class EmpresaSegmentosService {
             seoTitle: 'Domótica para Hoteles en Zaragoza | Control por Habitación y Eficiencia Energética',
             icon: 'fa-bed',
             colorClass: 'morado',
-            heroSubtitulo: 'Control de temperatura por habitación, monitorización de consumo real y cero cuotas mensuales.',
+            heroSubtitulo: 'Control de temperatura por habitación, monitorización de consumo real y un panel único para el gestor.',
             introParrafo: 'En un hotel, buena parte de la climatización se pierde: huéspedes que dejan la ventana abierta con el aire al máximo, habitaciones vacías climatizando y ninguna visibilidad del consumo real por zona. Con nuestros sistemas instalados por Civitec Domótica, cada habitación tiene control independiente y el gestor ve en tiempo real dónde se va la energía.',
             painPoints: [
                 { icon: 'fa-temperature-arrow-up', titulo: 'Consumo incontrolado por habitación', desc: 'Sin TRV individual, el sistema climatiza igual una habitación ocupada que una vacía, o una con la ventana abierta. No hay manera de detectarlo ni corregirlo.' },
                 { icon: 'fa-eye-slash', titulo: 'Sin visibilidad de eficiencia', desc: 'El gestor del hotel recibe una factura eléctrica global. No sabe qué planta, qué zona o qué habitación consume más. Imposible tomar decisiones de mejora.' },
-                { icon: 'fa-wrench', titulo: 'Mantenimiento reactivo y caro', desc: 'Los sistemas de hotel tradicionales (Honeywell, Siemens) requieren contratos de mantenimiento anuales de 5.000-15.000€. Y cuando fallan, dependes de su técnico.' }
+                { icon: 'fa-wrench', titulo: 'Sistemas cerrados', desc: 'Los sistemas de hotel tradicionales (Honeywell, Siemens) son cerrados: cualquier cambio o avería depende del técnico del fabricante.' }
             ],
             solucionIntro: 'Instalamos válvulas termostáticas inteligentes por habitación, monitorización de consumo eléctrico por zonas y un panel de gestión centralizado que no requiere plataforma open source. El gestor del hotel tiene control real sin necesitar un técnico de IT.',
             dispositivos: [
@@ -355,13 +355,13 @@ export class EmpresaSegmentosService {
             ],
             beneficios: [
                 { numero: 'Real', label: 'Consumo medido por zona' },
-                { numero: '0 €', label: 'Contrato de mantenimiento anual' },
+                { numero: 'Panel', label: 'Todas las habitaciones en una pantalla' },
                 { numero: 'Por hab.', label: 'Control de temperatura individual' },
                 { numero: 'Ventana', label: 'El clima se apaga si se abre' }
             ],
             seo: {
                 title: 'Domótica para Hoteles Zaragoza | Control por Habitación | Civitec Domótica',
-                description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real y cero cuotas de mantenimiento.',
+                description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real y panel de gestión centralizado.',
                 keywords: 'domótica hoteles zaragoza, control temperatura habitación hotel, monitorización consumo hotel, ahorro energético hotel, gestión hotel inteligente zaragoza, válvula termostata hotel, climatización hotel por zonas'
             }
         },

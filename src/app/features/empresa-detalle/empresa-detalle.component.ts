@@ -78,7 +78,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                     '@type': 'Offer',
                     priceCurrency: 'EUR',
                     availability: 'https://schema.org/InStock',
-                    description: s.ofertaSchema || 'Presupuesto gratuito en 24 horas. Sin cuotas mensuales.'
+                    description: s.ofertaSchema || 'Presupuesto gratuito en 24 horas.'
                 }
             }, 'schema-service');
 

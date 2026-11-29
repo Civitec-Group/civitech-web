@@ -23,7 +23,7 @@ export class ProyectosComponent implements OnInit {
     this.proyectos = this.proyectosService.getProyectos();
     this.seo.updateSeo({
       title: 'Proyectos de Domótica en Zaragoza | Casos Reales | Civitec Domótica',
-      description: 'Casos reales de domótica y automatización en Zaragoza: viviendas, chalets, locales y negocios con Home Assistant y control total desde el móvil. Sin cuotas. Pide presupuesto gratis.',
+      description: 'Casos reales de domótica y automatización en Zaragoza: viviendas, chalets, locales y negocios con Home Assistant y control total desde el móvil. Pide presupuesto gratis.',
       keywords: 'proyectos domótica zaragoza, casos domótica, instalaciones home assistant zaragoza, domótica viviendas, domótica negocios zaragoza',
       url: 'https://civitech.es/proyectos'
     });

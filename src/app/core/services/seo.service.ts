@@ -63,7 +63,7 @@ export class SeoService {
             },
             '/acerca-de-nosotros': {
                 title: 'Sobre Civitec Domótica Zaragoza · Nuestro equipo',
-                description: 'Conoce a Civitec Domótica: equipo de instaladores en Zaragoza, sistemas abiertos y sin cuotas. Cientos de instalaciones desde 2024.',
+                description: 'Conoce a Civitec Domótica: equipo de instaladores en Zaragoza, sistemas abiertos e instalación sin obras. Cientos de instalaciones desde 2024.',
                 keywords: 'sobre civitech domotica, equipo civitec zaragoza, empresa domotica zaragoza, civitech quienes somos',
                 url: `${this.baseUrl}/acerca-de-nosotros`,
                 image: `${this.baseUrl}/assets/images/home.jpg`
@@ -99,7 +99,7 @@ export class SeoService {
             '/empresas': {
                 title: 'Domótica para empresas en Zaragoza · Civitec',
                 description: 'Domótica para negocios en Zaragoza: lavanderías, trasteros, gimnasios, oficinas, clínicas. Control desde el móvil. Presupuesto gratis en 24h.',
-                keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras vigilancia sin cuotas, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
+                keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras con grabación local, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
                 url: `${this.baseUrl}/empresas`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
@@ -112,21 +112,21 @@ export class SeoService {
             },
             '/empresas/gimnasios': {
                 title: 'Domótica para gimnasios · Civitec Zaragoza',
-                description: 'Domótica para gimnasios en Zaragoza: control de aforo, iluminación por zonas, climatización eficiente. Sin cuotas.',
+                description: 'Domótica para gimnasios en Zaragoza: control de aforo, iluminación por zonas, climatización eficiente. Presupuesto gratis.',
                 keywords: 'domotica gimnasios zaragoza, control gimnasio, automatizacion gimnasio, civitech empresas',
                 url: `${this.baseUrl}/empresas/gimnasios`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
             '/empresas/clinicas': {
                 title: 'Domótica para clínicas · Civitec Zaragoza',
-                description: 'Domótica para clínicas en Zaragoza: control de accesos, climatización por consulta, seguridad. Sin cuotas.',
+                description: 'Domótica para clínicas en Zaragoza: control de accesos, climatización por consulta, cámaras con grabación local.',
                 keywords: 'domotica clinicas zaragoza, control clinica, automatizacion clinica dental, civitech empresas',
                 url: `${this.baseUrl}/empresas/clinicas`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
             '/empresas/comercio': {
                 title: 'Domótica para comercios · Civitec Zaragoza',
-                description: 'Domótica para comercios en Zaragoza: control iluminación, escaparate programado, alarmas conectadas. Sin cuotas.',
+                description: 'Domótica para comercios en Zaragoza: control iluminación, escaparate programado, alarma sin central externa.',
                 keywords: 'domotica comercios zaragoza, tienda inteligente, automatizacion comercio, civitech empresas',
                 url: `${this.baseUrl}/empresas/comercio`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
