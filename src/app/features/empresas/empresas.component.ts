@@ -25,14 +25,14 @@ export class EmpresasComponent implements OnInit {
                 'Grabación en tu local, sin depender de la nube',
                 'Alertas al móvil en tiempo real'
             ],
-            precio: 'Desde 1.500 €',
+            precio: 'Presupuesto gratis',
             popular: false
         },
         {
             icon: 'fa-solar-panel',
             nombre: 'Pack Ahorro Energético Pro',
             tag: 'El más solicitado',
-            descripcion: 'Para negocios con facturas altas. Amortización típica en 18-24 meses.',
+            descripcion: 'Para negocios con facturas altas: el local no gasta cuando no hay nadie.',
             incluye: [
                 'Climatización inteligente por zonas y horarios',
                 'Presencia: el local no consume en vacío',
@@ -40,7 +40,7 @@ export class EmpresasComponent implements OnInit {
                 'Apagado total automático al cierre',
                 'Informes de consumo en tiempo real'
             ],
-            precio: 'Desde 2.000 €',
+            precio: 'Presupuesto gratis',
             popular: true
         },
         {
@@ -55,7 +55,7 @@ export class EmpresasComponent implements OnInit {
                 'Escenas de luz por horario/día',
                 'Control remoto total desde el móvil'
             ],
-            precio: 'Desde 3.500 €',
+            precio: 'Presupuesto gratis',
             popular: false
         }
     ];

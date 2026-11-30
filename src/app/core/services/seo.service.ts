@@ -63,7 +63,7 @@ export class SeoService {
             },
             '/acerca-de-nosotros': {
                 title: 'Sobre Civitec Domótica Zaragoza · Nuestro equipo',
-                description: 'Conoce a Civitec Domótica: equipo de instaladores en Zaragoza, sistemas abiertos e instalación sin obras. Cientos de instalaciones desde 2024.',
+                description: 'Conoce a Civitec Domótica: equipo de instaladores en Zaragoza, sistemas abiertos e instalación sin obras.',
                 keywords: 'sobre civitech domotica, equipo civitec zaragoza, empresa domotica zaragoza, civitech quienes somos',
                 url: `${this.baseUrl}/acerca-de-nosotros`,
                 image: `${this.baseUrl}/assets/images/home.jpg`
