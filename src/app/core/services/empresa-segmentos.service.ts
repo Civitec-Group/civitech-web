@@ -46,7 +46,7 @@ export interface EmpresaSegmento {
     faqs?: PreguntaFrecuente[];
     /** Caso real publicado en /proyectos/<slug>, enlazado desde la página. */
     caso?: { titulo: string; slug: string };
-    /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas.» */
+    /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas desde que tenemos todos los datos.» (plazo confirmado por Xim el 30-nov-2026) */
     ofertaSchema?: string;
 }
 
