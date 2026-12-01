@@ -1,0 +1,115 @@
+<!-- Fuentes de cada afirmación de esta página: src/app/core/data/knx.data.ts -->
+<article class="knx">
+
+    <section class="knx-hero">
+        <div class="container knx-wrap">
+            <nav class="knx-crumbs" aria-label="Migas de pan">
+                <a routerLink="/">Inicio</a><span aria-hidden="true">/</span>
+                <a routerLink="/knx-zaragoza">KNX en Zaragoza</a><span aria-hidden="true">/</span>
+                <span>KNX o Home Assistant</span>
+            </nav>
+            <p class="knx-eyebrow">Guía</p>
+            <h1>KNX o Home Assistant: cuál elegir para tu casa</h1>
+            <p class="knx-lead">La respuesta corta: no compiten. KNX es el estándar con el que se hace la instalación;
+                Home Assistant es la plataforma que une en una app todo lo de la casa, KNX incluido. Lo que hay que
+                decidir es qué base necesita tu casa.</p>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>Qué es cada uno</h2>
+            <p><strong>KNX</strong> es un estándar de automatización de viviendas y edificios (normas EN 50090 e
+                ISO/IEC 14543-3). Pulsadores, actuadores y sensores de fabricantes distintos hablan entre sí por un bus,
+                normalmente un cable que va junto a la línea eléctrica. Cada aparato lleva su propio microcontrolador y
+                un integrador lo programa todo con ETS.</p>
+            <p><strong>Home Assistant</strong> es una plataforma de domótica de código abierto que da prioridad al
+                control en local y a la privacidad. Corre en un equipo pequeño dentro de la casa y une en una sola app
+                aparatos de muchas marcas y protocolos. También KNX: tiene una integración oficial que se conecta al bus
+                por una interfaz KNX IP.</p>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <h2>Comparados, punto por punto</h2>
+            <div class="knx-tabla-wrap">
+                <table class="knx-tabla">
+                    <thead>
+                        <tr><th scope="col"></th><th scope="col">KNX</th><th scope="col">Home Assistant (Civitec Home)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Qué es</th>
+                            <td data-col="KNX">Un estándar de instalación, con normas europeas e internacionales</td>
+                            <td data-col="Home Assistant">Una plataforma de código abierto que une marcas y protocolos</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dónde está la inteligencia</th>
+                            <td data-col="KNX">Repartida en cada aparato, sin una central</td>
+                            <td data-col="Home Assistant">En un equipo pequeño dentro de la casa</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cómo se instala</th>
+                            <td data-col="KNX">Lo más habitual, un cable de bus junto al eléctrico: obra nueva o reforma integral</td>
+                            <td data-col="Home Assistant">Módulos en las cajas que ya tienes: sin obra</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Quién lo programa</th>
+                            <td data-col="KNX">Un integrador, con ETS</td>
+                            <td data-col="Home Assistant">Nosotros, y tú lo manejas desde la app</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Marcas</th>
+                            <td data-col="KNX">Cualquier aparato con la marca KNX, de cualquier fabricante</td>
+                            <td data-col="Home Assistant">Muchas marcas y protocolos (wifi, Zigbee, Z‑Wave, Matter) y también KNX</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Para qué casa</th>
+                            <td data-col="KNX">Chalet o vivienda de gama alta, oficinas, hoteles y edificios</td>
+                            <td data-col="Home Assistant">Pisos y casas ya terminados, y empezar por partes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>¿Y los dos a la vez?</h2>
+            <p>Es lo que proponemos en una instalación KNX. KNX hace de base: luces, persianas y clima por el bus,
+                funcionando aunque no haya internet. Home Assistant va encima y lo junta con todo lo demás: una app
+                para toda la casa con las cámaras, la cerradura o el clima de otras marcas, el control por voz y la
+                vigilancia en remoto.</p>
+            <p>La integración de KNX de Home Assistant funciona en local: no depende de una nube para hablar con el bus.</p>
+
+            <h2 class="knx-mt">Cómo lo decidimos contigo</h2>
+            <ul class="knx-lista">
+                <li><strong>Edificio, oficina, hotel o chalet grande, o un proyecto que ya viene en KNX:</strong> KNX,
+                    y Home Assistant encima si quieres app, voz y vigilancia.</li>
+                <li><strong>Obra nueva o reforma integral de una vivienda:</strong> valen las dos. Te enseñamos qué
+                    cambia en cada caso antes de que elijas.</li>
+                <li><strong>Casa ya terminada, sin obra:</strong> Civitec Home, con Home Assistant y módulos en las cajas
+                    que ya tienes.</li>
+            </ul>
+
+            <div class="knx-instaladores knx-mt">
+                <p><strong>¿Tu proyecto va en KNX?</strong> Proyectamos, programamos con ETS y lo ponemos en marcha con
+                    tu electricista en Zaragoza y Aragón.</p>
+                <a class="knx-link" routerLink="/knx-zaragoza">Integración KNX en Zaragoza
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-cta">
+        <div class="container knx-wrap">
+            <h2>¿No sabes cuál te conviene?</h2>
+            <p>Cuéntanos cómo es tu casa o tu proyecto y te decimos qué encaja, sin compromiso.</p>
+            <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp
+            </a>
+        </div>
+    </section>
+</article>

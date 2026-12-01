@@ -1,0 +1,176 @@
+<!-- Fuentes de cada afirmación de esta página: src/app/core/data/knx.data.ts -->
+<article class="knx">
+
+    <!-- ===== HERO ===== -->
+    <section class="knx-hero">
+        <div class="container knx-wrap">
+            <nav class="knx-crumbs" aria-label="Migas de pan">
+                <a routerLink="/">Inicio</a><span aria-hidden="true">/</span><span>KNX en Zaragoza</span>
+            </nav>
+            <p class="knx-sello" *ngIf="knxPartner">
+                <i class="fas fa-certificate" aria-hidden="true"></i> KNX Partner certificado
+            </p>
+            <p class="knx-eyebrow">Integración KNX · Zaragoza y Aragón</p>
+            <h1>Instalador e integrador KNX en Zaragoza</h1>
+            <p class="knx-lead">Proyectamos y programamos tu instalación KNX con ETS, la ponemos en marcha junto a tu
+                electricista y, si quieres, la conectamos con Home Assistant para manejarla desde el móvil, con la voz
+                y vigilada en remoto.</p>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Cuéntanos tu proyecto
+                </a>
+                <a class="knx-link-claro" routerLink="/contactanos">o escríbenos por el formulario</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUÉ ES KNX ===== -->
+    <section class="knx-sec">
+        <div class="container knx-wrap knx-dos">
+            <div>
+                <p class="knx-eyebrow azul">Qué es KNX</p>
+                <h2>Un estándar abierto, no una marca</h2>
+                <p>KNX es el estándar de automatización de viviendas y edificios recogido en las normas EN 50090 e
+                    ISO/IEC 14543-3. Detrás hay más de 500 fabricantes, y sus aparatos funcionan juntos porque
+                    hablan el mismo idioma.</p>
+                <p>No hay una centralita de la que dependa todo: cada aparato lleva su propio microcontrolador.
+                    Por eso KNX sirve igual para una vivienda que para un edificio grande, y lo que instalas hoy se
+                    puede ampliar dentro de muchos años: KNX lleva más de 30 años siendo compatible hacia atrás.</p>
+            </div>
+            <dl class="knx-datos">
+                <div><dt>Cómo se conecta</dt><dd>Por cable de bus junto a la línea eléctrica, por radio o por IP</dd></div>
+                <div><dt>Quién lo programa</dt><dd>El integrador, con ETS, la herramienta oficial para todos los fabricantes</dd></div>
+                <div><dt>Marcas</dt><dd>Cualquier aparato con la marca KNX, de fabricantes distintos en la misma instalación</dd></div>
+                <div><dt>Sin internet</dt><dd>Sigue funcionando: no depende de un servidor ni de una nube</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- ===== CUÁNDO KNX ===== -->
+    <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <p class="knx-eyebrow azul">Te lo decimos claro</p>
+            <h2>¿KNX, o algo más sencillo?</h2>
+            <p class="knx-intro">KNX es una gran base, pero no siempre es lo que te conviene. En la primera conversación
+                te decimos qué encaja en tu caso.</p>
+            <div class="knx-comparar">
+                <div class="knx-caja">
+                    <h3>KNX encaja si…</h3>
+                    <ul>
+                        <li>Es obra nueva o una reforma integral, donde se cablea de nuevo.</li>
+                        <li>Es un chalet o una vivienda de gama alta con muchas funciones.</li>
+                        <li>Es una oficina, un hotel, un edificio o un local grande.</li>
+                        <li>El proyecto ya viene en KNX del arquitecto, la ingeniería o el instalador.</li>
+                    </ul>
+                </div>
+                <div class="knx-caja">
+                    <h3>Te conviene Civitec Home si…</h3>
+                    <ul>
+                        <li>Tu casa ya está terminada y no quieres obra.</li>
+                        <li>Quieres empezar por luces, persianas o clima e ir ampliando.</li>
+                        <li>Buscas el presupuesto más ajustado.</li>
+                    </ul>
+                    <p class="knx-nota">Civitec Home son módulos en las cajas que ya tienes y Home Assistant: sin obra.</p>
+                </div>
+            </div>
+            <a class="knx-link" routerLink="/knx-zaragoza/knx-o-home-assistant">KNX o Home Assistant: cuál elegir
+                <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <!-- ===== KNX + HOME ASSISTANT ===== -->
+    <section class="knx-sec oscuro">
+        <div class="container knx-wrap">
+            <p class="knx-eyebrow">Lo que añadimos</p>
+            <h2>KNX con Home Assistant encima</h2>
+            <p class="knx-intro">El bus KNX funciona solo. Si quieres, conectamos Home Assistant a tu instalación con
+                su integración oficial de KNX, a través de una interfaz KNX IP y en local, sin depender de una nube.</p>
+            <div class="knx-tres">
+                <div>
+                    <i class="fas fa-mobile-screen" aria-hidden="true"></i>
+                    <h3>Una app para toda la casa</h3>
+                    <p>KNX en la misma app que las cámaras, la cerradura o el clima de otras marcas, con
+                        automatizaciones que cruzan todo.</p>
+                </div>
+                <div>
+                    <i class="fas fa-microphone" aria-hidden="true"></i>
+                    <h3>Con la voz</h3>
+                    <p>Enciende, sube, baja o pon la temperatura hablando, como lo dirías en casa.</p>
+                </div>
+                <div>
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    <h3>Vigilada en remoto</h3>
+                    <p>Vigilamos la instalación desde nuestro sistema: si un aparato deja de responder, lo vemos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CÓMO TRABAJAMOS ===== -->
+    <section class="knx-sec">
+        <div class="container knx-wrap">
+            <p class="knx-eyebrow azul">Cómo trabajamos</p>
+            <h2>Tu electricista cablea. Nosotros proyectamos, programamos y lo ponemos en marcha</h2>
+            <p class="knx-formacion" *ngIf="knxPartner">
+                <i class="fas fa-certificate" aria-hidden="true"></i>
+                Integración a cargo de un KNX Partner certificado por KNX Association.
+                <a *ngIf="knxPartnerUrl" [href]="knxPartnerUrl" target="_blank" rel="noopener">Ver ficha en knx.org</a>
+            </p>
+            <ol class="knx-pasos">
+                <li>
+                    <h3>Revisamos el proyecto y el material</h3>
+                    <p>Sacamos la lista completa de aparatos y te avisamos de lo que falta antes de pedir: una
+                        pasarela de clima, el switch para las pantallas o pulsadores que salen en la visita.</p>
+                </li>
+                <li>
+                    <h3>Un mapa de circuitos con el electricista</h3>
+                    <p>Una sola hoja compartida con cada salida y lo que controla. Lo que hay que decidir va con
+                        nuestra propuesta, para que nadie se quede parado.</p>
+                </li>
+                <li>
+                    <h3>Programamos con ETS antes de ir a obra</h3>
+                    <p>Preparamos la programación en el taller, con la herramienta oficial de KNX, para llegar a la
+                        obra con el trabajo hecho.</p>
+                </li>
+                <li>
+                    <h3>Puesta en marcha, bloque a bloque</h3>
+                    <p>Luces, persianas, clima y pantallas, uno detrás de otro, probando cada uno con el electricista.</p>
+                </li>
+                <li>
+                    <h3>Entrega con todo documentado</h3>
+                    <p>Copia del proyecto, documentación de lo instalado y cómo se usa. Y si quieres, mantenimiento.</p>
+                </li>
+            </ol>
+            <div class="knx-instaladores">
+                <p><strong>¿Eres electricista o instalador?</strong> Si tu cliente pide KNX, nosotros hacemos la
+                    programación y la puesta en marcha contigo.</p>
+                <a class="knx-link" routerLink="/instaladores">Programa para instaladores
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <section class="knx-sec gris">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>Preguntas frecuentes sobre KNX</h2>
+            <div class="knx-faq">
+                <details *ngFor="let f of faqs">
+                    <summary>{{ f.pregunta }}</summary>
+                    <p>{{ f.respuesta }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="knx-cta">
+        <div class="container knx-wrap">
+            <h2>¿Tienes un proyecto KNX en Zaragoza?</h2>
+            <p>Pásanos los planos o la lista de material y te decimos qué falta y cómo lo haríamos.</p>
+            <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp
+            </a>
+        </div>
+    </section>
+</article>

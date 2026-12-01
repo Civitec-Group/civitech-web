@@ -1,0 +1,57 @@
+@import './knx-base';
+
+.knx-estrecho p { color: $text-secondary; }
+.knx-estrecho p strong { color: $text-primary; }
+.knx-mt { margin-top: 40px; }
+
+.knx-lista {
+    padding-left: 20px;
+    margin: 0;
+
+    li { color: $text-secondary; line-height: 1.65; margin-bottom: 12px; }
+    strong { color: $text-primary; }
+}
+
+.knx-tabla-wrap {
+    overflow-x: auto;
+    border: 1px solid $knx-borde;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.knx-tabla {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+
+    th, td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid $knx-borde; line-height: 1.5; }
+    thead th {
+        border-top: 0;
+        font-family: $font-primary;
+        color: $dark-bg;
+        background: $p-50;
+    }
+    tbody th { font-family: $font-primary; font-weight: 700; color: $dark-bg; width: 26%; }
+    td { color: $text-secondary; }
+}
+
+// En móvil la tabla se apila: cada fila es una tarjeta con su etiqueta, sin scroll lateral.
+@media (max-width: 576px) {
+    .knx-tabla-wrap { overflow: visible; border: 0; background: transparent; }
+    .knx-tabla { min-width: 0; }
+    .knx-tabla thead { display: none; }
+    .knx-tabla tr { display: block; background: #fff; border: 1px solid $knx-borde; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .knx-tabla tbody th { display: block; width: auto; border-top: 0; background: $p-50; }
+    .knx-tabla td { display: block; }
+    .knx-tabla td::before {
+        content: attr(data-col);
+        display: block;
+        font-family: $font-primary;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $p-500;
+        margin-bottom: 2px;
+    }
+}

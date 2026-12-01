@@ -1,0 +1,327 @@
+// Estilos comunes de las páginas de KNX (landing y artículo). Marca Civitec Domótica: el azul de la web
+// ($p-500), los neutros azulados de la web ($dark-bg) y las dos fuentes de variables.scss.
+@import '../../../styles/variables';
+
+$knx-gris: #f4f6fa;
+$knx-borde: #e2e7f0;
+$knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
+
+.knx {
+    color: $text-primary;
+    font-family: $font-secondary;
+
+    h1, h2, h3 { font-family: $font-primary; color: $dark-bg; letter-spacing: -0.015em; }
+    h2 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.18; margin: 0 0 16px; max-width: 760px; }
+    h3 { font-size: 1.08rem; line-height: 1.3; margin: 0 0 8px; }
+    p { line-height: 1.65; }
+}
+
+.knx-wrap {
+    max-width: 1080px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+// Texto largo: el contenedor mantiene el borde izquierdo del resto de la página; solo se limita la línea.
+.knx-estrecho > * { max-width: 780px; }
+
+.knx-eyebrow {
+    font-family: $font-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $knx-azul-claro;
+    margin: 0 0 12px;
+
+    &.azul { color: $p-500; }
+}
+
+// ===== HERO =====
+.knx-hero {
+    background: $dark-bg;
+    padding: 112px 0 64px;
+
+    h1 {
+        color: #fff;
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.08;
+        margin: 0 0 20px;
+        max-width: 820px;
+    }
+}
+
+.knx-crumbs {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 28px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    a { color: rgba(255, 255, 255, 0.78); }
+    a:hover { color: #fff; }
+}
+
+.knx-lead {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.12rem;
+    max-width: 680px;
+    margin: 0 0 32px;
+}
+
+.knx-sello {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 3px;
+    padding: 6px 12px;
+    margin: 0 0 16px;
+
+    i { color: $knx-azul-claro; }
+}
+
+.knx-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+}
+
+.knx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: $p-500;
+    color: #fff;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+
+    &:hover, &:focus-visible { background: $p-600; color: #fff; }
+}
+
+.knx-link-claro {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: #fff; }
+}
+
+.knx-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-primary;
+    font-weight: 700;
+    color: $p-500;
+
+    i { font-size: 0.85em; transition: transform 0.15s ease; }
+    &:hover i { transform: translateX(3px); }
+}
+
+// ===== SECCIONES =====
+.knx-sec {
+    padding: 72px 0;
+    background: #fff;
+
+    &.gris { background: $knx-gris; }
+
+    &.oscuro {
+        background: $dark-navy;
+
+        h2, h3 { color: #fff; }
+        p { color: rgba(255, 255, 255, 0.78); }
+    }
+}
+
+.knx-intro {
+    color: $text-secondary;
+    max-width: 680px;
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+}
+
+.knx-dos {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 48px;
+    align-items: start;
+
+    p { color: $text-secondary; }
+}
+
+.knx-datos {
+    margin: 0;
+    border: 1px solid $knx-borde;
+    border-radius: 12px;
+    overflow: hidden;
+
+    div { padding: 16px 20px; border-top: 1px solid $knx-borde; }
+    div:first-child { border-top: 0; }
+
+    dt {
+        font-family: $font-primary;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $p-500;
+        margin-bottom: 4px;
+    }
+
+    dd { margin: 0; color: $text-primary; line-height: 1.5; }
+}
+
+.knx-comparar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.knx-caja {
+    background: #fff;
+    border: 1px solid $knx-borde;
+    border-radius: 12px;
+    padding: 28px;
+
+    ul { margin: 0; padding-left: 20px; }
+    li { color: $text-secondary; line-height: 1.6; margin-bottom: 8px; }
+}
+
+.knx-nota { margin: 16px 0 0; font-size: 0.92rem; color: $text-muted; }
+
+.knx-tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+
+    i { font-size: 1.4rem; color: $knx-azul-claro; margin-bottom: 14px; display: block; }
+    p { margin: 0; }
+}
+
+.knx-formacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: $text-primary;
+    font-weight: 600;
+    margin: 0 0 24px;
+
+    i { color: $p-500; }
+}
+
+.knx-pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 32px 0 40px;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+
+    li {
+        counter-increment: paso;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 20px;
+        align-items: start;
+    }
+
+    li::before {
+        content: counter(paso);
+        grid-row: span 2;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: $p-50;
+        color: $p-500;
+        font-family: $font-primary;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    h3 { margin-top: 10px; }
+    p { margin: 0; color: $text-secondary; max-width: 680px; }
+}
+
+.knx-instaladores {
+    border: 1px solid $knx-borde;
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+
+    p { margin: 0; color: $text-secondary; max-width: 640px; }
+    strong { color: $text-primary; }
+}
+
+.knx-faq {
+    details {
+        background: #fff;
+        border: 1px solid $knx-borde;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 18px 48px 18px 20px;
+        font-family: $font-primary;
+        font-weight: 700;
+        color: $dark-bg;
+        position: relative;
+
+        &::-webkit-details-marker { display: none; }
+        &::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $p-500;
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+    }
+
+    details[open] summary::after { content: '−'; }
+    details p { margin: 0; padding: 0 20px 20px; color: $text-secondary; }
+}
+
+.knx-cta {
+    background: $dark-bg;
+    padding: 72px 0;
+
+    h2 { color: #fff; }
+    p { color: rgba(255, 255, 255, 0.8); margin: 0 0 28px; max-width: 600px; }
+}
+
+@media (max-width: 860px) {
+    .knx-dos, .knx-comparar { grid-template-columns: 1fr; gap: 28px; }
+    .knx-tres { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 576px) {
+    .knx-hero { padding: 96px 0 48px; }
+    .knx-sec, .knx-cta { padding: 56px 0; }
+    .knx-caja { padding: 22px; }
+    .knx-pasos li { grid-template-columns: 36px 1fr; column-gap: 14px; }
+    .knx-pasos li::before { width: 36px; height: 36px; }
+    .knx-pasos h3 { margin-top: 6px; }
+}

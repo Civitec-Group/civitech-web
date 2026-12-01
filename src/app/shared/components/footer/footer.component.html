@@ -59,6 +59,13 @@
               </li>
 
               <li>
+                <a routerLink="/knx-zaragoza" routerLinkActive="active-link"
+                  [routerLinkActiveOptions]="{ exact: true }" class="text-decoration-none color-gris">
+                  KNX en Zaragoza
+                </a>
+              </li>
+
+              <li>
                 <a href="#" (click)="navigateTo('/proyectos'); $event.preventDefault();" routerLink="/proyectos"
                   routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
                   class="text-decoration-none color-gris">

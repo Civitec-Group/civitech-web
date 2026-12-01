@@ -16,6 +16,8 @@ import { InstalladoresComponent } from './instaladores/instaladores.component';
 import { EmpresasComponent } from './empresas/empresas.component';
 import { EmpresaDetalleComponent } from './empresa-detalle/empresa-detalle.component';
 import { NotFoundComponent } from './not-found/not-found.component';
+import { KnxComponent } from './knx/knx.component';
+import { KnxOHaComponent } from './knx/knx-o-ha.component';
 
 
 @NgModule({
@@ -33,7 +35,9 @@ import { NotFoundComponent } from './not-found/not-found.component';
     InstalladoresComponent,
     EmpresasComponent,
     EmpresaDetalleComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    KnxComponent,
+    KnxOHaComponent
   ],
   imports: [
     CommonModule,

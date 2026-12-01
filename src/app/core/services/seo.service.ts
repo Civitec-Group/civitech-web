@@ -4,6 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { KNX_SEO, KNX_HA_SEO } from '../data/knx.data';
 
 export interface SeoConfig {
     title: string;
@@ -138,6 +139,8 @@ export class SeoService {
                 url: `${this.baseUrl}/empresas/trasteros`,
                 image: `${this.baseUrl}/assets/images/usecase-business.png`
             },
+            '/knx-zaragoza': KNX_SEO,
+            '/knx-zaragoza/knx-o-home-assistant': KNX_HA_SEO,
             '/empresas/hoteles': {
                 title: 'Domótica para hoteles · Civitec Zaragoza',
                 description: 'Domótica para hoteles y apartamentos en Zaragoza: check-in remoto, climatización por habitación, ahorro energético.',
