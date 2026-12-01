@@ -7,8 +7,9 @@
             <nav class="knx-crumbs" aria-label="Migas de pan">
                 <a routerLink="/">Inicio</a><span aria-hidden="true">/</span><span>KNX en Zaragoza</span>
             </nav>
-            <p class="knx-sello" *ngIf="knxPartner">
-                <i class="fas fa-certificate" aria-hidden="true"></i> KNX Partner certificado
+            <p class="knx-sello" *ngIf="partnerTxt" [class.en-curso]="knxPartner === 'formacion'">
+                <i class="fas" [ngClass]="knxPartner === 'certificado' ? 'fa-certificate' : 'fa-graduation-cap'" aria-hidden="true"></i>
+                {{ partnerTxt.sello }}
             </p>
             <p class="knx-eyebrow">Integración KNX · Zaragoza y Aragón</p>
             <h1>Instalador e integrador KNX en Zaragoza</h1>
@@ -111,9 +112,9 @@
         <div class="container knx-wrap">
             <p class="knx-eyebrow azul">Cómo trabajamos</p>
             <h2>Tu electricista cablea. Nosotros proyectamos, programamos y lo ponemos en marcha</h2>
-            <p class="knx-formacion" *ngIf="knxPartner">
-                <i class="fas fa-certificate" aria-hidden="true"></i>
-                Integración a cargo de un KNX Partner certificado por KNX Association.
+            <p class="knx-formacion" *ngIf="partnerTxt">
+                <i class="fas" [ngClass]="knxPartner === 'certificado' ? 'fa-certificate' : 'fa-graduation-cap'" aria-hidden="true"></i>
+                {{ partnerTxt.linea }}
                 <a *ngIf="knxPartnerUrl" [href]="knxPartnerUrl" target="_blank" rel="noopener">Ver ficha en knx.org</a>
             </p>
             <ol class="knx-pasos">
@@ -150,8 +151,35 @@
         </div>
     </section>
 
-    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <!-- ===== PROYECTO EN MARCHA Y HERRAMIENTAS ===== -->
     <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <p class="knx-eyebrow azul">En obra ahora</p>
+            <h2>Un proyecto KNX en marcha</h2>
+            <div class="knx-proyecto">
+                <div class="knx-caja">
+                    <h3>Chalet de cuatro plantas</h3>
+                    <ul>
+                        <li>Iluminación con DALI, persianas y calefacción por el bus KNX.</li>
+                        <li>Órdenes generales: apagar toda la casa o bajar las persianas de una planta con un toque.</li>
+                        <li>Aparatos Gira y JUNG en la misma línea, programados juntos con ETS.</li>
+                        <li>Visualización en pantalla Gira X1.</li>
+                        <li>Mapa de circuitos compartido con el instalador.</li>
+                    </ul>
+                    <p class="knx-nota">No damos el nombre del cliente ni enseñamos su casa sin su permiso.</p>
+                </div>
+                <dl class="knx-datos">
+                    <div><dt>Programación</dt><dd>ETS6 Professional</dd></div>
+                    <div><dt>Visualización</dt><dd>Gira X1, y Home Assistant si se quiere app y voz</dd></div>
+                    <div><dt>Material</dt><dd>Gira y JUNG, a través de distribuidor; cualquier fabricante KNX</dd></div>
+                    <div><dt>Entrega</dt><dd>Proyecto ETS, documentación de lo instalado y formación de uso</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <section class="knx-sec">
         <div class="container knx-wrap knx-estrecho">
             <h2>Preguntas frecuentes sobre KNX</h2>
             <div class="knx-faq">
@@ -168,9 +196,12 @@
         <div class="container knx-wrap">
             <h2>¿Tienes un proyecto KNX en Zaragoza?</h2>
             <p>Pásanos los planos o la lista de material y te decimos qué falta y cómo lo haríamos.</p>
-            <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp
-            </a>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp
+                </a>
+                <a class="knx-link-claro" href="tel:+34624074920">o llámanos al 624 074 920</a>
+            </div>
         </div>
     </section>
 </article>

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
-import { KNX_PARTNER, KNX_PARTNER_URL, KNX_FAQS, KNX_WHATSAPP, KNX_SEO } from '../../core/data/knx.data';
+import { KNX_PARTNER, KNX_PARTNER_URL, KNX_PARTNER_TEXTOS, KNX_FAQS, KNX_WHATSAPP, KNX_SEO } from '../../core/data/knx.data';
 
 
 @Component({
@@ -10,7 +10,9 @@ import { KNX_PARTNER, KNX_PARTNER_URL, KNX_FAQS, KNX_WHATSAPP, KNX_SEO } from '.
 })
 export class KnxComponent implements OnInit, OnDestroy {
     readonly knxPartner = KNX_PARTNER;
-    readonly knxPartnerUrl = KNX_PARTNER_URL;
+    readonly knxPartnerUrl = KNX_PARTNER === 'certificado' ? KNX_PARTNER_URL : '';
+    /** Sello y línea del estado actual; null con false. */
+    readonly partnerTxt = KNX_PARTNER ? KNX_PARTNER_TEXTOS[KNX_PARTNER] : null;
     readonly faqs = KNX_FAQS;
     readonly whatsapp = KNX_WHATSAPP;
 
@@ -53,8 +55,8 @@ export class KnxComponent implements OnInit, OnDestroy {
             }))
         }, 'schema-FAQPage');
 
-        if (this.knxPartner) {
-            // Mismo @id que la ficha de empresa de index.html: Google lo une al LocalBusiness.
+        if (this.knxPartner === 'certificado') {
+            // Solo con el certificado en la mano (nunca en 'formacion'). Mismo @id que la ficha de empresa de index.html: Google lo une al LocalBusiness.
             this.seo.addStructuredData({
                 '@context': 'https://schema.org',
                 '@type': 'LocalBusiness',

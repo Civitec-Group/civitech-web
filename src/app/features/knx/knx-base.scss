@@ -84,6 +84,9 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
     margin: 0 0 16px;
 
     i { color: $knx-azul-claro; }
+
+    // En curso: borde discontinuo, para que no se lea como un sello de certificado
+    &.en-curso { border-style: dashed; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
 }
 
 .knx-acciones {
@@ -200,6 +203,15 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 
 .knx-nota { margin: 16px 0 0; font-size: 0.92rem; color: $text-muted; }
 
+.knx-proyecto {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+
+    .knx-datos { background: #fff; }
+}
+
 .knx-tres {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -313,7 +325,7 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 }
 
 @media (max-width: 860px) {
-    .knx-dos, .knx-comparar { grid-template-columns: 1fr; gap: 28px; }
+    .knx-dos, .knx-comparar, .knx-proyecto { grid-template-columns: 1fr; gap: 28px; }
     .knx-tres { grid-template-columns: 1fr; gap: 28px; }
 }
 

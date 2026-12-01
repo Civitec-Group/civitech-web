@@ -1,13 +1,16 @@
 /**
  * Páginas de KNX (1-dic-2026): /knx-zaragoza/ y /knx-zaragoza/knx-o-home-assistant/.
  *
- * ── EL INTERRUPTOR DE «KNX PARTNER» ─────────────────────────────────────────────────────────────
- * KNX_PARTNER sigue en false hasta que Xim apruebe los DOS exámenes del curso oficial, el teórico
- * y el práctico: así se es KNX Partner según el temario de KNX Association, p. 21
- * (references/knx/curso-knx-partner/01-argumentos-del-sistema.md). El práctico es el viernes 4-dic-2026.
- * Con false no sale NADA de Partner: ni el sello, ni la línea de formación, ni la pregunta frecuente,
- * ni el schema. Para activarlo basta con poner true (y, si se quiere, KNX_PARTNER_URL con la ficha
- * del buscador de knx.org cuando aparezca).
+ * ── EL INTERRUPTOR DE «KNX PARTNER»: TRES ESTADOS ───────────────────────────────────────────────
+ * Se es KNX Partner al aprobar los DOS exámenes del curso oficial, teórico y práctico (temario de KNX
+ * Association, p. 21, references/knx/curso-knx-partner/01-argumentos-del-sistema.md).
+ *   false          → no sale nada de Partner.
+ *   'formacion'    → lo que es verdad mientras dura el curso: «en certificación oficial KNX Partner» (curso
+ *                    oficial en el centro de formación de Gira, Madrid, 1-4 dic-2026; memoria
+ *                    curso-knx-partner-gira-1-4-dic-2026-11-26). Sin logo y sin hasCredential en el schema.
+ *   'certificado'  → SOLO cuando Xim haya aprobado teórico y práctico: sello «KNX Partner certificado»,
+ *                    pregunta frecuente y hasCredential en el schema. Si se tiene, KNX_PARTNER_URL con la
+ *                    ficha del buscador de knx.org.
  * ────────────────────────────────────────────────────────────────────────────────────────────────
  *
  * FUENTES (REGLA #0: nada sin fuente; las páginas son del temario oficial del curso básico KNX):
@@ -23,11 +26,32 @@
  * - Cómo trabajamos (BOM, huecos, mapa con el electricista, ETS, puesta en marcha, entrega):
  *   .claude/skills/knx/SKILL.md · Cuándo KNX y cuándo otra cosa: references/catalog/ecosistemas-seleccion.md
  * - Zona de servicio: misma frase que el FAQPage general de src/index.html.
+ * - Proyecto en marcha (sin nombre del cliente, sin fotos): chalet de 4 plantas con visualización Gira X1
+ *   (.claude/skills/knx/SKILL.md y references/catalog/ecosistemas-seleccion.md §KNX); Gira y JUNG en la
+ *   misma línea (curso-knx-partner/01-argumentos-del-sistema.md, «Para Sauce 81»); DALI con la DCA, persianas,
+ *   calefacción y órdenes generales (skill /knx §5b, puesta-en-marcha-obra.md, commit 035cbb7 del 1-dic-2026).
+ * - ETS6 Professional: memoria curso-knx-partner-gira-1-4-dic-2026-11-26 («Tiene ETS6 Professional»).
+ * - «Qué es un KNX Partner»: temario p. 21. «Seguir una instalación de otro»: el ETS documenta la instalación
+ *   completa y es compatible hacia atrás (p. 14).
+ * - Competencia mirada el 2-dic-2026: projects/civitech-seo/knx/COMPETENCIA.md.
  */
 
-export const KNX_PARTNER = false;
-/** Ficha en el buscador de partners de knx.org. Vacía = no se enlaza. Solo se usa con KNX_PARTNER = true. */
+export type EstadoKnxPartner = false | 'formacion' | 'certificado';
+export const KNX_PARTNER: EstadoKnxPartner = 'formacion';
+/** Ficha en el buscador de partners de knx.org. Vacía = no se enlaza. Solo se usa con 'certificado'. */
 export const KNX_PARTNER_URL = '';
+
+/** Textos de cada estado. false no tiene textos: no sale nada. */
+export const KNX_PARTNER_TEXTOS = {
+    formacion: {
+        sello: 'En certificación oficial KNX Partner · curso de Gira, diciembre de 2026',
+        linea: 'Estamos haciendo el curso oficial KNX Partner en el centro de formación de Gira (Madrid, diciembre de 2026), con examen teórico y práctico.'
+    },
+    certificado: {
+        sello: 'KNX Partner certificado',
+        linea: 'Integración a cargo de un KNX Partner certificado por KNX Association.'
+    }
+};
 
 export interface KnxFaq { pregunta: string; respuesta: string; }
 
@@ -56,6 +80,10 @@ const FAQS_BASE: KnxFaq[] = [
         respuesta: 'La instalación KNX sigue funcionando: cada aparato lleva su propio microcontrolador y no depende de un servidor ni de una nube. Internet solo hace falta para manejarla desde fuera de casa.'
     },
     {
+        pregunta: '¿Podéis seguir una instalación KNX que empezó otra empresa?',
+        respuesta: 'Sí, si tenemos el proyecto ETS de la instalación: ahí está documentado todo lo que hay en el bus, y ETS abre proyectos de versiones anteriores. Sin ese fichero, primero hay que ver qué hay instalado y cómo está programado.'
+    },
+    {
         pregunta: '¿Cuánto cuesta integrar una instalación KNX?',
         respuesta: 'Depende de cuántos aparatos y funciones lleve. La integración (proyecto, programación, puesta en marcha y documentación) se presupuesta aparte del material, que suministra el distribuidor. Pásanos el proyecto o la lista de material y te decimos qué falta y cuánto es.'
     },
@@ -65,12 +93,26 @@ const FAQS_BASE: KnxFaq[] = [
     }
 ];
 
-const FAQ_PARTNER: KnxFaq = {
-    pregunta: '¿Sois KNX Partner?',
-    respuesta: 'Sí. Hemos aprobado el curso oficial KNX Partner, con examen teórico y práctico, en un centro de formación certificado por KNX Association.'
+const FAQ_QUE_ES_PARTNER: KnxFaq = {
+    pregunta: '¿Qué es un KNX Partner?',
+    respuesta: 'Es el profesional que ha hecho el curso oficial KNX en un centro de formación certificado y ha aprobado los dos exámenes, el teórico y el práctico. Recibe un certificado oficial y aparece en el buscador de instaladores de knx.org.'
 };
 
-export const KNX_FAQS: KnxFaq[] = KNX_PARTNER ? [FAQ_PARTNER, ...FAQS_BASE] : FAQS_BASE;
+const FAQ_PARTNER: { [k: string]: KnxFaq } = {
+    formacion: {
+        pregunta: '¿Sois KNX Partner?',
+        respuesta: 'Estamos en ello: en diciembre de 2026 hacemos el curso oficial KNX Partner en el centro de formación de Gira, con examen teórico y práctico. Cuando aprobemos, lo pondremos aquí.'
+    },
+    certificado: {
+        pregunta: '¿Sois KNX Partner?',
+        respuesta: 'Sí. Hemos aprobado el curso oficial KNX Partner, con examen teórico y práctico, en un centro de formación certificado por KNX Association.'
+    }
+};
+
+/** Con Partner en marcha o aprobado, las dos preguntas de Partner van primero; sin él, «qué es» va al final. */
+export const KNX_FAQS: KnxFaq[] = KNX_PARTNER
+    ? [FAQ_PARTNER[KNX_PARTNER], FAQ_QUE_ES_PARTNER, ...FAQS_BASE]
+    : [...FAQS_BASE, FAQ_QUE_ES_PARTNER];
 
 /** Título, descripción y canonical de las dos páginas. Los usan los componentes y el mapa de SeoService. */
 export const KNX_SEO = {
