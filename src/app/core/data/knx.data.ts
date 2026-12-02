@@ -19,10 +19,14 @@
  * - TP, el preferido para obra nueva, grandes reformas y máxima fiabilidad: p. 8
  * - S-Mode con ETS, una herramienta para todos los fabricantes: p. 10 y 13-14 · interoperabilidad: p. 11
  * - Compatibilidad hacia atrás de más de 30 años: p. 15 · asistentes de voz como ejemplo de uso: p. 17-19
- * - Home Assistant: «Open source home automation that puts local control and privacy first»
- *   (home-assistant.io) · integración KNX oficial, «Local Push», que «requires a local KNX/IP interface
- *   or router» y permite «control KNX devices, act on telegrams and forward state changes from other
- *   integrations entities to your KNX bus» (home-assistant.io/integrations/knx, leída el 1-dic-2026).
+ * - SIN Home Assistant en la landing (Xim, 2-dic-2026: «no menciones home assistant ahí, básate en los
+ *   demás»). App, voz y remoto, con Gira: references/knx/gira/README.md → app y voz se configuran en el GPA
+ *   (X1 p. 12/20, 25); Alexa/Google con X1 2.4 + S1 + portal (p. 58-59); Siri con los Atajos de iOS de la
+ *   app Smart Home (novedades p. 36-37); acceso remoto con el S1 y mantenimiento remoto del ETS (S1 p. 9-11).
+ *   Juntar cámaras, cerradura o clima de otras marcas en la misma app: lo que hace Civitec Home.
+ * - Solución completa, también el electricista (Xim, 2-dic-2026: «no digas tu electricista cablea, eso lo
+ *   buscamos nosotros, le damos solución completa»). La división de instalación eléctrica: context/work.md.
+ * - El artículo /knx-zaragoza/knx-o-home-assistant/ sigue en sus propios datos (KNX_HA_SEO).
  * - Cómo trabajamos (BOM, huecos, mapa con el electricista, ETS, puesta en marcha, entrega):
  *   .claude/skills/knx/SKILL.md · Cuándo KNX y cuándo otra cosa: references/catalog/ecosistemas-seleccion.md
  * - Zona de servicio: misma frase que el FAQPage general de src/index.html.
@@ -61,7 +65,7 @@ export const KNX_WHATSAPP = 'https://wa.me/34624074920?text=' +
 const FAQS_BASE: KnxFaq[] = [
     {
         pregunta: '¿Qué hace un integrador KNX?',
-        respuesta: 'Proyecta la lógica de la instalación, programa cada aparato con ETS (la herramienta oficial de KNX), la pone en marcha y la deja documentada. El cableado lo hace el electricista: nosotros nos coordinamos con él desde el principio.'
+        respuesta: 'Proyecta la lógica de la instalación, programa cada aparato con ETS (la herramienta oficial de KNX), la pone en marcha y la deja documentada. Nosotros te damos además la instalación completa, también la parte eléctrica: un solo interlocutor de principio a fin.'
     },
     {
         pregunta: '¿Necesito obra para tener KNX?',
@@ -73,7 +77,7 @@ const FAQS_BASE: KnxFaq[] = [
     },
     {
         pregunta: '¿Se puede manejar KNX desde el móvil y con la voz?',
-        respuesta: 'Sí. Con la visualización del fabricante o con Home Assistant, que tiene una integración oficial de KNX y funciona en local. Con Home Assistant, KNX queda en la misma app que las cámaras, la cerradura o el clima de otras marcas, y se puede manejar con la voz.'
+        respuesta: 'Sí. Con la visualización del fabricante: en nuestros proyectos, Gira X1, con su app en el móvil, voz con Alexa o Google y Siri desde el iPhone. Y si quieres las cámaras, la cerradura o el clima de otras marcas en la misma app, también lo integramos.'
     },
     {
         pregunta: '¿Qué pasa si se cae internet?',
@@ -117,8 +121,8 @@ export const KNX_FAQS: KnxFaq[] = KNX_PARTNER
 /** Título, descripción y canonical de las dos páginas. Los usan los componentes y el mapa de SeoService. */
 export const KNX_SEO = {
     title: 'Instalador e integrador KNX en Zaragoza | Civitec Domótica',
-    description: 'Integrador KNX en Zaragoza: proyecto y programación con ETS, puesta en marcha con tu electricista y KNX con Home Assistant para app, voz y vigilancia remota.',
-    keywords: 'knx zaragoza, instalador knx zaragoza, integrador knx zaragoza, programacion knx, knx home assistant, domotica knx aragon',
+    description: 'Instalación KNX completa en Zaragoza: proyecto, instalación eléctrica, programación con ETS y puesta en marcha. App en el móvil, voz y acceso remoto.',
+    keywords: 'knx zaragoza, instalador knx zaragoza, integrador knx zaragoza, programacion knx, instalacion knx, domotica knx aragon',
     url: 'https://civitech.es/knx-zaragoza'
 };
 
