@@ -1,5 +1,6 @@
 /**
- * Páginas de KNX (1-dic-2026): /knx-zaragoza/ y /knx-zaragoza/knx-o-home-assistant/.
+ * Página de KNX (1-dic-2026): /knx-zaragoza/. El artículo «KNX o Home Assistant» se quitó el 3-dic-2026
+ * (Xim: «quita el artículo de home assistant»); su URL redirige con 301 aquí (functions/_middleware.js).
  *
  * ── EL INTERRUPTOR DE «KNX PARTNER»: TRES ESTADOS ───────────────────────────────────────────────
  * Se es KNX Partner al aprobar los DOS exámenes del curso oficial, teórico y práctico (temario de KNX
@@ -26,7 +27,6 @@
  *   Juntar cámaras, cerradura o clima de otras marcas en la misma app: lo que hace Civitec Home.
  * - Solución completa, también el electricista (Xim, 2-dic-2026: «no digas tu electricista cablea, eso lo
  *   buscamos nosotros, le damos solución completa»). La división de instalación eléctrica: context/work.md.
- * - El artículo /knx-zaragoza/knx-o-home-assistant/ sigue en sus propios datos (KNX_HA_SEO).
  * - Cómo trabajamos (BOM, huecos, mapa con el electricista, ETS, puesta en marcha, entrega):
  *   .claude/skills/knx/SKILL.md · Cuándo KNX y cuándo otra cosa: references/catalog/ecosistemas-seleccion.md
  * - Zona de servicio: misma frase que el FAQPage general de src/index.html.
@@ -124,11 +124,4 @@ export const KNX_SEO = {
     description: 'Instalación KNX completa en Zaragoza: proyecto, instalación eléctrica, programación con ETS y puesta en marcha. App en el móvil, voz y acceso remoto.',
     keywords: 'knx zaragoza, instalador knx zaragoza, integrador knx zaragoza, programacion knx, instalacion knx, domotica knx aragon',
     url: 'https://civitech.es/knx-zaragoza'
-};
-
-export const KNX_HA_SEO = {
-    title: 'KNX o Home Assistant: cuál elegir para tu casa | Civitec Domótica',
-    description: 'KNX y Home Assistant no compiten: uno es el estándar de la instalación y el otro la plataforma que lo une todo. Cuándo conviene cada uno y cuándo los dos.',
-    keywords: 'knx o home assistant, knx vs home assistant, knx home assistant, domotica knx, que es knx, home assistant zaragoza',
-    url: 'https://civitech.es/knx-zaragoza/knx-o-home-assistant'
 };

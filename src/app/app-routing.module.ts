@@ -16,7 +16,6 @@ import { AvisoLegalComponent } from './features/legal/aviso-legal.component';
 import { PoliticaCookiesComponent } from './features/legal/politica-cookies.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 import { KnxComponent } from './features/knx/knx.component';
-import { KnxOHaComponent } from './features/knx/knx-o-ha.component';
 
 const routes: Routes = [
   { path: '', component: AcercaDeNosotrosComponent, pathMatch: 'full' },
@@ -29,7 +28,6 @@ const routes: Routes = [
   { path: 'empresas', component: EmpresasComponent },
   { path: 'empresas/:slug', component: EmpresaDetalleComponent },
   { path: 'knx-zaragoza', component: KnxComponent },
-  { path: 'knx-zaragoza/knx-o-home-assistant', component: KnxOHaComponent },
   { path: 'contactanos', component: ContactanosComponent },
   { path: 'gracias', component: GraciasComponent },
   { path: 'politica-privacidad', component: PoliticaPrivacidadComponent },
