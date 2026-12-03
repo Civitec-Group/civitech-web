@@ -9,7 +9,7 @@
  *   'formacion'    → lo que es verdad mientras dura el curso: «en certificación oficial KNX Partner» (curso
  *                    oficial en el centro de formación de Gira, Madrid, 1-4 dic-2026; memoria
  *                    curso-knx-partner-gira-1-4-dic-2026-11-26). Sin logo y sin hasCredential en el schema.
- *   'certificado'  → SOLO cuando Xim haya aprobado teórico y práctico: sello «KNX Partner certificado»,
+ *   'certificado'  → ACTIVO desde el 3-dic-2026 (Xim: «ya he aprobado todo»). SOLO cuando se ha aprobado teórico y práctico: sello «KNX Partner certificado»,
  *                    pregunta frecuente y hasCredential en el schema. Si se tiene, KNX_PARTNER_URL con la
  *                    ficha del buscador de knx.org.
  * ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -41,7 +41,7 @@
  */
 
 export type EstadoKnxPartner = false | 'formacion' | 'certificado';
-export const KNX_PARTNER: EstadoKnxPartner = 'formacion';
+export const KNX_PARTNER: EstadoKnxPartner = 'certificado';
 /** Ficha en el buscador de partners de knx.org. Vacía = no se enlaza. Solo se usa con 'certificado'. */
 export const KNX_PARTNER_URL = '';
 

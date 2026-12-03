@@ -94,6 +94,14 @@
         </li>
 
         <li>
+          <a href="#" (click)="navigateTo('/knx-zaragoza'); $event.preventDefault();" routerLink="/knx-zaragoza"
+            routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
+            class="text-decoration-none text-shadow">
+            KNX
+          </a>
+        </li>
+
+        <li>
           <a href="#" (click)="navigateTo('/proyectos'); $event.preventDefault();" routerLink="/proyectos"
             routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
             class="text-decoration-none text-shadow">
