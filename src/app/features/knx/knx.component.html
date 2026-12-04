@@ -112,11 +112,16 @@
         <div class="container knx-wrap">
             <p class="knx-eyebrow azul">Cómo trabajamos</p>
             <h2>Nos encargamos de todo: proyecto, instalación, programación y puesta en marcha</h2>
-            <p class="knx-formacion" *ngIf="partnerTxt">
-                <i class="fas" [ngClass]="knxPartner === 'certificado' ? 'fa-certificate' : 'fa-graduation-cap'" aria-hidden="true"></i>
-                {{ partnerTxt.linea }}
-                <a *ngIf="knxPartnerUrl" [href]="knxPartnerUrl" target="_blank" rel="noopener">Ver ficha en knx.org</a>
-            </p>
+            <div class="knx-partner" *ngIf="partnerTxt">
+                <!-- Logo oficial de MyKNX, tal y como se entrega (contrato KNX Partnership: no se modifica) -->
+                <img *ngIf="knxPartner === 'certificado'" class="knx-partner-logo" src="/assets/images/knx-partner-logo.jpg"
+                    width="140" height="87" alt="KNX Partner" loading="lazy">
+                <p class="knx-formacion">
+                    <i *ngIf="knxPartner !== 'certificado'" class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    {{ partnerTxt.linea }}
+                    <a *ngIf="knxPartnerUrl" [href]="knxPartnerUrl" target="_blank" rel="noopener">Ver ficha en knx.org</a>
+                </p>
+            </div>
             <ol class="knx-pasos">
                 <li>
                     <h3>Revisamos el proyecto y el material</h3>

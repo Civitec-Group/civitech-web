@@ -37,6 +37,12 @@
  * - ETS6 Professional: memoria curso-knx-partner-gira-1-4-dic-2026-11-26 («Tiene ETS6 Professional»).
  * - «Qué es un KNX Partner»: temario p. 21. «Seguir una instalación de otro»: el ETS documenta la instalación
  *   completa y es compatible hacia atrás (p. 14).
+ * - Partner nº 153113, KNX Basic course, 04/12/2026: certificado de KNX Association
+ *   (01_Empresa/Otros/2026-12-04_Certificado_KNX_Partner_153113_Joaquim_Bravo.pdf).
+ * - Logo KNX Partner: el oficial de MyKNX, sin modificar (contrato KNX Partnership v02.00.00, cláusula 1:
+ *   «tal y como se entrega… no puede ser modificado»; 01_Empresa/Otros/2026-12-04_Contrato_KNX_Partnership_uso_del_logo.pdf).
+ * - «El proyecto ETS es tuyo»: mismo contrato, cláusula 1, Código de Conducta: en la entrega se transfiere al
+ *   propietario una copia del proyecto ETS exportado.
  * - Competencia mirada el 2-dic-2026: projects/civitech-seo/knx/COMPETENCIA.md.
  */
 
@@ -44,6 +50,8 @@ export type EstadoKnxPartner = false | 'formacion' | 'certificado';
 export const KNX_PARTNER: EstadoKnxPartner = 'certificado';
 /** Ficha en el buscador de partners de knx.org. Vacía = no se enlaza. Solo se usa con 'certificado'. */
 export const KNX_PARTNER_URL = '';
+/** Número de Partner del certificado de KNX Association (4-dic-2026). */
+export const KNX_PARTNER_NUM = '153113';
 
 /** Textos de cada estado. false no tiene textos: no sale nada. */
 export const KNX_PARTNER_TEXTOS = {
@@ -53,7 +61,7 @@ export const KNX_PARTNER_TEXTOS = {
     },
     certificado: {
         sello: 'KNX Partner certificado',
-        linea: 'Integración a cargo de un KNX Partner certificado por KNX Association.'
+        linea: 'Integración a cargo de un KNX Partner certificado por KNX Association: Partner nº 153113.'
     }
 };
 
@@ -88,6 +96,10 @@ const FAQS_BASE: KnxFaq[] = [
         respuesta: 'Sí, si tenemos el proyecto ETS de la instalación: ahí está documentado todo lo que hay en el bus, y ETS abre proyectos de versiones anteriores. Sin ese fichero, primero hay que ver qué hay instalado y cómo está programado.'
     },
     {
+        pregunta: '¿El proyecto ETS de mi casa es mío?',
+        respuesta: 'Sí. Al entregar la instalación te damos una copia del proyecto ETS exportado, como pide el código de conducta de KNX a sus Partners. Con ese fichero, cualquier integrador KNX puede ampliar o mantener tu instalación: no quedas atado a nosotros.'
+    },
+    {
         pregunta: '¿Cuánto cuesta integrar una instalación KNX?',
         respuesta: 'Depende de cuántos aparatos y funciones lleve. La integración (proyecto, programación, puesta en marcha y documentación) se presupuesta aparte del material, que suministra el distribuidor. Pásanos el proyecto o la lista de material y te decimos qué falta y cuánto es.'
     },
@@ -109,7 +121,7 @@ const FAQ_PARTNER: { [k: string]: KnxFaq } = {
     },
     certificado: {
         pregunta: '¿Sois KNX Partner?',
-        respuesta: 'Sí. Hemos aprobado el curso oficial KNX Partner, con examen teórico y práctico, en un centro de formación certificado por KNX Association.'
+        respuesta: 'Sí, somos KNX Partner nº 153113. Hemos aprobado el curso oficial KNX Partner, con examen teórico y práctico, en un centro de formación certificado por KNX Association (diciembre de 2026).'
     }
 };
 

@@ -221,6 +221,24 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
     p { margin: 0; }
 }
 
+// Logo oficial KNX Partner + la línea con el número. El logo va sobre blanco, como se entrega.
+.knx-partner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin: 0 0 24px;
+
+    .knx-formacion { margin: 0; flex: 1 1 260px; }
+}
+
+.knx-partner-logo {
+    display: block;
+    width: 140px;
+    height: auto;
+    background: #fff;
+}
+
 .knx-formacion {
     display: flex;
     flex-wrap: wrap;

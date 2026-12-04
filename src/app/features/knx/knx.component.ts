@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
-import { KNX_PARTNER, KNX_PARTNER_URL, KNX_PARTNER_TEXTOS, KNX_FAQS, KNX_WHATSAPP, KNX_SEO } from '../../core/data/knx.data';
+import { KNX_PARTNER, KNX_PARTNER_URL, KNX_PARTNER_NUM, KNX_PARTNER_TEXTOS, KNX_FAQS, KNX_WHATSAPP, KNX_SEO } from '../../core/data/knx.data';
 
 
 @Component({
@@ -64,6 +64,7 @@ export class KnxComponent implements OnInit, OnDestroy {
                 hasCredential: {
                     '@type': 'EducationalOccupationalCredential',
                     name: 'KNX Partner',
+                    identifier: KNX_PARTNER_NUM,
                     credentialCategory: 'certificate',
                     recognizedBy: { '@type': 'Organization', name: 'KNX Association', url: 'https://www.knx.org' }
                 }
