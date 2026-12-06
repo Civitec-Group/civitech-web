@@ -72,7 +72,8 @@ export const KNX_PARTNER_TEXTOS = {
  * y cláusula (6) «the reference to Gira must be maintained» → cada foto lleva el crédito exacto de su ficha
  * («Indication of the creator and the source of the image»). No se usan fotos de proyectos de referencia ni las
  * marcadas como imagen con licencia (Lizenzbild). El pie solo dice lo que pone la ficha (título y nombre del fichero
- * original: todas son la pantalla Gira G1). Detalle: research/2026-12-06_material-publico-gira-knx-web.md.
+ * original). Fuera, aunque estén en la base: las «Lizenzbild» (19794, 19799) y las de Shutterstock (20281,
+ * el portátil con el GPA): una licencia de stock no la cede Gira. Detalle: research/2026-12-06_material-publico-gira-knx-web.md.
  */
 export interface KnxFoto {
     /** Número de imagen en la Gira Media Database. */
@@ -90,24 +91,24 @@ export interface KnxFoto {
 const GIRA = 'Fuente: Gira Media Database';
 
 export const KNX_GALERIA: KnxFoto[] = [
-    { id: '19807', src: 'assets/images/knx/galeria/gira-19807.jpg', ancha: true, pos: 'center 20%',
+    { id: '19718', src: 'assets/images/knx/galeria/gira-19718.jpg', ancha: true,
+      alt: 'Cuadro eléctrico con aparatos KNX de Gira en carril DIN: servidor X1, S1 y pasarela DALI',
+      pie: 'En el cuadro: Gira X1, Gira S1 y una pasarela DALI', credito: GIRA },
+    { id: '19807', src: 'assets/images/knx/galeria/gira-19807.jpg', pos: 'left center',
       alt: 'Pantalla Gira G1 negra en la pared de un salón, con el menú en español',
-      pie: 'Pantalla Gira G1 en negro, con el menú en español', credito: GIRA },
-    { id: '20365', src: 'assets/images/knx/galeria/gira-20365.jpg',
-      alt: 'Pantalla Gira G1 de segunda generación en la pared de un pasillo',
-      pie: 'Gira G1 de segunda generación, en el pasillo', credito: GIRA },
+      pie: 'En la pared: la pantalla, con el menú en español', credito: GIRA },
     { id: '19841', src: 'assets/images/knx/galeria/gira-19841.jpg',
       alt: 'Un hombre en la cocina maneja la luz desde la pantalla Gira G1',
       pie: 'La luz de la cocina, desde la pantalla', credito: GIRA },
-    { id: '20104', src: 'assets/images/knx/galeria/gira-20104.jpg', ancha: true, pos: 'center 20%',
-      alt: 'Pantalla Gira G1 blanca en la pared de un salón',
-      pie: 'Gira G1 en blanco, en el salón', credito: 'Foto: Seifert PR · ' + GIRA },
-    { id: '19813', src: 'assets/images/knx/galeria/gira-19813.jpg',
+    { id: '19714', src: 'assets/images/knx/galeria/gira-19714.jpg', ancha: true,
+      alt: 'Pasillo de un edificio de oficinas con la iluminación encendida',
+      pie: 'También en edificios: la iluminación de unas oficinas', credito: GIRA },
+    { id: '19792', src: 'assets/images/knx/galeria/gira-19792.jpg',
+      alt: 'Una mujer en el sofá con una tablet, junto a la pantalla Gira G1',
+      pie: 'Vivienda con asistencia: pantalla y tablet', credito: GIRA },
+    { id: '19813', src: 'assets/images/knx/galeria/gira-19813.jpg', ancha: true, pos: 'right center',
       alt: 'Pantalla Gira G1 en la pared, junto a un sillón',
-      pie: 'Gira G1 junto a la zona de estar', credito: 'Foto: schmitz Visuelle Kommunikation · ' + GIRA },
-    { id: '20103', src: 'assets/images/knx/galeria/gira-20103.jpg', ancha: true, pos: 'center 20%',
-      alt: 'Pantalla Gira G1 blanca en una vivienda unifamiliar',
-      pie: 'Gira G1 en blanco, en una vivienda unifamiliar', credito: 'Foto: Seifert PR · ' + GIRA }
+      pie: 'Junto a la zona de estar', credito: 'Foto: schmitz Visuelle Kommunikation · ' + GIRA }
 ];
 
 export interface KnxFaq { pregunta: string; respuesta: string; }

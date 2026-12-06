@@ -48,11 +48,11 @@
 
         <!-- Galería: fotos de Gira, no de casas nuestras. Créditos y condiciones en knx.data.ts (KNX_GALERIA). -->
         <div class="container knx-wrap knx-galeria-bloque">
-            <p class="knx-eyebrow azul">Así se ve en casa</p>
-            <h2>Del cuadro no se ve nada. Se ven el pulsador y la pantalla</h2>
-            <p class="knx-intro">Casi toda la instalación KNX va en el cuadro y dentro de las paredes. Lo que queda a la
-                vista son los pulsadores y las pantallas, como esta de Gira, uno de los fabricantes con los que
-                trabajamos. Las fotos son de Gira, no de casas nuestras.</p>
+            <p class="knx-eyebrow azul">Así se ve KNX</p>
+            <h2>Del cuadro a la pared</h2>
+            <p class="knx-intro">Casi toda la instalación KNX va en el cuadro y dentro de las paredes. En la pared quedan
+                los pulsadores y las pantallas, y lo demás se maneja desde el móvil o la tablet. Las fotos son de Gira,
+                uno de los fabricantes con los que trabajamos, no de casas nuestras.</p>
             <div class="knx-galeria">
                 <figure *ngFor="let f of galeria" [class.ancha]="f.ancha">
                     <img [src]="f.src" [alt]="f.alt" [style.object-position]="f.pos || null" loading="lazy" decoding="async" width="1200" height="800">
