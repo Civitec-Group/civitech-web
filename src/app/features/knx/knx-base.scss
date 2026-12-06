@@ -203,6 +203,38 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 
 .knx-nota { margin: 16px 0 0; font-size: 0.92rem; color: $text-muted; }
 
+// Galería de fotos de Gira. Filas de 3 columnas que alternan ancha+estrecha; todas las fotos de una fila
+// miden lo mismo de alto (object-fit) y el pie va debajo, nunca encima de la foto.
+.knx-galeria-bloque { margin-top: 72px; }
+
+.knx-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 16px;
+
+    figure { margin: 0; min-width: 0; }
+    figure.ancha { grid-column: span 2; }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        background: $knx-gris;
+    }
+
+    figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px 2px 0;
+    }
+
+    .pie { font-family: $font-primary; font-size: 0.95rem; color: $dark-bg; }
+    .credito { font-size: 0.78rem; color: $text-muted; }
+}
+
 .knx-proyecto {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
@@ -345,12 +377,32 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 @media (max-width: 860px) {
     .knx-dos, .knx-comparar, .knx-proyecto { grid-template-columns: 1fr; gap: 28px; }
     .knx-tres { grid-template-columns: 1fr; gap: 28px; }
+    .knx-galeria { grid-template-columns: 1fr 1fr; }
+    .knx-galeria figure.ancha { grid-column: auto; }
+    .knx-galeria img { height: 240px; }
 }
 
 @media (max-width: 576px) {
     .knx-hero { padding: 96px 0 48px; }
     .knx-sec, .knx-cta { padding: 56px 0; }
     .knx-caja { padding: 22px; }
+    .knx-galeria-bloque { margin-top: 56px; }
+    // En móvil, una fila que se desliza de lado: seis fotos apiladas eran casi dos pantallas de scroll.
+    .knx-galeria {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 82%;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-right: -16px;
+        padding: 0 16px 8px 0;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+    .knx-galeria figure { scroll-snap-align: start; }
+    .knx-galeria figure.ancha { grid-column: auto; }
+    .knx-galeria img { height: auto; aspect-ratio: 4 / 3; }
     .knx-pasos li { grid-template-columns: 36px 1fr; column-gap: 14px; }
     .knx-pasos li::before { width: 36px; height: 36px; }
     .knx-pasos h3 { margin-top: 6px; }

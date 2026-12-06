@@ -65,6 +65,51 @@ export const KNX_PARTNER_TEXTOS = {
     }
 };
 
+/**
+ * Galería «Así se ve KNX en casa»: fotos de ambiente de Gira, NO de instalaciones nuestras (lo dice la sección).
+ * Fuente: Gira Media Database (media.gira.com), categoría KNX, tipo «Milieu picture». Condiciones de uso leídas el
+ * 6-dic-2026 en https://media.gira.com/en//nutzungsbedingungen.html: fotos de producto para uso editorial y publicitario,
+ * y cláusula (6) «the reference to Gira must be maintained» → cada foto lleva el crédito exacto de su ficha
+ * («Indication of the creator and the source of the image»). No se usan fotos de proyectos de referencia ni las
+ * marcadas como imagen con licencia (Lizenzbild). El pie solo dice lo que pone la ficha (título y nombre del fichero
+ * original: todas son la pantalla Gira G1). Detalle: research/2026-12-06_material-publico-gira-knx-web.md.
+ */
+export interface KnxFoto {
+    /** Número de imagen en la Gira Media Database. */
+    id: string;
+    src: string;
+    alt: string;
+    pie: string;
+    credito: string;
+    /** Ocupa dos columnas en escritorio. */
+    ancha?: boolean;
+    /** object-position del recorte, para que la pantalla no quede fuera. */
+    pos?: string;
+}
+
+const GIRA = 'Fuente: Gira Media Database';
+
+export const KNX_GALERIA: KnxFoto[] = [
+    { id: '19807', src: 'assets/images/knx/galeria/gira-19807.jpg', ancha: true, pos: 'center 20%',
+      alt: 'Pantalla Gira G1 negra en la pared de un salón, con el menú en español',
+      pie: 'Pantalla Gira G1 en negro, con el menú en español', credito: GIRA },
+    { id: '20365', src: 'assets/images/knx/galeria/gira-20365.jpg',
+      alt: 'Pantalla Gira G1 de segunda generación en la pared de un pasillo',
+      pie: 'Gira G1 de segunda generación, en el pasillo', credito: GIRA },
+    { id: '19841', src: 'assets/images/knx/galeria/gira-19841.jpg',
+      alt: 'Un hombre en la cocina maneja la luz desde la pantalla Gira G1',
+      pie: 'La luz de la cocina, desde la pantalla', credito: GIRA },
+    { id: '20104', src: 'assets/images/knx/galeria/gira-20104.jpg', ancha: true, pos: 'center 20%',
+      alt: 'Pantalla Gira G1 blanca en la pared de un salón',
+      pie: 'Gira G1 en blanco, en el salón', credito: 'Foto: Seifert PR · ' + GIRA },
+    { id: '19813', src: 'assets/images/knx/galeria/gira-19813.jpg',
+      alt: 'Pantalla Gira G1 en la pared, junto a un sillón',
+      pie: 'Gira G1 junto a la zona de estar', credito: 'Foto: schmitz Visuelle Kommunikation · ' + GIRA },
+    { id: '20103', src: 'assets/images/knx/galeria/gira-20103.jpg', ancha: true, pos: 'center 20%',
+      alt: 'Pantalla Gira G1 blanca en una vivienda unifamiliar',
+      pie: 'Gira G1 en blanco, en una vivienda unifamiliar', credito: 'Foto: Seifert PR · ' + GIRA }
+];
+
 export interface KnxFaq { pregunta: string; respuesta: string; }
 
 export const KNX_WHATSAPP = 'https://wa.me/34624074920?text=' +
