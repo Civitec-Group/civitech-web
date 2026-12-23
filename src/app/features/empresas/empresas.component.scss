@@ -136,7 +136,7 @@
         display: block;
         font-size: $text-3xl;
         font-weight: $font-extrabold;
-        color: $p-500;
+        color: #6ea0ff;
         line-height: 1;
     }
 
@@ -451,6 +451,23 @@ a.segmento-card {
 }
 
 .porqué-text {
+    .btn-primary {
+        align-items: center;
+        gap: $spacing-2;
+        background: $p-500;
+        color: white;
+        padding: $spacing-4 $spacing-8;
+        border-radius: $radius-full;
+        font-weight: $font-semibold;
+        text-decoration: none;
+        @include tr-smooth;
+
+        &:hover {
+            background: darken($p-500, 8%);
+            color: white;
+        }
+    }
+
     .eyebrow {
         display: inline-block;
         color: $p-500;

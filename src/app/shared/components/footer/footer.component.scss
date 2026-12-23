@@ -120,11 +120,16 @@
       flex-shrink: 0;
     }
 
+    @media (max-width: 767px) {
+      margin-bottom: $spacing-8;
+    }
+
     a {
+      color: inherit;
       @include tr-smooth;
 
       &:hover {
-        color: $p-400 !important;
+        color: white !important;
       }
     }
   }
