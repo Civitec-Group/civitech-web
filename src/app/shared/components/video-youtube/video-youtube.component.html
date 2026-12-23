@@ -1,0 +1,25 @@
+<div class="vyt" [class.vyt--varios]="videos.length > 1" *ngIf="videos.length">
+  <article class="vyt__video" *ngFor="let v of videos; trackBy: porId">
+    <div class="vyt__marco">
+      <button type="button" class="vyt__caratula" *ngIf="!v.abierto" (click)="v.abierto = true"
+        [attr.aria-label]="'Reproducir el vídeo: ' + v.titular">
+        <img [src]="v.caratula" [alt]="v.titular" width="405" height="720" loading="lazy">
+        <span class="vyt__play" aria-hidden="true"></span>
+        <span class="vyt__duracion">{{ v.dato.duracionSeg }} s</span>
+      </button>
+      <iframe *ngIf="v.abierto" [src]="v.embedUrl" [title]="v.dato.titulo"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="vyt__texto">
+      <h3>{{ v.titular }}</h3>
+      <p>{{ v.dato.descripcion }}</p>
+      <details class="vyt__transcripcion" *ngIf="v.dato.transcripcion.length">
+        <summary>Lo que se dice en el vídeo</summary>
+        <p *ngFor="let linea of v.dato.transcripcion">{{ linea }}</p>
+      </details>
+      <a class="vyt__enlace" [href]="'https://www.youtube.com/watch?v=' + v.dato.id" target="_blank"
+        rel="noopener">Verlo en YouTube</a>
+    </div>
+  </article>
+</div>

@@ -48,7 +48,43 @@ export interface EmpresaSegmento {
     caso?: { titulo: string; ancla: string };
     /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas desde que tenemos todos los datos.» (plazo confirmado por Xim el 30-nov-2026) */
     ofertaSchema?: string;
+    /** Apartados de texto propios de la página (lo que la gente pregunta y no cabe en una tarjeta). */
+    apartados?: Apartado[];
+    /** Tabla de dos columnas para comparar dos opciones. */
+    comparativa?: Comparativa;
+    /** Enlaces a páginas vecinas: otra intención de búsqueda, no la misma. */
+    relacionados?: EnlaceRelacionado[];
+    /** Final del mensaje de WhatsApp: «Hola, os escribo desde la web: me interesa <waTexto>.» */
+    waTexto?: string;
 }
+
+export interface Apartado {
+    titulo: string;
+    parrafos: string[];
+    /** Fuente oficial de lo que se afirma (ley o guía), con su enlace. */
+    fuentes?: { texto: string; url: string }[];
+}
+
+export interface Comparativa {
+    titulo: string;
+    columnas: [string, string];
+    filas: { concepto: string; a: string; b: string }[];
+    cierre?: string;
+}
+
+export interface EnlaceRelacionado {
+    texto: string;
+    ruta: string;
+}
+
+const BOE_LOPD = { texto: 'Ley Orgánica 3/2018 de Protección de Datos, artículos 22 y 89 (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673' };
+const AEPD_VIDEO = { texto: 'Guía sobre el uso de videocámaras para seguridad (Agencia Española de Protección de Datos)', url: 'https://www.aepd.es/guias/guia-videovigilancia.pdf' };
+const AEPD_GARAJE = { texto: 'Ficha de videovigilancia en plazas de garaje (Agencia Española de Protección de Datos)', url: 'https://www.aepd.es/documento/fichas-videovigilancia-3-camaras-garaje.pdf' };
+const AEPD_BIOMETRIA = { texto: 'Guía sobre control de presencia con sistemas biométricos (Agencia Española de Protección de Datos)', url: 'https://www.aepd.es/guias/guia-control-presencia-biometrico.pdf' };
+const AIRBNB_CAMARAS = { texto: 'Uso de cámaras y dispositivos de grabación (Centro de ayuda de Airbnb)', url: 'https://es.airbnb.com/help/article/887' };
+
+/** Lo que pide la ley a las cámaras de un negocio, en llano. Se repite poco: cada página lo aplica a su caso. */
+const CAMARAS_NEGOCIO = 'Se pueden poner por seguridad y con condiciones: un cartel visible que avise de las cámaras y diga quién es el responsable, informar antes a los trabajadores, nada de cámaras en vestuarios, aseos ni zonas de descanso, y borrar las imágenes en un mes como máximo salvo que sirvan para probar un delito o un daño. De la calle, solo lo imprescindible.';
 
 @Injectable({ providedIn: 'root' })
 export class EmpresaSegmentosService {
@@ -56,360 +92,783 @@ export class EmpresaSegmentosService {
     private segmentos: EmpresaSegmento[] = [
         {
             slug: 'lavanderias',
-            nombre: 'Lavanderías',
-            seoTitle: 'Domótica para Lavanderías Autoservicio en Zaragoza',
+            nombre: 'Lavanderías autoservicio',
+            seoTitle: 'Domótica para lavanderías autoservicio en Zaragoza',
             icon: 'fa-soap',
             colorClass: 'azul',
-            heroSubtitulo: 'Gestiona tu lavandería desde el móvil. Sin desplazamientos. Sin sorpresas.',
-            introParrafo: 'Las lavanderías son negocios con mucha autonomía pero también muchos problemas operativos: hay que estar presente para abrir y cerrar, las máquinas consumen aunque no haya nadie, y cualquier incidencia obliga a desplazarse. Con domótica cambia todo eso.',
+            heroSubtitulo: 'Tu lavandería abre, cierra y te avisa. Tú no tienes que estar allí.',
+            introParrafo: 'Una lavandería autoservicio funciona sin personal, pero alguien tiene que abrir, cerrar, encender las luces y enterarse si pasa algo de noche. Dejamos la puerta, las luces, las cámaras y la alarma en un mismo sistema que sigue un horario y que manejas desde el móvil.',
             painPoints: [
-                { icon: 'fa-car', titulo: 'Desplazamientos innecesarios', desc: 'Aperturas y cierres, incidencias con máquinas, revisiones... Si vives lejos, cada visita cuesta tiempo y dinero.' },
-                { icon: 'fa-bolt', titulo: 'Consumo aunque nadie esté', desc: 'Las máquinas en standby, la iluminación permanente y la calefacción mal gestionada disparan la factura.' },
-                { icon: 'fa-eye-slash', titulo: 'Sin visibilidad remota', desc: 'No sabes si hay clientes, si alguna máquina falla o si alguien accede fuera de horario.' }
+                { icon: 'fa-car', titulo: 'Ir a abrir y a cerrar', desc: 'Si la puerta depende de una llave, alguien tiene que pasar por el local dos veces al día, también los festivos.' },
+                { icon: 'fa-eye-slash', titulo: 'Cierras y no sabes qué pasa', desc: 'Si alguien entra de noche o se queda dentro al cerrar, te enteras al día siguiente.' },
+                { icon: 'fa-lightbulb', titulo: 'Luces encendidas con el local cerrado', desc: 'Las luces y el rótulo se quedan puestos porque nadie pasa a apagarlos.' }
             ],
-            solucionIntro: 'Instalamos un sistema que te permite controlar todo desde el móvil: apertura remota, medición de consumo y videovigilancia con la grabación en el propio local. Tú decides cuándo abrir.',
+            solucionIntro: 'Antes de darte precio vemos el local, la puerta y el cuadro eléctrico. Esto es lo que solemos instalar en una lavandería autoservicio.',
             dispositivos: [
-                { icon: 'fa-plug', nombre: 'Shelly Pro', desc: 'Relé inteligente para encender/apagar circuitos de máquinas y luces remotamente. Mide el consumo real en tiempo real.' },
-                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Distinguen personas de movimientos sin importancia. Grabación en el local, sin depender de la nube. Alerta al móvil en segundos.' },
-                { icon: 'fa-door-open', nombre: 'Cerradura inteligente', desc: 'Abre y cierra el local desde cualquier lugar. Puedes programar horarios automáticos o abrir puntualmente.' },
-                { icon: 'fa-mobile-screen', nombre: 'App de control central', desc: 'Un panel desde el que ver cámaras, gestionar el acceso y consultar el consumo.' }
+                { icon: 'fa-door-open', nombre: 'Puerta por horario', desc: 'Se abre y se cierra a la hora que marques. Si un día cambias el horario, la mueves desde el móvil.' },
+                { icon: 'fa-lightbulb', nombre: 'Luces por horario', desc: 'Se encienden al abrir y se apagan al cerrar, sin que nadie pase por el local.' },
+                { icon: 'fa-video', nombre: 'Cámaras con grabador en el local', desc: 'Las ves en directo y repasas lo grabado desde el móvil. Las imágenes se guardan en un grabador dentro del local.' },
+                { icon: 'fa-bell', nombre: 'Alarma de noche', desc: 'Con el local cerrado, se puede programar que, si una cámara detecta a una persona, se encienda el foco, suene la sirena y te llegue una foto al móvil.' }
             ],
             comoFunciona: [
-                { paso: 1, titulo: 'Instalación sin obras', desc: 'Visitamos el local, instalamos los dispositivos sin obras, integramos todo en la plataforma de control.' },
-                { paso: 2, titulo: 'Configuras tus horarios', desc: 'Decides a qué hora se encienden las luces, cuándo se activa la cerradura, qué circuitos se apagan a las 22h.' },
-                { paso: 3, titulo: 'Gestionas desde el móvil', desc: 'Desde cualquier lugar, ves si hay alguien en el local, abres si un cliente te llama, recibes alertas si algo falla.' },
-                { paso: 4, titulo: 'Gastas menos', desc: 'Lo que no se usa se apaga solo y ya no tienes que ir al local para abrir o mirar qué pasa.' }
+                { paso: 1, titulo: 'Nos cuentas el local', desc: 'Fotos de la puerta, del cuadro eléctrico y de dónde querrías las cámaras. Con eso sabemos qué hace falta.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito, con lo que se instala y lo que no.' },
+                { paso: 3, titulo: 'Instalamos y lo probamos contigo', desc: 'Abrimos, cerramos y hacemos saltar cada aviso delante de ti.' },
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'El sistema es tuyo. El mantenimiento es aparte y opcional.' }
             ],
             beneficios: [
-                { numero: 'Local', label: 'Grabación de las cámaras dentro del local' },
+                { numero: 'Horario', label: 'La puerta y las luces lo siguen solas' },
                 { numero: 'Móvil', label: 'Abres, cierras y miras las cámaras desde él' },
-                { numero: 'Sin obras', label: 'Instalación en el local' },
-                { numero: '24/7', label: 'Acceso y monitorización' }
+                { numero: 'En el local', label: 'Ahí se guardan las grabaciones' },
+                { numero: 'Aviso', label: 'Te llega si entra alguien de noche' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Lo que no incluye',
+                    parrafos: [
+                        'No instalamos sistemas de pago ni centrales de lavado, y no medimos el consumo de cada máquina.',
+                        'La alarma te avisa a ti. No está conectada a una central receptora: si tu seguro te la exige, eso lo contrata una empresa de seguridad.'
+                    ]
+                },
+                {
+                    titulo: 'Cámaras en una lavandería: lo que pide la ley',
+                    parrafos: [
+                        'Hace falta un cartel visible que avise de las cámaras y diga quién es el responsable. Las imágenes se borran en un mes como máximo, salvo que sirvan para probar un delito o un daño. De la calle solo se puede captar lo imprescindible.'
+                    ],
+                    fuentes: [BOE_LOPD]
+                }
             ],
             seo: {
-                title: 'Domótica para Lavanderías Autoservicio en Zaragoza | Civitec Domótica',
-                description: 'Abre, cierra y vigila tu lavandería autoservicio desde el móvil: cámaras con aviso, luces y persianas por horario y consumo de cada máquina. En Zaragoza.',
-                keywords: 'domótica lavanderías zaragoza, lavandería autoservicio zaragoza, control remoto lavandería, apertura remota lavandería, cámaras vigilancia lavandería, consumo máquinas lavandería'
+                title: 'Domótica para lavanderías autoservicio en Zaragoza | Civitec Domótica',
+                description: 'Abre y cierra por horario, mira las cámaras y recibe un aviso si algo se mueve de noche. Domótica para tu lavandería autoservicio en Zaragoza.',
+                keywords: 'domótica lavandería autoservicio, automatizar lavandería, cámaras para lavandería, abrir lavandería desde el móvil, alarma lavandería autoservicio, lavandería autoservicio zaragoza'
             },
             faqs: [
-                { pregunta: '¿Puedo abrir y cerrar la lavandería desde el móvil?', respuesta: 'Sí. La apertura, las luces y las persianas se programan por horario, y también las puedes mover a mano desde la app cuando lo necesites.' },
+                { pregunta: '¿Puedo abrir y cerrar la lavandería desde el móvil?', respuesta: 'Sí. La puerta y las luces siguen el horario que marques, y también las mueves a mano desde el móvil cuando lo necesitas.' },
                 { pregunta: '¿Dónde se guardan las grabaciones de las cámaras?', respuesta: 'En un grabador dentro del propio local. Las ves en directo y repasas lo grabado desde el móvil.' },
-                { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos en la visita: organizamos la instalación para que afecte lo menos posible a tu horario.' },
-                { pregunta: '¿Podéis poner taquillas inteligentes para dejar y recoger la ropa?', respuesta: 'Sí, como proyecto a medida: taquillas con cerradura electrónica y código, controladas desde el mismo sistema que el resto de la lavandería. Lo estudiamos contigo en la visita.' }
+                { pregunta: '¿La alarma avisa a la policía?', respuesta: 'No. El aviso te llega a ti y a quien tú digas, y tú decides si llamas al 091 o al 112. La alarma conectada a una central receptora es otro servicio, que prestan las empresas de seguridad.' },
+                { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos antes de empezar: organizamos la instalación para que afecte lo menos posible a tu horario.' },
+                { pregunta: '¿Podéis poner taquillas para dejar y recoger la ropa?', respuesta: 'Lo estudiamos como proyecto a medida: taquillas con cerradura electrónica y código, manejadas desde el mismo sistema que el resto del local. Cuéntanos qué necesitas y te decimos si encaja.' }
             ],
-            caso: { titulo: 'Lavandería autoservicio: luces, puerta y alarma de noche', ancla: 'lavanderia-autoservicio' }
-        },
-        {
-            slug: 'hosteleria',
-            nombre: 'Hostelería',
-            seoTitle: 'Domótica para Bares y Restaurantes en Zaragoza',
-            icon: 'fa-utensils',
-            colorClass: 'naranja',
-            heroSubtitulo: 'El ambiente perfecto, en el momento justo, sin que nadie tenga que recordarlo.',
-            introParrafo: 'La hostelería vive de la experiencia. La iluminación, la temperatura y el ambiente son tan importantes como la carta. Con domótica creas la atmósfera perfecta de forma automática, ahorras en climatización y proteges el local fuera de horario.',
-            painPoints: [
-                { icon: 'fa-thermometer-half', titulo: 'Climatización que nadie apaga', desc: 'El aire o la calefacción funcionan horas después del cierre porque alguien se olvida. O recalientas un local vacío.' },
-                { icon: 'fa-lightbulb', titulo: 'Iluminación rígida sin ambiente', desc: 'Las mismas luces en el servicio del mediodía que a las 10 de la noche. Sin escenas, sin personalidad.' },
-                { icon: 'fa-shield', titulo: 'Sin seguridad fuera de horario', desc: 'El local se queda vacío de noche sin vigilancia real, y las alarmas tradicionales te atan a pagar una central externa.' }
+            caso: { titulo: 'Una lavandería sin personal que se maneja a distancia', ancla: 'lavanderia-autoservicio' },
+            relacionados: [
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' }
             ],
-            solucionIntro: 'Automatizamos la iluminación por escenas, la climatización por horario real y añadimos cámaras que graban en el propio local. Tu local se gestiona solo.',
-            dispositivos: [
-                { icon: 'fa-sun', nombre: 'Iluminación inteligente', desc: 'Escenas programadas por momento: apertura tranquila, servicio animado, cierre tenue. Philips Hue o Shelly según la instalación.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostato inteligente', desc: 'Se apaga automáticamente al cierre y se pre-calienta antes de abrir. Nunca climatizas de más.' },
-                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Vigilancia interior y exterior con detección de personas. Grabación en el local, sin pagar nube por las cámaras. Alertas instantáneas.' },
-                { icon: 'fa-mobile-screen', nombre: 'Panel de control único', desc: 'Enciendes todo con un tap al abrir y lo apagas todo al cerrar. O lo automatizas por completo.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Diseñamos tus escenas', desc: 'Definimos contigo las escenas de luz y temperatura para cada momento del día y día de la semana.' },
-                { paso: 2, titulo: 'Instalamos sin cerrar', desc: 'Trabajamos fuera del horario de servicio. No interrumpimos la operativa del local.' },
-                { paso: 3, titulo: 'Desde el día 1 funciona solo', desc: 'Al abrir, se activa la escena de apertura. Al cerrar, todo se apaga. También puedes intervenir manualmente.' },
-                { paso: 4, titulo: 'Recibes alertas si algo falla', desc: 'Si hay movimiento fuera de horario o un dispositivo da error, te avisamos al instante.' }
-            ],
-            beneficios: [
-                { numero: 'Auto', label: 'Clima según el horario real' },
-                { numero: 'Local', label: 'Grabación dentro del local' },
-                { numero: '3', label: 'Escenas de luz configurables' },
-                { numero: 'Sin cerrar', label: 'Instalamos con el local abierto' }
-            ],
-            seo: {
-                title: 'Domótica para Bares y Restaurantes Zaragoza | Civitec Domótica',
-                description: 'Automatiza la iluminación, climatización y seguridad de tu bar o restaurante en Zaragoza. Escenas de luz automáticas, termostato inteligente y cámaras con grabación en el local.',
-                keywords: 'domótica hostelería zaragoza, automatización restaurantes, iluminación inteligente bar, climatización automática restaurante, cámaras grabación local hostelería'
-            }
-        },
-        {
-            slug: 'apartamentos',
-            nombre: 'Apartamentos Turísticos',
-            seoTitle: 'Domótica para Apartamentos Turísticos en Zaragoza',
-            icon: 'fa-bed',
-            colorClass: 'morado',
-            heroSubtitulo: 'Check-in autónomo 24h, sin llaves físicas, sin coordinación a distancia.',
-            introParrafo: 'Gestionar apartamentos turísticos a distancia es un reto constante: coordinar llaves, atender incidencias, controlar si el piso consume cuando está vacío. La domótica elimina todos esos problemas y mejora la valoración del huésped.',
-            painPoints: [
-                { icon: 'fa-key', titulo: 'La logística de las llaves', desc: 'Coordinar entrega y recogida de llaves con huéspedes que llegan a cualquier hora es un quebradero de cabeza.' },
-                { icon: 'fa-bolt', titulo: 'Consumo entre estancias', desc: 'El AC o la calefacción funcionando entre huéspedes, luces encendidas, dispositivos en standby.' },
-                { icon: 'fa-phone-slash', titulo: 'Incidencias sin respuesta rápida', desc: 'El huésped llama por un problema de acceso a las 2 de la mañana y no hay manera de resolverlo rápido.' }
-            ],
-            solucionIntro: 'Eliminamos las llaves físicas, gestionamos el consumo por estancia y damos al huésped una experiencia autónoma que se refleja en las reseñas.',
-            dispositivos: [
-                { icon: 'fa-lock', nombre: 'Cerradura Nuki / smart lock', desc: 'Código único por huésped que se genera y expira automáticamente. Sin duplicar llaves, sin riesgo de acceso no autorizado.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostato inteligente', desc: 'Se apaga cuando la estancia está vacía y se pre-acondiciona antes de la llegada del siguiente huésped.' },
-                { icon: 'fa-plug', nombre: 'Shelly para circuitos', desc: 'Corta la corriente de todo (luces, TV, etc.) cuando el huésped hace check-out. Ahorro inmediato y automático.' },
-                { icon: 'fa-video', nombre: 'Cámara de acceso exterior', desc: 'Monitoriza el acceso al edificio o puerta principal. Sin grabar el interior del piso.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Configuras cada reserva', desc: 'Defines el código de acceso válido para las fechas de la reserva. Se envía automáticamente al huésped.' },
-                { paso: 2, titulo: 'El huésped entra solo', desc: 'Sin esperar, sin coordinación de horarios. El código abre la puerta y tiene todo el apartamento disponible.' },
-                { paso: 3, titulo: 'Al check-out todo se apaga', desc: 'El código deja de funcionar y el sistema apaga los circuitos no esenciales automáticamente.' },
-                { paso: 4, titulo: 'Tú gestionas todo a distancia', desc: 'Desde el móvil controlas quién tiene acceso, qué consume y puedes abrir manualmente si hay alguna incidencia.' }
-            ],
-            beneficios: [
-                { numero: '0', label: 'Llaves físicas' },
-                { numero: '24h', label: 'Check-in autónomo' },
-                { numero: 'Auto', label: 'Todo apagado entre estancias' },
-                { numero: 'Móvil', label: 'Accesos y consumo, desde el móvil' }
-            ],
-            seo: {
-                title: 'Domótica Apartamentos Turísticos Zaragoza | Civitec Domótica',
-                description: 'Gestiona tus apartamentos turísticos en Zaragoza de forma autónoma: cerraduras inteligentes, códigos temporales, control de consumo entre estancias. Todo desde el móvil.',
-                keywords: 'domótica apartamentos turísticos zaragoza, check-in sin llaves, cerradura inteligente apartamento, gestión remota apartamento, Nuki zaragoza'
-            }
-        },
-        {
-            slug: 'gimnasios',
-            nombre: 'Gimnasios',
-            seoTitle: 'Domótica para Gimnasios en Zaragoza',
-            icon: 'fa-dumbbell',
-            colorClass: 'verde',
-            heroSubtitulo: 'Acceso automatizado, climatización inteligente y menos personal de recepción.',
-            introParrafo: 'Los gimnasios tienen retos únicos: gestionar el acceso de cientos de abonados, climatizar grandes espacios por zonas y controlar el consumo en horarios de baja ocupación. La domótica resuelve todo esto sin aumentar personal.',
-            painPoints: [
-                { icon: 'fa-users', titulo: 'Control de acceso manual', desc: 'Necesitar personal en recepción solo para controlar quién entra encarece mucho la operativa.' },
-                { icon: 'fa-temperature-high', titulo: 'Climatización sobredimensionada', desc: 'Climatizar la sala completa cuando solo hay 3 personas a las 7 de la mañana es un gasto innecesario.' },
-                { icon: 'fa-door-open', titulo: 'Acceso no autorizado', desc: 'Sin control digital, es imposible saber si alguien presta su tarjeta o accede fuera de su horario contratado.' }
-            ],
-            solucionIntro: 'Instalamos tornos o lectores de acceso inteligente, climatización por zonas y aforo, y un sistema de gestión completo sin hardware caro.',
-            dispositivos: [
-                { icon: 'fa-id-card', nombre: 'Lector RFID / NFC', desc: 'Cada abonado tiene su tarjeta o usa el móvil. El sistema registra entradas y salidas con timestamp.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostatos por zona', desc: 'Sala de máquinas, vestuarios, sala de clases: cada zona tiene su temperatura según la ocupación real.' },
-                { icon: 'fa-gauge', nombre: 'Sensor de aforo', desc: 'Sabe cuántas personas hay en tiempo real. Activa la ventilación extra cuando se supera el umbral.' },
-                { icon: 'fa-video', nombre: 'Cámaras de seguridad IA', desc: 'Cobertura total del local con grabación local. Detecta accesos fuera de horario automáticamente.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Alta de abonados en el sistema', desc: 'Cada abonado recibe una credencial (tarjeta o código en el móvil) asociada a su tipo de tarifa.' },
-                { paso: 2, titulo: 'Acceso autónomo 24/7', desc: 'El abonado llega, pasa la tarjeta y entra. El sistema verifica si tiene acceso en ese horario.' },
-                { paso: 3, titulo: 'La climatización se adapta sola', desc: 'Según el aforo detectado y la hora, el sistema activa o desactiva zonas de climatización.' },
-                { paso: 4, titulo: 'Informes de uso', desc: 'Sabes qué horas son las más concurridas, qué zonas y puedes optimizar horarios de personal.' }
-            ],
-            beneficios: [
-                { numero: '24/7', label: 'Acceso sin recepcionista' },
-                { numero: 'Por zonas', label: 'Climatización según el uso' },
-                { numero: 'Local', label: 'Grabación de las cámaras en el propio gimnasio' },
-                { numero: '100%', label: 'Trazabilidad de accesos' }
-            ],
-            seo: {
-                title: 'Domótica para Gimnasios Zaragoza | Control de Acceso | Civitec Domótica',
-                description: 'Automatiza el acceso de abonados, climatización por zonas y seguridad en tu gimnasio en Zaragoza. Control total desde el móvil.',
-                keywords: 'domótica gimnasios zaragoza, control acceso gimnasio, lector RFID gimnasio, climatización inteligente gimnasio, seguridad gimnasio zaragoza'
-            }
-        },
-        {
-            slug: 'clinicas',
-            nombre: 'Clínicas y Consultas',
-            seoTitle: 'Domótica para Clínicas y Consultas en Zaragoza',
-            icon: 'fa-stethoscope',
-            colorClass: 'cian',
-            heroSubtitulo: 'Control de acceso por zonas, cámaras sin cloud y climatización sala a sala.',
-            introParrafo: 'Las clínicas y consultas tienen zonas de acceso restringido, necesitan discreción en las grabaciones y un ambiente controlado sala por sala. Todo sin depender de la nube de un tercero.',
-            painPoints: [
-                { icon: 'fa-lock-open', titulo: 'Zonas sin control de acceso', desc: 'El almacén de medicamentos, el archivo de historiales o el área de diagnóstico accesibles para cualquiera.' },
-                { icon: 'fa-cloud', titulo: 'Cámaras con datos en la nube', desc: 'Los sistemas de vigilancia cloud almacenan vídeo fuera de tu clínica. Problema de privacidad y coste mensual.' },
-                { icon: 'fa-temperature-arrow-up', titulo: 'Temperatura igual en todas las salas', desc: 'La sala de espera y la de consulta necesitan temperaturas distintas, pero el termostato es el mismo para todo.' }
-            ],
-            solucionIntro: 'Implementamos acceso por zona con tarjeta NFC, grabación local de cámaras (el vídeo no sale de la clínica) y termostatos independientes por sala.',
-            dispositivos: [
-                { icon: 'fa-shield-halved', nombre: 'Control de acceso NFC por zona', desc: 'Cada puerta tiene su lector. El personal solo accede a las zonas asignadas. Registro completo de movimientos.' },
-                { icon: 'fa-video', nombre: 'Cámaras con grabación local', desc: 'Todo el vídeo se almacena en tu servidor local. Sin depender de la nube y sin datos fuera de la clínica.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostatos por habitación', desc: 'Consulta 1, Consulta 2, sala de espera: cada espacio con su temperatura, programada por horario de uso.' },
-                { icon: 'fa-tablet-screen-button', nombre: 'Panel de gestión', desc: 'El director médico o responsable ve en tiempo real qué puertas están abiertas y qué temperaturas hay.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Mapeamos las zonas', desc: 'Identificamos qué zonas requieren acceso restringido y qué personal accede a cada una.' },
-                { paso: 2, titulo: 'Instalamos sin interrumpir', desc: 'Trabajamos por fases para no interrumpir la actividad. La clínica no cierra durante la instalación.' },
-                { paso: 3, titulo: 'Alta del personal', desc: 'Cada empleado recibe su credencial con los permisos correspondientes a su puesto.' },
-                { paso: 4, titulo: 'Monitorización continua', desc: 'Sabes en tiempo real quién está en cada zona, qué temperatura tiene cada sala y recibes alertas de accesos extraños.' }
-            ],
-            beneficios: [
-                { numero: 'Por sala', label: 'Temperatura propia en cada consulta' },
-                { numero: '100%', label: 'Datos dentro de la clínica' },
-                { numero: 'Por zona', label: 'Control de acceso granular' },
-                { numero: '3 años', label: 'Garantía de equipamiento' }
-            ],
-            seo: {
-                title: 'Domótica para Clínicas y Consultas Zaragoza | Control Acceso | Civitec Domótica',
-                description: 'Seguridad y control para clínicas en Zaragoza: acceso por zonas con NFC, cámaras con grabación local y climatización por sala.',
-                keywords: 'domótica clínicas zaragoza, control acceso consulta médica, cámaras sin cloud clínica, seguridad clínica zaragoza, termostato por sala consulta'
-            }
-        },
-        {
-            slug: 'oficinas',
-            nombre: 'Oficinas y Talleres',
-            seoTitle: 'Domótica para Oficinas y Talleres en Zaragoza',
-            icon: 'fa-briefcase',
-            colorClass: 'gris',
-            heroSubtitulo: 'Nadie se olvida de apagar las luces. Porque ya no depende de nadie.',
-            introParrafo: 'En oficinas y talleres el gasto energético y el control de acceso son los grandes problemas. Con domótica consigues apagado automático al salir, climatización programada y control de quién entra y cuándo, sin complicaciones.',
-            painPoints: [
-                { icon: 'fa-lightbulb', titulo: 'Luces y AC que nadie apaga', desc: 'El último en salir apaga (o no). Los viernes por la tarde, el AC funciona hasta el lunes sin que nadie lo sepa.' },
-                { icon: 'fa-key', titulo: 'Acceso sin trazabilidad', desc: 'Llaves físicas que se pierden, copias sin control, no sabes quién entró ni cuándo.' },
-                { icon: 'fa-bolt', titulo: 'Facturas altas fuera de horario', desc: 'El consumo de viernes noche a lunes mañana equivale a varios días de trabajo. Un coste evitable.' }
-            ],
-            solucionIntro: 'Automatizamos el apagado completo al detectar que no hay nadie, gestionamos el acceso con tarjeta registrada y programamos la climatización por horario laboral.',
-            dispositivos: [
-                { icon: 'fa-plug', nombre: 'Shelly para circuitos', desc: 'Corta la corriente de luces, pantallas y equipos no esenciales cuando no hay nadie. Apagado total en un tap.' },
-                { icon: 'fa-id-card', nombre: 'Control de acceso con tarjeta', desc: 'Cada empleado tiene su tarjeta. Registro de entradas/salidas. Sin copias de llaves, sin acceso no controlado.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostato programado', desc: 'Se activa 30 minutos antes de que llegue el primer trabajador y se apaga automáticamente al cierre.' },
-                { icon: 'fa-video', nombre: 'Cámaras de seguridad', desc: 'Interior y exterior. Detección de personas fuera de horario, alertas inmediatas, grabación local.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Definimos el horario laboral', desc: 'Configuramos cuándo debe encenderse y apagarse cada sistema según los horarios reales de la empresa.' },
-                { paso: 2, titulo: 'Alta de empleados', desc: 'Cada persona recibe su tarjeta de acceso. Podemos crear grupos (contabilidad, taller, dirección) con permisos distintos.' },
-                { paso: 3, titulo: 'El sistema trabaja solo', desc: 'Llega el primero y la calefacción ya está encendida. Sale el último y se apaga todo solo.' },
-                { paso: 4, titulo: 'Control desde dirección', desc: 'El responsable ve en el móvil consumo, accesos y puede abrir/cerrar puertas a distancia.' }
-            ],
-            beneficios: [
-                { numero: 'Móvil', label: 'La oficina, controlada desde el móvil' },
-                { numero: '0', label: 'Llaves físicas' },
-                { numero: 'Auto', label: 'Apagado al salir la oficina' },
-                { numero: '100%', label: 'Trazabilidad de accesos' }
-            ],
-            seo: {
-                title: 'Domótica para Oficinas y Talleres Zaragoza | Civitec Domótica',
-                description: 'Automatiza tu oficina o taller en Zaragoza: apagado automático al cierre, control de acceso con tarjeta y climatización programada. Presupuesto gratis.',
-                keywords: 'domótica oficinas zaragoza, control acceso empresas, apagado automático oficina, ahorro energético taller, domótica pymes zaragoza'
-            }
-        },
-        {
-            slug: 'comercio',
-            nombre: 'Comercio y Retail',
-            seoTitle: 'Domótica para Comercios y Tiendas en Zaragoza',
-            icon: 'fa-store',
-            colorClass: 'rojo',
-            heroSubtitulo: 'Alarma con IA sin central externa, apertura automatizada y apagado total al cerrar.',
-            introParrafo: 'El comercio tiene dos grandes necesidades: seguridad (sin pagar una central de alarmas) y ahorro energético (el local consume de noche aunque nadie esté). La domótica resuelve ambas con una sola instalación.',
-            painPoints: [
-                { icon: 'fa-sack-xmark', titulo: 'Pagar una central de alarmas', desc: 'Las empresas de seguridad tradicionales te cobran cada mes la conexión a su central, por un servicio que a veces falla o da falsas alarmas.' },
-                { icon: 'fa-moon', titulo: 'Consumo nocturno innecesario', desc: 'Escaparates, refrigeración comercial mal gestionada, iluminación de fondo encendida toda la noche.' },
-                { icon: 'fa-triangle-exclamation', titulo: 'Falsas alarmas constantes', desc: 'Los sistemas tradicionales disparan la alarma por gatos, coches pasando o cambios de luz. Nadie los toma en serio.' }
-            ],
-            solucionIntro: 'Instalamos un sistema de seguridad con IA que distingue personas reales, apagado automático nocturno y apertura programada. Sin central externa y con menos falsas alarmas.',
-            dispositivos: [
-                { icon: 'fa-video', nombre: 'Cámaras con detección de personas', desc: 'Detectan personas e ignoran coches, animales y cambios de luz, así que hay muchas menos falsas alarmas. Alerta al móvil.' },
-                { icon: 'fa-shield-halved', nombre: 'Alarma perimetral local', desc: 'Sensores en puertas y ventanas conectados al sistema. Grabación de todo evento. Sin dependencia de central externa.' },
-                { icon: 'fa-plug', nombre: 'Shelly para circuitos nocturnos', desc: 'Al cierre, corta automáticamente iluminación interior, rótulos y cualquier circuito no esencial.' },
-                { icon: 'fa-mobile-screen', nombre: 'Alertas instantáneas', desc: 'Si la cámara detecta una persona en el local fuera de horario, recibes notificación con clip de vídeo en segundos.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Mapeamos el local', desc: 'Identificamos puntos de acceso, zonas de mayor riesgo y circuitos que deben apagarse al cierre.' },
-                { paso: 2, titulo: 'Instalamos sin cerrar', desc: 'La instalación es rápida y no requiere que el comercio cierre. Trabajamos en horas de menor afluencia.' },
-                { paso: 3, titulo: 'Defines el horario de protección', desc: 'A partir de X hora, el sistema activa la alarma y monitoriza. Las cámaras solo alertan fuera de horario comercial.' },
-                { paso: 4, titulo: 'Olvídate de la alarma', desc: 'El sistema funciona solo y te avisa cuando detecta a una persona, no por cualquier movimiento.' }
-            ],
-            beneficios: [
-                { numero: 'Local', label: 'Alarma y grabación sin central externa' },
-                { numero: 'IA', label: 'Distingue personas de coches y animales' },
-                { numero: 'Auto', label: 'Apagado total al cerrar' },
-                { numero: '3 años', label: 'Garantía completa' }
-            ],
-            seo: {
-                title: 'Domótica Comercios y Tiendas Zaragoza | Alarma con IA | Civitec Domótica',
-                description: 'Protege tu comercio en Zaragoza con alarma IA sin central externa, apagado automático nocturno y control total desde el móvil. Presupuesto gratis en 24h.',
-                keywords: 'alarma comercio zaragoza, domótica tiendas zaragoza, seguridad retail grabación local, cámaras IA comercio, ahorro energético tienda zaragoza'
-            }
-        },
-        {
-            slug: 'hoteles',
-            nombre: 'Hoteles',
-            seoTitle: 'Domótica para Hoteles en Zaragoza | Control por Habitación y Eficiencia Energética',
-            icon: 'fa-bed',
-            colorClass: 'morado',
-            heroSubtitulo: 'Control de temperatura por habitación, monitorización de consumo real y un panel único para el gestor.',
-            introParrafo: 'En un hotel, buena parte de la climatización se pierde: huéspedes que dejan la ventana abierta con el aire al máximo, habitaciones vacías climatizando y ninguna visibilidad del consumo real por zona. Con nuestros sistemas instalados por Civitec Domótica, cada habitación tiene control independiente y el gestor ve en tiempo real dónde se va la energía.',
-            painPoints: [
-                { icon: 'fa-temperature-arrow-up', titulo: 'Consumo incontrolado por habitación', desc: 'Sin TRV individual, el sistema climatiza igual una habitación ocupada que una vacía, o una con la ventana abierta. No hay manera de detectarlo ni corregirlo.' },
-                { icon: 'fa-eye-slash', titulo: 'Sin visibilidad de eficiencia', desc: 'El gestor del hotel recibe una factura eléctrica global. No sabe qué planta, qué zona o qué habitación consume más. Imposible tomar decisiones de mejora.' },
-                { icon: 'fa-wrench', titulo: 'Sistemas cerrados', desc: 'Los sistemas de hotel tradicionales (Honeywell, Siemens) son cerrados: cualquier cambio o avería depende del técnico del fabricante.' }
-            ],
-            solucionIntro: 'Instalamos válvulas termostáticas inteligentes por habitación, monitorización de consumo eléctrico por zonas y un panel de gestión centralizado que no requiere plataforma open source. El gestor del hotel tiene control real sin necesitar un técnico de IT.',
-            dispositivos: [
-                { icon: 'fa-temperature-half', nombre: 'Válvula termostática inteligente por habitación', desc: 'Control individual de temperatura en cada habitación. Detecta ventana abierta y para la calefacción automáticamente. Ahorro inmediato sin obras.' },
-                { icon: 'fa-gauge-high', nombre: 'Medidor de consumo por zonas', desc: 'Mide consumo eléctrico y de agua por planta o ala del hotel en tiempo real. El gestor ve en el dashboard dónde se va la energía y actúa antes de recibir la factura.' },
-                { icon: 'fa-tablet-screen-button', nombre: 'Panel de gestión centralizado', desc: 'Interfaz simple y profesional. Sin Home Assistant ni configuración técnica. El recepcionista puede cambiar la temperatura de cualquier habitación, ver el estado de todas y detectar anomalías.' },
-                { icon: 'fa-mobile-screen', nombre: 'Control remoto para el director', desc: 'El gerente puede ver el consumo en tiempo real, programar temperaturas por tipo de habitación y recibir alertas si una zona supera el umbral de consumo.' }
-            ],
-            comoFunciona: [
-                { paso: 1, titulo: 'Auditoría inicial del hotel', desc: 'Analizamos la instalación existente, el número de habitaciones, el sistema de climatización actual (fancoil, radiadores, splits) y diseñamos la solución óptima para el hotel.' },
-                { paso: 2, titulo: 'Instalación por fases, sin cerrar el hotel', desc: 'Instalamos habitación a habitación o planta a planta. El hotel no interrumpe su actividad. Cada válvula inteligente se instala en 15-20 minutos por habitación.' },
-                { paso: 3, titulo: 'Configuración del panel centralizado', desc: 'Programamos las temperaturas por tipo de habitación, horarios de limpieza, gestión de check-in/check-out y alertas de consumo anómalo.' },
-                { paso: 4, titulo: 'Gastas solo lo que se usa', desc: 'Con la presencia detectada y las ventanas vigiladas, el clima solo trabaja cuando hace falta, y ves el consumo real de cada zona.' }
-            ],
-            beneficios: [
-                { numero: 'Real', label: 'Consumo medido por zona' },
-                { numero: 'Panel', label: 'Todas las habitaciones en una pantalla' },
-                { numero: 'Por hab.', label: 'Control de temperatura individual' },
-                { numero: 'Ventana', label: 'El clima se apaga si se abre' }
-            ],
-            seo: {
-                title: 'Domótica para Hoteles Zaragoza | Control por Habitación | Civitec Domótica',
-                description: 'Climatización inteligente por habitación para hoteles en Zaragoza. Monitorización de consumo real y panel de gestión centralizado.',
-                keywords: 'domótica hoteles zaragoza, control temperatura habitación hotel, monitorización consumo hotel, ahorro energético hotel, gestión hotel inteligente zaragoza, válvula termostata hotel, climatización hotel por zonas'
-            }
+            waTexto: 'la domótica para mi lavandería',
+            ofertaSchema: 'Presupuesto gratuito y cerrado después de ver el local.'
         },
         {
             slug: 'trasteros',
             nombre: 'Trasteros',
-            seoTitle: 'Control de Acceso y Vigilancia para Trasteros en Zaragoza',
+            seoTitle: 'Control de acceso y cámaras para trasteros en Zaragoza',
             icon: 'fa-warehouse',
             colorClass: 'azul',
-            heroSubtitulo: 'Tus inquilinos entran con su PIN a cualquier hora. Tú das y quitas accesos desde el móvil, sin ir.',
-            introParrafo: 'Un centro de trasteros funciona sin nadie dentro, pero alguien tiene que entregar llaves, saber quién entra y actuar cuando un inquilino deja de pagar. Con un control de acceso conectado, cada inquilino tiene su PIN, todo queda registrado y las cámaras avisan si pasa algo. Ya lo estamos instalando en un centro de trasteros de Zaragoza.',
+            heroSubtitulo: 'Cada inquilino entra con su código. Tú das y quitas accesos desde el móvil, sin ir.',
+            introParrafo: 'Un centro de trasteros funciona sin nadie dentro, pero alguien tiene que entregar llaves, saber quién entra y cortar el paso cuando un contrato termina. Con un teclado en la puerta de entrada, cada inquilino tiene su código y las cámaras graban lo que pasa. Es lo que hemos configurado y entregado en un centro de trasteros.',
             painPoints: [
-                { icon: 'fa-key', titulo: 'Llaves y códigos sin control', desc: 'Entregar llaves, cambiar cilindros cuando alguien se va, códigos compartidos que acaban en manos de cualquiera.' },
-                { icon: 'fa-user-clock', titulo: 'No sabes quién entra ni cuándo', desc: 'Sin registro, si falta algo o hay un problema no hay forma de saber qué pasó ni a qué hora.' },
-                { icon: 'fa-ban', titulo: 'Cortar un acceso obliga a ir', desc: 'Cuando un inquilino deja de pagar o termina el contrato, hay que desplazarse para impedirle la entrada.' }
+                { icon: 'fa-key', titulo: 'Llaves y códigos sin control', desc: 'Entregar llaves, cambiar el bombín cuando alguien se va, un código compartido que acaba conociendo cualquiera.' },
+                { icon: 'fa-user-clock', titulo: 'No sabes quién entra ni cuándo', desc: 'Sin registro, si falta algo no hay forma de saber qué pasó ni a qué hora.' },
+                { icon: 'fa-ban', titulo: 'Cortar un acceso obliga a ir', desc: 'Cuando un contrato termina o un inquilino deja de pagar, hay que desplazarse para impedirle la entrada.' }
             ],
-            solucionIntro: 'Instalamos un teclado de acceso con un PIN para cada inquilino, cámaras que avisan y luces que se encienden solas al entrar. Lo gestionas desde el móvil, y nosotros lo vigilamos y lo mantenemos con una cuota mensual.',
+            solucionIntro: 'Un teclado en la puerta de entrada con un código para cada inquilino, cámaras con grabador y luces que se encienden al entrar. Lo llevas desde el móvil.',
             dispositivos: [
-                { icon: 'fa-keyboard', nombre: 'Teclado de acceso con PIN', desc: 'Cada inquilino tiene su código. Lo das de alta o de baja en remoto, sin tocar cerraduras ni hacer copias de llaves.' },
+                { icon: 'fa-keyboard', nombre: 'Teclado con un código por inquilino', desc: 'Lo das de alta o de baja en remoto, sin tocar la cerradura ni hacer copias de llaves. El código abre la puerta de entrada al centro, no cada trastero.' },
                 { icon: 'fa-list-check', nombre: 'Registro de entradas', desc: 'Cada apertura queda apuntada: quién ha entrado y a qué hora.' },
-                { icon: 'fa-video', nombre: 'Cámaras con aviso', desc: 'Graban la entrada y los pasillos, y te avisan si hay movimiento fuera del horario que tú marques.' },
+                { icon: 'fa-video', nombre: 'Cámaras con grabador', desc: 'Graban la entrada y los pasillos, y las ves desde el móvil. Las imágenes se guardan en el propio centro.' },
                 { icon: 'fa-lightbulb', nombre: 'Luces por presencia', desc: 'Se encienden al entrar y se apagan solas. Nadie se deja encendida la luz del pasillo.' }
             ],
             comoFunciona: [
-                { paso: 1, titulo: 'Visitamos el centro', desc: 'Vemos las puertas, los pasillos y dónde va cada cámara, y te decimos qué hace falta antes de empezar.' },
-                { paso: 2, titulo: 'Instalamos y damos de alta a tus inquilinos', desc: 'Cada inquilino recibe su PIN. Tú decides a qué horas puede entrar cada uno.' },
+                { paso: 1, titulo: 'Vemos el centro', desc: 'La puerta, los pasillos y dónde va cada cámara. Te decimos qué hace falta antes de empezar.' },
+                { paso: 2, titulo: 'Instalamos y damos de alta a tus inquilinos', desc: 'Cada inquilino recibe su código.' },
                 { paso: 3, titulo: 'Lo gestionas desde el móvil', desc: 'Das y quitas accesos, ves quién ha entrado y miras las cámaras desde cualquier sitio.' },
-                { paso: 4, titulo: 'Nosotros lo vigilamos', desc: 'Si el teclado o una cámara dejan de responder, nos avisa nuestro sistema de vigilancia y nos ponemos a arreglarlo.' }
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'El sistema queda a tu nombre. El mantenimiento es opcional y va detallado en el presupuesto.' }
             ],
             beneficios: [
-                { numero: 'PIN', label: 'Uno por inquilino, se da y se quita en remoto' },
-                { numero: '24 h', label: 'Acceso sin nadie en el local' },
-                { numero: 'Aviso', label: 'Si alguien entra fuera de horario' },
-                { numero: 'Cuota', label: 'Vigilancia y mantenimiento incluidos' }
+                { numero: 'Código', label: 'Uno por inquilino' },
+                { numero: 'Móvil', label: 'Das y quitas accesos sin ir' },
+                { numero: 'Registro', label: 'Quién ha entrado y a qué hora' },
+                { numero: 'En el centro', label: 'Ahí se guardan las grabaciones' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Vas a montar trasteros: qué dejar previsto',
+                    parrafos: [
+                        'Si el local está en obra, es el momento de dejarlo preparado antes de cerrar techos y paredes: corriente y cable de red junto a la puerta de entrada para el teclado, cable de red hasta cada punto de cámara, un sitio cerrado para el grabador y el router, y conexión a internet en el local.',
+                        'La cerradura de la puerta tiene que poder abrirse con una señal eléctrica. Si la que hay no sirve, se cambia. Lo concretamos con tu electricista sobre el plano.'
+                    ]
+                },
+                {
+                    titulo: 'Cámaras en un centro de trasteros',
+                    parrafos: [
+                        'Hace falta un cartel visible que avise de las cámaras y diga quién es el responsable, y las imágenes se borran en un mes como máximo salvo que sirvan para probar un delito o un daño.'
+                    ],
+                    fuentes: [BOE_LOPD]
+                }
             ],
             seo: {
-                title: 'Control de Acceso para Trasteros en Zaragoza | Civitec Domótica',
-                description: 'Control de acceso para trasteros en Zaragoza: PIN por inquilino que das y quitas en remoto, registro de entradas y cámaras con aviso. Mantenimiento incluido.',
-                keywords: 'control de acceso trasteros, trasteros zaragoza, acceso con pin trasteros, videovigilancia trasteros, trasteros sin personal, automatizar trasteros'
+                title: 'Control de acceso para trasteros en Zaragoza | Civitec Domótica',
+                description: 'Un código por inquilino que das y quitas desde el móvil, registro de entradas y cámaras con grabador en el centro. Para trasteros de alquiler en Zaragoza.',
+                keywords: 'control de acceso trasteros, automatizar trasteros, cámaras para trasteros, trasteros sin personal, acceso con código trasteros, trasteros zaragoza'
             },
-            caso: { titulo: 'Trasteros con código de acceso para cada inquilino', ancla: 'trasteros-con-codigo' },
+            caso: { titulo: 'Trasteros de alquiler sin repartir llaves', ancla: 'trasteros-con-codigo' },
             faqs: [
-                { pregunta: '¿Hace falta cambiar la cerradura de la puerta?', respuesta: 'Depende de la puerta. En la visita vemos si la cerradura actual sirve o hace falta una eléctrica, y te lo decimos antes de empezar.' },
-                { pregunta: '¿Puedo quitarle el acceso a un inquilino desde casa?', respuesta: 'Sí. Su PIN se da de baja desde el móvil y deja de abrir.' },
-                { pregunta: '¿Qué pasa si se va internet?', respuesta: 'El teclado guarda los PIN y sigue abriendo sin internet. Lo que no puedes hacer hasta que vuelva es dar o quitar accesos en remoto.' },
-                { pregunta: '¿Qué incluye la cuota mensual?', respuesta: 'La vigilancia del sistema, el mantenimiento, las actualizaciones y el soporte cuando lo necesitas. Te la detallamos en el presupuesto.' }
+                { pregunta: '¿Hace falta cambiar la cerradura de la puerta?', respuesta: 'Depende de la puerta. Vemos si la cerradura actual se puede abrir con una señal eléctrica o hay que cambiarla, y te lo decimos antes de empezar.' },
+                { pregunta: '¿Puedo quitarle el acceso a un inquilino desde casa?', respuesta: 'Sí. Su código se da de baja desde el móvil y deja de abrir.' },
+                { pregunta: '¿El código abre también cada trastero?', respuesta: 'No. El código abre la puerta de entrada al centro. Cada trastero sigue con su cerradura o su candado.' },
+                { pregunta: '¿Quién puede ver las cámaras?', respuesta: 'Tú y quien tú autorices, desde el móvil. Las grabaciones se guardan en un grabador dentro del centro.' },
+                { pregunta: '¿Hay que pagar una cuota mensual?', respuesta: 'La instalación se paga una vez y el equipo es tuyo. El mantenimiento es opcional y va detallado aparte en el presupuesto.' }
             ],
-            ofertaSchema: 'Presupuesto gratuito. Instalación más cuota mensual de vigilancia y mantenimiento.'
+            relacionados: [
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+            ],
+            waTexto: 'el control de acceso para trasteros',
+            ofertaSchema: 'Presupuesto gratuito después de ver el centro.'
+        },
+        {
+            slug: 'comunidades',
+            nombre: 'Comunidades y garajes',
+            seoTitle: 'Cámaras para comunidades de vecinos y garajes en Zaragoza',
+            icon: 'fa-building',
+            colorClass: 'gris',
+            heroSubtitulo: 'Cámaras en el garaje y en las zonas comunes, con un grabador que es de la comunidad.',
+            introParrafo: 'En un garaje comunitario los daños aparecen y nadie sabe cuándo pasaron. Instalamos las cámaras y el grabador, lo dejamos a nombre de la comunidad y enseñamos a quien la comunidad designe a ver las imágenes desde el móvil.',
+            painPoints: [
+                { icon: 'fa-car-burst', titulo: 'Un golpe en el garaje y ninguna imagen', desc: 'Aparece un coche rayado o una puerta forzada y no hay forma de saber cuándo fue.' },
+                { icon: 'fa-user-lock', titulo: 'Las claves las tiene otro', desc: 'El sistema está a nombre del instalador o de un vecino, y cuando hace falta una grabación nadie sabe cómo sacarla.' },
+                { icon: 'fa-scale-balanced', titulo: 'Dudas sobre qué se puede grabar', desc: 'La comunidad quiere cámaras, pero no tiene claro qué hay que acordar ni dónde se pueden poner.' }
+            ],
+            solucionIntro: 'Cámaras en el garaje y en los accesos, un grabador dentro del edificio y el acceso desde el móvil para las personas que decida la comunidad.',
+            dispositivos: [
+                { icon: 'fa-video', nombre: 'Cámaras en garaje y accesos', desc: 'Colocadas para cubrir las entradas, las rampas y las calles del garaje. Solo zonas comunes.' },
+                { icon: 'fa-hard-drive', nombre: 'Grabador en el edificio', desc: 'Las imágenes se guardan en un equipo de la comunidad, en un sitio cerrado.' },
+                { icon: 'fa-mobile-screen', nombre: 'Las imágenes, en el móvil', desc: 'Las ve quien la comunidad designe, sin abrir puertos en el router.' },
+                { icon: 'fa-file-signature', nombre: 'A nombre de la comunidad', desc: 'Entregamos el sistema con sus claves y un manual. Si cambia el presidente o el administrador, la comunidad sigue teniendo el control.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Vemos el garaje', desc: 'O nos mandáis el plano y fotos. Decidimos con vosotros dónde va cada cámara.' },
+                { paso: 2, titulo: 'Presupuesto para la junta', desc: 'Por escrito y cerrado, para que la junta lo pueda votar.' },
+                { paso: 3, titulo: 'Instalamos y probamos', desc: 'Comprobamos cada cámara y la grabación antes de darlo por terminado.' },
+                { paso: 4, titulo: 'Entregamos claves y manual', desc: 'A las personas que la comunidad haya designado.' }
+            ],
+            beneficios: [
+                { numero: 'De la comunidad', label: 'El sistema y sus claves' },
+                { numero: 'En el edificio', label: 'Ahí se guardan las grabaciones' },
+                { numero: 'Móvil', label: 'Lo ve quien la comunidad designe' },
+                { numero: 'Por escrito', label: 'Presupuesto cerrado para la junta' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Qué tiene que acordar la comunidad',
+                    parrafos: [
+                        'Para poner cámaras en zonas comunes hace falta el acuerdo de la junta de propietarios, en los términos de la Ley de Propiedad Horizontal. Las cámaras solo pueden captar zonas comunes y, de la calle, una franja mínima de los accesos al edificio.',
+                        'Hay que colocar un cartel visible que avise de las cámaras y diga quién es el responsable. Solo pueden ver las imágenes las personas que designe la comunidad, y no se pueden emitir por el canal de televisión del edificio. Las grabaciones se borran en un mes como máximo, salvo que sirvan para probar un delito o un daño.',
+                        'Esto es un resumen de la guía de la Agencia Española de Protección de Datos. El acuerdo lo toma la comunidad con su administrador.'
+                    ],
+                    fuentes: [AEPD_VIDEO, BOE_LOPD]
+                },
+                {
+                    titulo: 'Una cámara solo para mi plaza de garaje',
+                    parrafos: [
+                        'Es un caso distinto al de las cámaras de la comunidad, y la Agencia Española de Protección de Datos tiene una ficha propia para él. Conviene leerla antes de comprar la cámara.'
+                    ],
+                    fuentes: [AEPD_GARAJE]
+                },
+                {
+                    titulo: 'Lo que no hacemos',
+                    parrafos: [
+                        'No ofrecemos alarma conectada a central ni servicio de vigilantes. Abrir la puerta del garaje con el móvil depende del motor que tenga la puerta: no lo prometemos sin verla.'
+                    ]
+                }
+            ],
+            seo: {
+                title: 'Cámaras para comunidades y garajes en Zaragoza | Civitec Domótica',
+                description: 'Cámaras con grabador para el garaje y las zonas comunes. El sistema queda a nombre de la comunidad y se ve desde el móvil. Presupuesto cerrado para la junta.',
+                keywords: 'cámaras garaje comunitario, cámaras comunidad de vecinos, videovigilancia comunidades zaragoza, cámaras de seguridad garaje, instalar cámaras en comunidad de propietarios'
+            },
+            faqs: [
+                { pregunta: '¿Hace falta acuerdo de la junta para poner cámaras?', respuesta: 'Sí. Según la guía de la Agencia Española de Protección de Datos, hace falta el acuerdo de la junta de propietarios en los términos de la Ley de Propiedad Horizontal.' },
+                { pregunta: '¿Dónde se pueden poner las cámaras?', respuesta: 'Solo en zonas comunes. De la calle se puede captar una franja mínima de los accesos al edificio.' },
+                { pregunta: '¿Quién puede ver las grabaciones?', respuesta: 'Las personas que designe la comunidad. No se pueden emitir por el canal de televisión del edificio.' },
+                { pregunta: '¿Cuánto tiempo se guardan las imágenes?', respuesta: 'Un mes como máximo, salvo que sirvan para probar un delito o un daño.' },
+                { pregunta: '¿A nombre de quién queda el sistema?', respuesta: 'De la comunidad. Entregamos las claves y el manual a quien la comunidad designe.' },
+                { pregunta: '¿Cuánto cuesta poner cámaras en un garaje?', respuesta: 'Depende del número de cámaras y del recorrido del cable. Lo vemos y os damos un presupuesto cerrado para llevar a la junta.' }
+            ],
+            caso: { titulo: 'Las cámaras de un garaje, a nombre de la comunidad', ancla: 'garaje-comunitario' },
+            relacionados: [
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Cámaras y alarma para tu casa', ruta: '/domotica/seguridad-inteligente' }
+            ],
+            waTexto: 'las cámaras para una comunidad o un garaje',
+            ofertaSchema: 'Presupuesto gratuito y cerrado para llevar a la junta.'
+        },
+        {
+            slug: 'alarmas-camaras',
+            nombre: 'Cámaras y alarma',
+            seoTitle: 'Cámaras y alarma para tu negocio en Zaragoza, sin permanencia',
+            icon: 'fa-video',
+            colorClass: 'rojo',
+            heroSubtitulo: 'Instalamos las cámaras, los sensores y el grabador en tu local. Si pasa algo, te llega el aviso al móvil. El equipo es tuyo.',
+            introParrafo: 'Hay dos formas de proteger un local: una alarma que avisa a una central, con su contrato, o un sistema propio que te avisa a ti. Nosotros instalamos lo segundo, y te decimos cuándo te conviene lo primero.',
+            painPoints: [
+                { icon: 'fa-file-contract', titulo: 'Quiero cambiar de alarma y me queda permanencia', desc: 'El equipo no es tuyo y el contrato te ata. Cambiar de proveedor significa empezar de cero.' },
+                { icon: 'fa-moon', titulo: 'Cierro y no sé qué pasa en el local', desc: 'Hasta que vuelves por la mañana no sabes si ha entrado alguien.' },
+                { icon: 'fa-video-slash', titulo: 'Las cámaras graban, pero no avisan', desc: 'Nadie mira las imágenes hasta que ya ha pasado algo.' }
+            ],
+            solucionIntro: 'Un sistema que es tuyo: graba en tu local y te avisa a ti. Esto es lo que lleva.',
+            dispositivos: [
+                { icon: 'fa-video', nombre: 'Cámaras con grabador en tu local', desc: 'Las imágenes se guardan en un grabador dentro del negocio. Las ves desde el móvil.' },
+                { icon: 'fa-door-open', nombre: 'Sensores de puerta y de movimiento', desc: 'Detectan una apertura o un movimiento con la alarma armada.' },
+                { icon: 'fa-bell', nombre: 'Aviso al móvil', desc: 'Te llega a ti y a quien tú digas, con foto si hay una cámara en esa zona.' },
+                { icon: 'fa-bullhorn', nombre: 'Sirena y luces', desc: 'Al saltar la alarma suena la sirena y se encienden las luces.' },
+                { icon: 'fa-mobile-screen', nombre: 'Una app para todo', desc: 'Armas, desarmas y miras las cámaras desde el mismo sitio.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Nos cuentas el local', desc: 'Nos mandas fotos o el plano y nos dices qué quieres vigilar.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito, con cada cámara y cada sensor.' },
+                { paso: 3, titulo: 'Instalamos y probamos contigo', desc: 'Hacemos saltar cada aviso delante de ti.' },
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'El sistema es tuyo desde el primer día.' }
+            ],
+            beneficios: [
+                { numero: 'Sin permanencia', label: 'No firmas un contrato que te ate' },
+                { numero: 'En tu local', label: 'Ahí se graba' },
+                { numero: 'A tu móvil', label: 'Ahí llega el aviso' },
+                { numero: 'Tuyo', label: 'El equipo' }
+            ],
+            comparativa: {
+                titulo: 'Alarma que te avisa a ti o alarma con central receptora',
+                columnas: ['Alarma que te avisa a ti (la nuestra)', 'Alarma con central receptora'],
+                filas: [
+                    { concepto: 'Quién recibe el aviso', a: 'Tú y quien tú digas', b: 'Los operadores de la central' },
+                    { concepto: 'Quién llama a la policía', a: 'Tú, si ves que hace falta', b: 'La central, tras verificar el salto' },
+                    { concepto: 'Permanencia', a: 'No', b: 'Depende del contrato: pregúntala' },
+                    { concepto: 'Te encaja si', a: 'Quieres enterarte y decidir tú', b: 'No puedes atender avisos, o tu seguro o la normativa te la exigen' }
+                ],
+                cierre: 'Si lo que necesitas es una central, te lo diremos.'
+            },
+            apartados: [
+                {
+                    titulo: 'Cámaras en un negocio: lo que pide la ley',
+                    parrafos: [
+                        CAMARAS_NEGOCIO,
+                        'El sonido, por norma, no se graba: la ley solo lo admite cuando hay un riesgo relevante para la seguridad y de forma proporcionada.'
+                    ],
+                    fuentes: [BOE_LOPD, AEPD_VIDEO]
+                }
+            ],
+            seo: {
+                title: 'Cámaras y alarma para negocios en Zaragoza | Civitec Domótica',
+                description: 'Cámaras que graban en tu local y alarma que te avisa al móvil. Sin permanencia y el equipo es tuyo. Instalación en Zaragoza. Presupuesto gratis.',
+                keywords: 'alarmas para negocios zaragoza, cámaras de seguridad para negocios, cctv zaragoza, instalación cámaras de seguridad zaragoza, alarma sin permanencia negocio, videovigilancia local comercial'
+            },
+            faqs: [
+                { pregunta: '¿Tiene permanencia?', respuesta: 'No. El equipo es tuyo desde que se instala. El mantenimiento es aparte y opcional.' },
+                { pregunta: '¿La alarma avisa a la policía?', respuesta: 'No. El aviso te llega a ti y a quien tú digas, y tú decides si llamas al 091 o al 112. La alarma conectada a una central receptora es otro servicio, que prestan las empresas de seguridad.' },
+                { pregunta: '¿Puedo poner cámaras en mi negocio?', respuesta: CAMARAS_NEGOCIO },
+                { pregunta: '¿Las cámaras graban el sonido?', respuesta: 'Por norma, no. La ley solo admite grabar sonido cuando hay un riesgo relevante para la seguridad y de forma proporcionada.' },
+                { pregunta: '¿Podéis aprovechar las cámaras o los sensores que ya tengo?', respuesta: 'A veces. Mándanos fotos de los equipos y de sus etiquetas y te decimos cuáles sirven.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local y del número de cámaras y sensores. El presupuesto es gratuito y cerrado.' }
+            ],
+            relacionados: [
+                { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' },
+                { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },
+                { texto: 'Trasteros', ruta: '/empresas/trasteros' },
+                { texto: 'Comunidades y garajes', ruta: '/empresas/comunidades' },
+                { texto: '¿Es para tu casa? Cámaras y alarma en la vivienda', ruta: '/domotica/seguridad-inteligente' }
+            ],
+            waTexto: 'cámaras y alarma para mi negocio'
+        },
+        {
+            slug: 'control-acceso',
+            nombre: 'Control de acceso',
+            seoTitle: 'Control de acceso en Zaragoza: código o tarjeta en la puerta',
+            icon: 'fa-key',
+            colorClass: 'verde',
+            heroSubtitulo: 'Cada persona entra con su código o su tarjeta. Tú decides quién, y lo cambias desde el móvil.',
+            introParrafo: 'Las llaves se copian, se pierden y no dicen quién ha entrado. Un teclado o un lector en la puerta da a cada persona su forma de entrar y te deja quitársela cuando se va. Lo tenemos funcionando con código en un centro de trasteros y con tarjeta en un taller.',
+            painPoints: [
+                { icon: 'fa-key', titulo: 'Llaves que no vuelven', desc: 'Alguien deja la empresa o el alquiler y su llave sigue en la calle.' },
+                { icon: 'fa-user-clock', titulo: 'No sabes quién ha entrado', desc: 'Una llave abre igual a cualquier hora y no deja rastro.' },
+                { icon: 'fa-lock', titulo: 'Cambiar el bombín cada vez', desc: 'Cada baja acaba en cerrajero y en un juego nuevo de copias.' }
+            ],
+            solucionIntro: 'Miramos tu puerta y tu cerradura antes de proponerte nada. Según quién entra, se monta con código, con tarjeta o con las dos cosas.',
+            dispositivos: [
+                { icon: 'fa-keyboard', nombre: 'Teclado con código', desc: 'Un código por persona. No hay que entregar nada en mano: se da por teléfono o por mensaje.' },
+                { icon: 'fa-id-card', nombre: 'Lector de tarjeta', desc: 'Una tarjeta por persona. Si se pierde, se da de baja y deja de abrir.' },
+                { icon: 'fa-door-closed', nombre: 'Cerradura eléctrica', desc: 'La puerta tiene que poder abrirse con una señal eléctrica. Si tu cerradura no sirve, te lo decimos antes de empezar.' },
+                { icon: 'fa-mobile-screen', nombre: 'Altas, bajas y registro desde el móvil', desc: 'Das y quitas accesos sin ir, y ves quién ha entrado y a qué hora.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Nos mandas fotos de la puerta', desc: 'De la cerradura, del marco y de dónde hay corriente cerca.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Con el teclado o el lector, la cerradura si hay que cambiarla y la mano de obra.' },
+                { paso: 3, titulo: 'Instalamos y damos de alta', desc: 'Dejamos creados los primeros accesos y te enseñamos a dar los siguientes.' },
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'El sistema es tuyo.' }
+            ],
+            beneficios: [
+                { numero: 'Código o tarjeta', label: 'Uno por persona' },
+                { numero: 'Móvil', label: 'Altas y bajas sin ir' },
+                { numero: 'Registro', label: 'Quién entra y a qué hora' },
+                { numero: 'Sin huella', label: 'Ni reconocimiento facial' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Por qué no ponemos huella ni reconocimiento facial',
+                    parrafos: [
+                        'La huella y la cara son datos biométricos, que la normativa de protección de datos trata como categoría especial. Quien los usa para controlar la entrada tiene que justificar que es necesario y que no hay otra forma de hacerlo con menos riesgo.',
+                        'Un código o una tarjeta resuelven lo mismo sin entrar en ese terreno. Por eso es lo que instalamos.'
+                    ],
+                    fuentes: [AEPD_BIOMETRIA]
+                },
+                {
+                    titulo: '¿Código o tarjeta?',
+                    parrafos: [
+                        'El código va bien cuando la gente cambia a menudo, como inquilinos, socios o huéspedes, porque no hay que entregar nada. La tarjeta va bien para una plantilla estable, porque no se puede pasar de palabra a otra persona.',
+                        'Un código o una tarjeta no impiden que dos personas entren juntas con un solo acceso. Si eso te preocupa, se habla al ver la puerta.'
+                    ]
+                }
+            ],
+            seo: {
+                title: 'Instalación de control de acceso en Zaragoza | Civitec Domótica',
+                description: 'Cada persona entra con su código o su tarjeta, y tú das y quitas accesos desde el móvil. Sin huella ni reconocimiento facial. Instalación en Zaragoza.',
+                keywords: 'instalación de control de accesos en zaragoza, control de acceso zaragoza, control de acceso con código, control de acceso con tarjeta, teclado para abrir puerta, control de acceso para empresas'
+            },
+            faqs: [
+                { pregunta: '¿Hay que cambiar la cerradura?', respuesta: 'Depende. La puerta tiene que poder abrirse con una señal eléctrica. Vemos la tuya en fotos o en el local y te decimos si sirve.' },
+                { pregunta: '¿Puedo quitar un acceso sin ir al local?', respuesta: 'Sí. El código o la tarjeta se dan de baja desde el móvil y dejan de abrir.' },
+                { pregunta: '¿Ponéis lectores de huella?', respuesta: 'No los recomendamos. La huella es un dato biométrico y quien la usa tiene que justificar que es necesaria y que no hay una alternativa con menos riesgo. Con código o tarjeta se consigue lo mismo.' },
+                { pregunta: '¿Qué pasa si se va la luz o internet?', respuesta: 'Depende del equipo y de la cerradura. Te explicamos qué pasa en cada caso antes de instalar, y conviene conservar una forma de entrar con llave.' },
+                { pregunta: '¿Se puede ver quién ha entrado?', respuesta: 'Sí. Cada apertura queda apuntada con su hora y con el código o la tarjeta que la hizo.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende de la puerta, de la cerradura y del número de accesos. El presupuesto es gratuito y cerrado.' }
+            ],
+            caso: { titulo: 'Accesos, cámaras y alarma en un taller industrial', ancla: 'taller-ia-carga-zaragoza' },
+            relacionados: [
+                { texto: 'Caso: trasteros de alquiler sin repartir llaves', ruta: '/proyectos/trasteros-con-codigo' },
+                { texto: 'Trasteros', ruta: '/empresas/trasteros' },
+                { texto: 'Gimnasios', ruta: '/empresas/gimnasios' },
+                { texto: 'Apartamentos turísticos', ruta: '/empresas/apartamentos' },
+                { texto: 'Naves, talleres y oficinas', ruta: '/empresas/oficinas' }
+            ],
+            waTexto: 'un control de acceso',
+            ofertaSchema: 'Presupuesto gratuito y cerrado después de ver la puerta.'
+        },
+        {
+            slug: 'comercio',
+            nombre: 'Tiendas y locales',
+            seoTitle: 'Domótica para tiendas y locales comerciales en Zaragoza',
+            icon: 'fa-store',
+            colorClass: 'rojo',
+            heroSubtitulo: 'Persiana, luces, cámaras y alarma en una sola app. Cierras y te vas tranquilo.',
+            introParrafo: 'Cerrar un local son cinco cosas a la vez: persiana, luces, rótulo, aire y alarma. Lo juntamos para que se haga por horario o desde el móvil. Y si de noche entra alguien, te llega el aviso con la foto.',
+            painPoints: [
+                { icon: 'fa-circle-question', titulo: '«¿He bajado la persiana?»', desc: 'Ya en casa, no hay forma de comprobarlo sin volver.' },
+                { icon: 'fa-file-contract', titulo: 'Un contrato de alarma que no entiendes', desc: 'Pagas cada mes y no tienes claro qué incluye ni cuánto te queda de permanencia.' },
+                { icon: 'fa-plug', titulo: 'El local gasta cuando no hay nadie', desc: 'El rótulo, el escaparate o el aire se quedan puestos toda la noche.' }
+            ],
+            solucionIntro: 'Vemos la persiana, el cuadro eléctrico y dónde irían las cámaras. Con eso te decimos qué se puede juntar.',
+            dispositivos: [
+                { icon: 'fa-shop-lock', nombre: 'Persiana por horario y desde el móvil', desc: 'Si la persiana ya tiene motor, se le añade el control. Sube y baja a su hora, o cuando tú lo mandes.' },
+                { icon: 'fa-lightbulb', nombre: 'Luces, escaparate y rótulo', desc: 'Se encienden y se apagan por horario.' },
+                { icon: 'fa-video', nombre: 'Cámaras que graban en tu local', desc: 'Con un grabador dentro de la tienda. Las ves desde el móvil.' },
+                { icon: 'fa-bell', nombre: 'Aviso fuera de horario', desc: 'Si alguien entra con el local cerrado, te llega el aviso con foto y suena la sirena.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Nos cuentas el local', desc: 'Fotos de la persiana, del cuadro y de la tienda.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito y por partidas.' },
+                { paso: 3, titulo: 'Instalamos', desc: 'Acordamos el día para que afecte lo menos posible a la venta.' },
+                { paso: 4, titulo: 'Lo probamos contigo', desc: 'Cerramos y abrimos la tienda desde el móvil antes de irnos.' }
+            ],
+            beneficios: [
+                { numero: 'Un gesto', label: 'Para cerrar la tienda' },
+                { numero: 'En tu local', label: 'Ahí se graba' },
+                { numero: 'Al móvil', label: 'Ahí llega el aviso' },
+                { numero: 'Por horario', label: 'Luces, rótulo y persiana' }
+            ],
+            seo: {
+                title: 'Alarma, cámaras y persiana para tu tienda en Zaragoza | Civitec Domótica',
+                description: 'Cierra tu tienda en un gesto: persiana, luces y alarma por horario o desde el móvil. Cámaras que graban en tu local, sin central. Visita en Zaragoza.',
+                keywords: 'domótica tiendas zaragoza, alarma para tienda, cámaras para tienda, persiana local comercial con móvil, automatizar local comercial, domótica comercio'
+            },
+            faqs: [
+                { pregunta: '¿Puedo subir y bajar la persiana del local con el móvil?', respuesta: 'Sí, si la persiana ya tiene motor. Se le añade el control y queda por horario y en el móvil.' },
+                { pregunta: '¿Tengo que pagar una cuota por la alarma?', respuesta: 'Para que la alarma te avise a ti no hace falta una central de pago. Si tu seguro te exige una alarma conectada a central, eso lo hace una empresa de seguridad autorizada.' },
+                { pregunta: '¿La alarma avisa a la policía?', respuesta: 'No. Te avisa a ti y a quien tú digas, y tú decides si llamas.' },
+                { pregunta: '¿Puedo poner cámaras en la tienda?', respuesta: CAMARAS_NEGOCIO },
+                { pregunta: '¿Dónde se guardan las grabaciones?', respuesta: 'En un grabador dentro de tu local.' },
+                { pregunta: '¿Hay que cerrar la tienda para instalarlo?', respuesta: 'Lo hablamos en la visita y buscamos el día que menos te afecte.' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Cámaras en una tienda: lo que pide la ley',
+                    parrafos: [CAMARAS_NEGOCIO],
+                    fuentes: [BOE_LOPD]
+                }
+            ],
+            relacionados: [
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
+                { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },
+                { texto: 'Persianas automáticas en casa', ruta: '/domotica/persianas-automaticas' }
+            ],
+            waTexto: 'la domótica para mi tienda'
+        },
+        {
+            slug: 'hosteleria',
+            nombre: 'Bares y restaurantes',
+            seoTitle: 'Domótica para bares y restaurantes en Zaragoza',
+            icon: 'fa-utensils',
+            colorClass: 'naranja',
+            heroSubtitulo: 'Al cerrar, todo se apaga. Aunque cierre otro.',
+            introParrafo: 'El último que sale apaga la barra, la sala, el rótulo y el aire, baja la persiana y pone la alarma. Casi siempre. Lo dejamos en un botón o en un horario, y lo compruebas desde casa.',
+            painPoints: [
+                { icon: 'fa-user-clock', titulo: 'Cierra otro y no sabes cómo ha quedado', desc: 'Hasta el día siguiente no sabes si se apagó todo.' },
+                { icon: 'fa-fan', titulo: 'El aire sigue en marcha', desc: 'Se queda puesto con el local vacío y nadie se da cuenta.' },
+                { icon: 'fa-lightbulb', titulo: 'La misma luz para comer que para cenar', desc: 'Cambiar el ambiente obliga a ir interruptor por interruptor.' }
+            ],
+            solucionIntro: 'Vemos el cuadro eléctrico, las luces y la máquina de aire antes de decirte qué se puede hacer.',
+            dispositivos: [
+                { icon: 'fa-power-off', nombre: 'Botón de cierre', desc: 'Apaga lo que se tiene que apagar. Las neveras y las cámaras de frío se quedan fuera de ese apagado.' },
+                { icon: 'fa-lightbulb', nombre: 'Luz por momentos', desc: 'Una escena para el mediodía y otra para la noche, en un toque.' },
+                { icon: 'fa-fan', nombre: 'Aire por horario', desc: 'Depende de la máquina que tengas: lo comprobamos antes.' },
+                { icon: 'fa-video', nombre: 'Cámaras en entrada, barra y almacén', desc: 'Graban en un equipo dentro del local. No se graban conversaciones.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Visitamos el local', desc: 'Vemos el cuadro, las luces y el aire.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito y por partidas.' },
+                { paso: 3, titulo: 'Instalamos', desc: 'Acordamos el día según tu horario y tu descanso semanal.' },
+                { paso: 4, titulo: 'Lo probamos con quien cierra', desc: 'Para que el botón de cierre lo use todo el equipo.' }
+            ],
+            beneficios: [
+                { numero: 'Un botón', label: 'Para cerrar' },
+                { numero: 'Desde casa', label: 'Compruebas cómo ha quedado' },
+                { numero: 'Por horario', label: 'Rótulo, luces y aire' },
+                { numero: 'En tu local', label: 'Ahí se graba' }
+            ],
+            seo: {
+                title: 'Domótica para bares y restaurantes en Zaragoza | Civitec Domótica',
+                description: 'Luces, aire, persiana y cámaras de tu bar o restaurante en una sola app. Al cerrar, nada se queda encendido. Instalamos en Zaragoza, con visita previa.',
+                keywords: 'domótica bares zaragoza, domótica restaurantes, cámaras para bar, apagar todo al cerrar el bar, iluminación restaurante escenas, automatizar restaurante'
+            },
+            faqs: [
+                { pregunta: '¿Puedo comprobar desde casa que se ha cerrado bien?', respuesta: 'Sí. Desde el móvil ves qué está encendido y lo apagas si hace falta.' },
+                { pregunta: '¿Y si alguien apaga una nevera por error?', respuesta: 'Las neveras y las cámaras de frío se dejan fuera del apagado. El botón de cierre no las toca.' },
+                { pregunta: '¿Cuánto se ahorra?', respuesta: 'No damos una cifra sin ver tus datos. Lo que sí cambia es que lo que no se usa deja de quedarse encendido.' },
+                { pregunta: '¿Podéis controlar mi aire acondicionado?', respuesta: 'Depende de la máquina. Nos dices marca y modelo, o lo vemos en la visita.' },
+                { pregunta: '¿Puedo poner cámaras en el bar?', respuesta: CAMARAS_NEGOCIO + ' No se graban conversaciones.' },
+                { pregunta: '¿Hay que cerrar para instalarlo?', respuesta: 'Lo organizamos según tu horario y tu día de descanso.' }
+            ],
+            relacionados: [
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' },
+                { texto: 'Hoteles y hostales', ruta: '/empresas/hoteles' }
+            ],
+            waTexto: 'la domótica para mi bar o restaurante'
+        },
+        {
+            slug: 'apartamentos',
+            nombre: 'Apartamentos turísticos',
+            seoTitle: 'Cerraduras y domótica para apartamentos turísticos en Zaragoza',
+            icon: 'fa-house-user',
+            colorClass: 'morado',
+            heroSubtitulo: 'Tu huésped llega a la hora que quiera y entra con su código. Tú no llevas llaves ni esperas en el portal.',
+            introParrafo: 'Un piso turístico da trabajo cuando no estás: llaves que entregar, el aire que se queda puesto, una fuga que nadie ve. Instalamos la entrada con código, el control del clima y los avisos para que lo lleves desde el móvil, y lo mantenemos desde Zaragoza.',
+            painPoints: [
+                { icon: 'fa-key', titulo: 'Las llaves mandan en tu agenda', desc: 'Cada entrada y cada salida te obligan a estar, o a pagar a alguien para que esté.' },
+                { icon: 'fa-fan', titulo: 'El aire encendido y nadie dentro', desc: 'El huésped se va y la máquina sigue en marcha hasta la siguiente limpieza.' },
+                { icon: 'fa-droplet', titulo: 'Te enteras tarde', desc: 'De una fuga, o de un piso sin luz, cuando te escribe el siguiente huésped.' }
+            ],
+            solucionIntro: 'Primero miramos tu puerta, el telefonillo y el aire que tienes. No todas las puertas ni todas las máquinas admiten lo mismo, y eso se sabe antes de dar precio.',
+            dispositivos: [
+                { icon: 'fa-keyboard', nombre: 'Entrada con código', desc: 'El huésped abre con un código. Lo cambias desde el móvil entre una reserva y la siguiente.' },
+                { icon: 'fa-temperature-half', nombre: 'Clima bajo control', desc: 'Ves si el aire está puesto y lo apagas desde el móvil. Con un sensor en la ventana, se para si la dejan abierta.' },
+                { icon: 'fa-lightbulb', nombre: 'Luces y circuitos', desc: 'Apagas lo que se queda encendido al salir el huésped. La nevera y el wifi siguen.' },
+                { icon: 'fa-droplet', nombre: 'Aviso de fuga de agua', desc: 'Un sensor en el suelo del baño o de la cocina te avisa al móvil si detecta agua.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Nos mandas fotos', desc: 'De la puerta, del canto de la cerradura, del telefonillo y del mando del aire.' },
+                { paso: 2, titulo: 'Lo comprobamos en el piso', desc: 'Vemos qué admite tu puerta y tu máquina antes de cerrar el presupuesto.' },
+                { paso: 3, titulo: 'Lo instalamos entre dos reservas', desc: 'Acordamos el día para no bloquearte el calendario.' },
+                { paso: 4, titulo: 'Lo llevas desde el móvil', desc: 'Te enseñamos a cambiar el código y a mirar el estado del piso.' }
+            ],
+            beneficios: [
+                { numero: 'Código', label: 'El huésped entra sin llaves' },
+                { numero: 'Móvil', label: 'Clima y luces desde él' },
+                { numero: 'Aviso', label: 'Si hay una fuga de agua' },
+                { numero: 'Zaragoza', label: 'Lo mantenemos desde aquí' }
+            ],
+            seo: {
+                title: 'Cerraduras y domótica para pisos turísticos en Zaragoza | Civitec Domótica',
+                description: 'Tus huéspedes entran con su código, sin entregar llaves. Clima, luces y avisos de fuga desde el móvil. Lo instalamos y mantenemos en Zaragoza.',
+                keywords: 'cerradura con código piso turístico, domótica apartamentos turísticos, check in sin llaves, cerradura electrónica airbnb, domótica vivienda turística zaragoza'
+            },
+            faqs: [
+                { pregunta: '¿Hay que cambiar la puerta o la cerradura?', respuesta: 'Depende del bombín y de la puerta. Lo vemos en las fotos y lo confirmamos en el piso.' },
+                { pregunta: '¿Y la puerta del portal?', respuesta: 'Depende del telefonillo del edificio. Algunos permiten abrir en remoto y otros no. Lo comprobamos antes.' },
+                { pregunta: '¿Qué pasa si se va internet o se acaba la pila?', respuesta: 'Depende del modelo de cerradura. Te explicamos cómo se comporta el tuyo y siempre conviene tener una segunda forma de entrar.' },
+                { pregunta: '¿El código se manda solo con cada reserva de Airbnb o Booking?', respuesta: 'No lo damos por hecho: depende de la cerradura y del programa con el que gestiones las reservas. El registro de viajeros sigue siendo cosa tuya o de tu gestora.' },
+                { pregunta: '¿Puedo poner cámaras?', respuesta: 'Dentro del piso, no: Airbnb las prohíbe. Fuera, con las condiciones que pone Airbnb, y si el piso está en una comunidad hay que contar con los vecinos.' },
+                { pregunta: '¿Sirve para alquilar por habitaciones?', respuesta: 'Se puede plantear, con un código por habitación. Lo vemos con las puertas delante.' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Cámaras en un piso turístico',
+                    parrafos: [
+                        'Airbnb no permite cámaras en el interior del alojamiento. Las exteriores las admite con condiciones, que conviene leer en su centro de ayuda antes de instalar nada.'
+                    ],
+                    fuentes: [AIRBNB_CAMARAS]
+                }
+            ],
+            relacionados: [
+                { texto: 'Hoteles y hostales', ruta: '/empresas/hoteles' },
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' }
+            ],
+            waTexto: 'la domótica para un piso turístico',
+            ofertaSchema: 'Presupuesto gratuito después de ver tu puerta, tu telefonillo y tu clima.'
+        },
+        {
+            slug: 'hoteles',
+            nombre: 'Hoteles y hostales',
+            seoTitle: 'Domótica para hoteles y hostales en Zaragoza',
+            icon: 'fa-hotel',
+            colorClass: 'morado',
+            heroSubtitulo: 'El aire se apaga cuando no hay nadie, el huésped que llega tarde entra con su código y tú lo ves todo desde el móvil.',
+            introParrafo: 'En un hotel pequeño, la misma persona lleva la recepción, las averías y la factura de la luz. Instalamos el control del clima por habitación, la entrada con código y los avisos, y lo mantenemos desde Zaragoza.',
+            painPoints: [
+                { icon: 'fa-fan', titulo: 'Habitaciones vacías con el aire puesto', desc: 'El huésped sale por la mañana y la máquina sigue hasta que alguien pasa.' },
+                { icon: 'fa-wind', titulo: 'La ventana abierta y el clima funcionando', desc: 'Calientas o enfrías la calle sin saberlo.' },
+                { icon: 'fa-user-clock', titulo: 'Alguien tiene que esperar al que llega tarde', desc: 'Una llegada de madrugada obliga a tener a una persona en recepción.' }
+            ],
+            solucionIntro: 'Visitamos el hotel y vemos qué máquinas de clima y qué puertas tienes. A partir de ahí proponemos por dónde empezar.',
+            dispositivos: [
+                { icon: 'fa-temperature-half', nombre: 'Control del clima por habitación', desc: 'Ves y cambias la temperatura de cada habitación desde un solo sitio.' },
+                { icon: 'fa-door-open', nombre: 'Sensor de ventana y de presencia', desc: 'El clima se para con la ventana abierta o cuando la habitación lleva un rato vacía.' },
+                { icon: 'fa-keyboard', nombre: 'Entrada con código', desc: 'El huésped que llega fuera de horario entra con un código que le das tú.' },
+                { icon: 'fa-chart-simple', nombre: 'Consumo por zonas y avisos', desc: 'Ves qué zona gasta y recibes un aviso si algo se queda encendido.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Visitamos el hotel', desc: 'Vemos el clima, las puertas y el cuadro eléctrico.' },
+                { paso: 2, titulo: 'Empezamos por unas pocas habitaciones', desc: 'Para comprobar que encaja con tus máquinas antes de seguir.' },
+                { paso: 3, titulo: 'Seguimos por fases', desc: 'Sin cerrar el hotel: se trabaja en las habitaciones libres.' },
+                { paso: 4, titulo: 'Lo dejamos en marcha y lo mantenemos', desc: 'Con un manual para quien lleve la recepción.' }
+            ],
+            beneficios: [
+                { numero: 'Por habitación', label: 'El clima se controla una a una' },
+                { numero: 'Ventana', label: 'Si se abre, el clima se para' },
+                { numero: 'Código', label: 'Para el que llega tarde' },
+                { numero: 'Avisos', label: 'Al móvil de quien lleva el hotel' }
+            ],
+            seo: {
+                title: 'Domótica para hoteles y hostales en Zaragoza | Civitec Domótica',
+                description: 'Clima que se apaga si la habitación está vacía o la ventana abierta y entrada de noche con código. Instalación y mantenimiento en Zaragoza.',
+                keywords: 'domótica hoteles zaragoza, domótica hostales, control clima habitación hotel, sensor ventana aire acondicionado hotel, entrada con código hostal'
+            },
+            faqs: [
+                { pregunta: '¿Compensa en un hostal pequeño?', respuesta: 'Depende de cuántas habitaciones tengas y de cómo sea tu clima. Por eso empezamos por unas pocas habitaciones y medimos antes de seguir.' },
+                { pregunta: '¿Hay que cerrar el hotel para instalarlo?', respuesta: 'No. Se hace por fases, en las habitaciones que están libres.' },
+                { pregunta: '¿El sensor apaga el aire si el huésped está durmiendo?', respuesta: 'Se ajusta para que no pase: de noche manda el huésped y el apagado por ausencia solo actúa de día. Lo probamos en las primeras habitaciones.' },
+                { pregunta: 'Ya tengo tarjetero en las habitaciones, ¿sirve?', respuesta: 'El tarjetero corta la luz, pero muchas veces no el clima. Vemos qué controla el tuyo y qué añade el sensor.' },
+                { pregunta: '¿Puede entrar un huésped de noche sin recepción?', respuesta: 'Sí, con un código en la puerta. El registro de viajeros sigue siendo cosa del hotel.' }
+            ],
+            relacionados: [
+                { texto: 'Apartamentos turísticos', ruta: '/empresas/apartamentos' },
+                { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+            ],
+            waTexto: 'la domótica para un hotel o un hostal',
+            ofertaSchema: 'Presupuesto gratuito cuando hemos visto el hotel.'
+        },
+        {
+            slug: 'gimnasios',
+            nombre: 'Gimnasios',
+            seoTitle: 'Control de acceso y cámaras para gimnasios en Zaragoza',
+            icon: 'fa-dumbbell',
+            colorClass: 'verde',
+            heroSubtitulo: 'Tus socios entran con su código aunque no haya nadie en recepción. Tú das y quitas accesos desde el móvil.',
+            introParrafo: 'En un gimnasio pequeño, tener a alguien en la puerta todo el horario obliga a pagar muchas horas de recepción. Un teclado en la entrada da a cada socio su código y te deja quitárselo cuando se da de baja. Es el mismo tipo de acceso que ya funciona en un centro de trasteros sin personal.',
+            painPoints: [
+                { icon: 'fa-user-clock', titulo: 'Alguien en la puerta a todas horas', desc: 'Abrir más horas significa pagar más horas de recepción.' },
+                { icon: 'fa-key', titulo: 'Se da de baja y sigue teniendo llave', desc: 'O un llavero que ha pasado por varias manos.' },
+                { icon: 'fa-lightbulb', titulo: 'Luces y clima con la sala vacía', desc: 'Todo encendido aunque no haya nadie entrenando.' }
+            ],
+            solucionIntro: 'Vemos la puerta, la recepción y las salas. Te decimos qué se puede hacer con tu puerta antes de dar precio.',
+            dispositivos: [
+                { icon: 'fa-keyboard', nombre: 'Acceso con código por socio', desc: 'Lo das de alta o de baja desde el móvil.' },
+                { icon: 'fa-list-check', nombre: 'Registro de entradas', desc: 'Ves quién ha entrado y a qué hora.' },
+                { icon: 'fa-video', nombre: 'Cámaras con grabación en tu local', desc: 'En la entrada y en las zonas de paso. Nunca en vestuarios ni aseos.' },
+                { icon: 'fa-lightbulb', nombre: 'Luces y clima por horario', desc: 'Se encienden y se apagan con el horario del gimnasio.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Vemos el gimnasio', desc: 'La puerta, la cerradura y dónde irían las cámaras.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito y por partidas.' },
+                { paso: 3, titulo: 'Instalamos y damos de alta', desc: 'Dejamos creados los primeros códigos y te enseñamos a dar los siguientes.' },
+                { paso: 4, titulo: 'Lo llevas desde el móvil', desc: 'Altas, bajas, registro y cámaras.' }
+            ],
+            beneficios: [
+                { numero: 'Código', label: 'Uno por socio' },
+                { numero: 'Móvil', label: 'Altas y bajas sin estar allí' },
+                { numero: 'En tu local', label: 'Ahí se graba' },
+                { numero: 'Sin huella', label: 'Ni reconocimiento facial' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Entrar sin huella ni reconocimiento facial',
+                    parrafos: [
+                        'La huella y la cara son datos biométricos, que la normativa de protección de datos trata como categoría especial. Quien los usa para controlar la entrada tiene que justificar que es necesario y que no hay otra forma con menos riesgo. Un código resuelve lo mismo sin ese problema.'
+                    ],
+                    fuentes: [AEPD_BIOMETRIA]
+                },
+                {
+                    titulo: 'Abrir sin nadie en recepción',
+                    parrafos: [
+                        'El control de acceso lo permite, pero que puedas abrir sin personal depende también de tu licencia, del plan de evacuación y de tu seguro. Eso lo tienes que confirmar tú antes de cambiar el horario.'
+                    ]
+                }
+            ],
+            seo: {
+                title: 'Control de acceso para gimnasios en Zaragoza | Civitec Domótica',
+                description: 'Tus socios entran con su código aunque no haya nadie en recepción. Das y quitas accesos desde el móvil y ves quién ha entrado. Lo instalamos en Zaragoza.',
+                keywords: 'control de acceso gimnasio, gimnasio sin recepción, acceso con código gimnasio, cámaras gimnasio, domótica gimnasios zaragoza'
+            },
+            faqs: [
+                { pregunta: '¿Puedo abrir el gimnasio sin nadie en recepción?', respuesta: 'El acceso con código lo permite. Que puedas hacerlo depende también de tu licencia, del plan de evacuación y de tu seguro.' },
+                { pregunta: '¿Puedo quitar el acceso a quien deja de pagar?', respuesta: 'Sí. Das de baja su código desde el móvil y deja de abrir.' },
+                { pregunta: '¿Ponéis acceso con huella?', respuesta: 'No lo recomendamos. La huella es un dato biométrico y quien la usa tiene que justificar que es necesaria y que no hay una alternativa con menos riesgo.' },
+                { pregunta: '¿Dónde puedo poner cámaras?', respuesta: 'En la entrada y en las zonas de paso, con un cartel visible. En vestuarios y aseos, no. Las imágenes se borran en un mes como máximo.' },
+                { pregunta: '¿Hace falta un torno?', respuesta: 'Depende de lo que quieras evitar. Un código no impide que dos personas entren juntas; si eso te preocupa, lo vemos con la puerta delante.' },
+                { pregunta: '¿Hay que cerrar para instalarlo?', respuesta: 'Buscamos las horas de menos gente y lo acordamos contigo.' }
+            ],
+            relacionados: [
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Trasteros', ruta: '/empresas/trasteros' },
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+            ],
+            caso: { titulo: 'Trasteros de alquiler sin repartir llaves', ancla: 'trasteros-con-codigo' },
+            waTexto: 'el control de acceso para un gimnasio'
+        },
+        {
+            slug: 'clinicas',
+            nombre: 'Clínicas y consultas',
+            seoTitle: 'Domótica para clínicas y consultas en Zaragoza',
+            icon: 'fa-stethoscope',
+            colorClass: 'cian',
+            heroSubtitulo: 'Quién entra en cada sala, qué temperatura hace y qué graban las cámaras, con un solo instalador.',
+            introParrafo: 'En una clínica no todo el mundo tiene que poder entrar en todas partes, y no en todas partes se puede poner una cámara. Instalamos las puertas con código, el clima por sala cuando la instalación lo permite y las cámaras donde sí se pueden poner.',
+            painPoints: [
+                { icon: 'fa-key', titulo: 'La misma llave abre todo', desc: 'El almacén, el despacho y la sala de equipos se abren con la llave de la entrada.' },
+                { icon: 'fa-temperature-half', titulo: 'Una sala fría y otra con calor', desc: 'Un solo termostato para consultas que no se usan igual.' },
+                { icon: 'fa-video', titulo: 'Dudas con las cámaras', desc: 'No está claro dónde se pueden poner y dónde no.' }
+            ],
+            solucionIntro: 'Vemos la clínica con el plano delante: qué puertas hay que controlar, cómo está montado el clima y qué zonas admiten cámara.',
+            dispositivos: [
+                { icon: 'fa-keyboard', nombre: 'Puertas con código', desc: 'Cada código abre solo las puertas que tú decidas. Se da y se quita desde el móvil.' },
+                { icon: 'fa-video', nombre: 'Cámaras donde toca', desc: 'En la entrada, la recepción y los pasillos, por seguridad y con cartel. En gabinetes, vestuarios y aseos, no.' },
+                { icon: 'fa-hard-drive', nombre: 'Grabación en la clínica', desc: 'Las imágenes se guardan en un equipo dentro de la clínica.' },
+                { icon: 'fa-temperature-half', nombre: 'Clima por sala', desc: 'Si la instalación lo permite, cada consulta con su temperatura y su horario.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Vemos la clínica', desc: 'Puertas, clima y zonas donde irían las cámaras.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito y por partidas.' },
+                { paso: 3, titulo: 'Instalamos fuera de consulta', desc: 'Acordamos los días para no interrumpir a los pacientes.' },
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'Y te enseñamos a dar y quitar códigos.' }
+            ],
+            beneficios: [
+                { numero: 'Por puerta', label: 'Cada código abre lo que tú decidas' },
+                { numero: 'Por sala', label: 'La temperatura, si la instalación lo permite' },
+                { numero: 'En la clínica', label: 'Ahí se guardan las grabaciones' },
+                { numero: 'Móvil', label: 'Altas y bajas de códigos' }
+            ],
+            seo: {
+                title: 'Control de acceso y clima para clínicas en Zaragoza | Civitec Domótica',
+                description: 'Puertas que solo abre quien debe, temperatura distinta en cada consulta y cámaras donde sí se pueden poner. Lo instalamos en Zaragoza.',
+                keywords: 'domótica clínicas zaragoza, control de acceso clínica, cámaras en clínica dental, climatización consultas, domótica consultas médicas'
+            },
+            faqs: [
+                { pregunta: '¿Puedo poner cámaras en la clínica?', respuesta: 'En la entrada, la recepción y los pasillos, por seguridad, con un cartel visible e informando antes a los trabajadores. Las imágenes se borran en un mes como máximo.' },
+                { pregunta: '¿Y dentro del gabinete o de la consulta?', respuesta: 'No las ponemos ahí.' },
+                { pregunta: '¿Puede cada persona abrir solo algunas puertas?', respuesta: 'Sí. Al dar de alta un código decides qué puertas abre.' },
+                { pregunta: '¿Se puede tener una temperatura distinta en cada sala?', respuesta: 'Depende de cómo esté montado el clima. Lo vemos en la visita y te decimos hasta dónde se puede llegar con tu instalación.' },
+                { pregunta: '¿Hay que cerrar para instalarlo?', respuesta: 'Lo hacemos fuera del horario de consulta.' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Cámaras en una clínica: lo que pide la ley',
+                    parrafos: [
+                        'La ley no admite cámaras en vestuarios, aseos ni zonas de descanso del personal, exige informar antes a los trabajadores y obliga a colocar un cartel visible. Las imágenes se borran en un mes como máximo, salvo que sirvan para probar un delito o un daño.'
+                    ],
+                    fuentes: [BOE_LOPD]
+                }
+            ],
+            relacionados: [
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Naves, talleres y oficinas', ruta: '/empresas/oficinas' }
+            ],
+            waTexto: 'la domótica para una clínica'
+        },
+        {
+            slug: 'oficinas',
+            nombre: 'Naves, talleres y oficinas',
+            seoTitle: 'Domótica para naves, talleres y oficinas en Zaragoza',
+            icon: 'fa-industry',
+            colorClass: 'gris',
+            heroSubtitulo: 'Cada persona entra con su tarjeta, las cámaras se ven desde el móvil y la alarma se arma sola al cerrar.',
+            introParrafo: 'En una nave o en un taller entra y sale mucha gente, y el último que cierra no siempre se acuerda de todo. Dejamos el acceso, las cámaras y la alarma en un mismo sistema, como en el taller industrial que enseñamos más abajo.',
+            painPoints: [
+                { icon: 'fa-key', titulo: 'Demasiadas llaves repartidas', desc: 'Nadie sabe ya cuántas copias hay ni quién las tiene.' },
+                { icon: 'fa-bell-slash', titulo: 'La alarma que nadie conecta', desc: 'Si armarla depende de que el último se acuerde, hay noches que se queda sin poner.' },
+                { icon: 'fa-warehouse', titulo: 'Una nave grande y rincones sin ver', desc: 'Con cámaras fijas siempre queda una zona fuera de la imagen.' }
+            ],
+            solucionIntro: 'Vemos la nave, las puertas y el cuadro. Lo que hemos montado en un taller industrial es esto.',
+            dispositivos: [
+                { icon: 'fa-id-card', nombre: 'Tarjeta para entrar', desc: 'Una por persona. Si se pierde o alguien se va, se da de baja y deja de abrir.' },
+                { icon: 'fa-video', nombre: 'Cámaras motorizadas', desc: 'Se mueven desde el móvil para mirar donde haga falta.' },
+                { icon: 'fa-shield-halved', nombre: 'Alarma que se arma sola', desc: 'Se conecta por horario, sin depender de que alguien se acuerde. El aviso te llega al móvil; no va a una central.' },
+                { icon: 'fa-clock', nombre: 'Luces y clima por horario', desc: 'Se apagan solos al terminar la jornada.' }
+            ],
+            comoFunciona: [
+                { paso: 1, titulo: 'Vemos la nave', desc: 'Puertas, cuadro eléctrico y zonas que quieres ver.' },
+                { paso: 2, titulo: 'Presupuesto cerrado', desc: 'Por escrito y por partidas.' },
+                { paso: 3, titulo: 'Instalamos sin parar el trabajo', desc: 'Acordamos los días y las zonas.' },
+                { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'Y te enseñamos a dar y quitar tarjetas.' }
+            ],
+            beneficios: [
+                { numero: 'Tarjeta', label: 'Una por persona' },
+                { numero: 'Sola', label: 'La alarma se arma por horario' },
+                { numero: 'Móvil', label: 'Mueves y miras las cámaras' },
+                { numero: 'Por horario', label: 'Luces y clima' }
+            ],
+            seo: {
+                title: 'Domótica para naves, talleres y oficinas en Zaragoza | Civitec Domótica',
+                description: 'Tarjeta para entrar, cámaras que se mueven desde el móvil y una alarma que se arma sola al cerrar. Para naves, talleres y oficinas en Zaragoza.',
+                keywords: 'domótica naves industriales, alarma para nave industrial, cámaras para taller, control de acceso oficina, domótica oficinas zaragoza, cámaras nave industrial zaragoza'
+            },
+            faqs: [
+                { pregunta: '¿La alarma está conectada a una central?', respuesta: 'No. Te avisa a ti y a quien tú digas. Si tu seguro te exige una alarma conectada a central, eso lo contrata una empresa de seguridad.' },
+                { pregunta: '¿La alarma se puede armar sola?', respuesta: 'Sí, por horario. Así la hemos dejado en un taller industrial.' },
+                { pregunta: '¿Puedo poner cámaras donde trabaja la plantilla?', respuesta: 'Por seguridad, sí, informando antes a los trabajadores de forma expresa y clara y con un cartel visible. En vestuarios, aseos y comedores, no.' },
+                { pregunta: '¿Podéis aprovechar las cámaras que ya tengo?', respuesta: 'A veces. Mándanos fotos de los equipos y de sus etiquetas y te decimos cuáles sirven.' },
+                { pregunta: '¿Hay que parar el trabajo para instalarlo?', respuesta: 'No. Lo organizamos por zonas y por días.' }
+            ],
+            apartados: [
+                {
+                    titulo: 'Cámaras donde hay trabajadores',
+                    parrafos: [
+                        'La ley permite usar cámaras para la seguridad del centro de trabajo si antes se informa a los trabajadores de forma expresa, clara y concisa. No admite cámaras en vestuarios, aseos, comedores ni zonas de descanso.'
+                    ],
+                    fuentes: [BOE_LOPD]
+                }
+            ],
+            caso: { titulo: 'Accesos, cámaras y alarma en un taller industrial', ancla: 'taller-ia-carga-zaragoza' },
+            relacionados: [
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Instalación KNX para edificios', ruta: '/knx-zaragoza' }
+            ],
+            waTexto: 'la domótica para una nave, un taller o una oficina'
         }
     ];
 

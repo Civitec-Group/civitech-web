@@ -2,8 +2,12 @@ export interface UseCase {
     id: string;
     slug: string;
     titulo: string;
+    /** Titular de la página. Si falta, se usa `titulo` (que es también el nombre de la tarjeta). */
+    h1?: string;
     subtitulo: string;
     seoTitle?: string;     // Título SEO específico (keywords de volumen) sin cambiar el display
+    /** Meta description completa. Si falta, se usa `descripcion`. */
+    metaDescription?: string;
     seoKeywords?: string;  // Keywords SEO específicas de búsqueda real
     descripcion: string;
     descripcionDetallada: string;
@@ -17,22 +21,17 @@ export interface UseCase {
     casosUso?: { texto: string; icono: string }[];
     tecnologias?: Array<{ nombre: string; logo?: string; url?: string }>;
 
-    // ROI y ahorro
-    ahorroEstimado?: string;
-    tiempoImplementacion?: string;
-    roi?: string;
-
-    // Ejemplos reales
-    ejemplos?: EjemploImplementacion[];
-
     // FAQ
     faqs?: FAQ[];
-}
 
-export interface EjemploImplementacion {
-    titulo: string;
-    descripcion: string;
-    resultado: string;
+    /** Apartados de texto: lo que la gente pregunta y no cabe en una lista. */
+    apartados?: { titulo: string; parrafos: string[]; fuentes?: { texto: string; url: string }[] }[];
+    /** Caso real de /proyectos que lo enseña funcionando. */
+    caso?: { titulo: string; slug: string };
+    /** Enlaces a páginas vecinas: otra intención de búsqueda, no la misma. */
+    relacionados?: { texto: string; ruta: string }[];
+    /** Final del mensaje de WhatsApp: «Hola, os escribo desde la web: me interesa <waTexto>.» */
+    waTexto?: string;
 }
 
 export interface FAQ {

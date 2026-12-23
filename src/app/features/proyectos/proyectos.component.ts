@@ -48,13 +48,7 @@ export class ProyectosComponent implements OnInit, OnDestroy {
     this.casos = this.proyectosService.getProyectos();
     this.knx = this.proyectosService.getProyectoBySlug('chalet-con-knx');
     this.filtrar();
-    this.seo.updateSeo({
-      title: 'Casos reales de domótica en Zaragoza | Civitec Domótica',
-      description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con KNX, Home Assistant, Yubii, Delta Dore y Hikvision. Con fotos y paneles.',
-      keywords: 'casos domótica zaragoza, proyectos domótica zaragoza, domótica viviendas, domótica negocios zaragoza, knx zaragoza',
-      image: 'https://civitech.es/assets/casos/knx-cuadro.webp',
-      url: 'https://civitech.es/proyectos'
-    });
+    this.seo.aplicarRuta('/proyectos');
     if (!isPlatformBrowser(this.plataforma)) { return; }
     // Enlaces antiguos /proyectos#caso: ahora cada caso tiene su página.
     this.sub = this.ruta.fragment.subscribe(f => {

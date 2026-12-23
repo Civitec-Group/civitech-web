@@ -29,6 +29,7 @@ import { MedioCasoComponent } from './components/medio-caso/medio-caso.component
 import { CasoDestacadoComponent } from './components/caso-destacado/caso-destacado.component';
 import { AntesDespuesComponent } from './components/antes-despues/antes-despues.component';
 import { CasaDiaComponent } from './components/casa-dia/casa-dia.component';
+import { VideoYoutubeComponent } from './components/video-youtube/video-youtube.component';
 import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-grid.component';
 
 
@@ -52,7 +53,8 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     CasaDiaComponent,
     MedioCasoComponent,
     AntesDespuesComponent,
-    CasoDestacadoComponent
+    CasoDestacadoComponent,
+    VideoYoutubeComponent
   ],
   imports: [
     CommonModule,
@@ -85,7 +87,8 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     CasaDiaComponent,
     MedioCasoComponent,
     AntesDespuesComponent,
-    CasoDestacadoComponent
+    CasoDestacadoComponent,
+    VideoYoutubeComponent
   ]
 })
 export class SharedModule { }

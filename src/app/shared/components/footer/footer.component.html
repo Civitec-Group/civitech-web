@@ -43,8 +43,8 @@
             <p><b class="color-white titulo">Nosotros</b></p>
             <ul class="list-unstyled contact-list">
               <li>
-                <a href="#" (click)="navigateTo('/acerca-de-nosotros'); $event.preventDefault();"
-                  routerLink="/acerca-de-nosotros" routerLinkActive="active-link"
+                <a href="#" (click)="navigateTo('/'); $event.preventDefault();"
+                  routerLink="/" routerLinkActive="active-link"
                   [routerLinkActiveOptions]="{ exact: true }" class="text-decoration-none color-gris">
                   Acerca de Nosotros
                 </a>
@@ -55,6 +55,13 @@
                   routerLink="/domotica-informacion" routerLinkActive="active-link"
                   [routerLinkActiveOptions]="{ exact: true }" class="text-decoration-none color-gris">
                   Domótica
+                </a>
+              </li>
+
+              <li>
+                <a routerLink="/empresas" routerLinkActive="active-link"
+                  [routerLinkActiveOptions]="{ exact: true }" class="text-decoration-none color-gris">
+                  Empresas y negocios
                 </a>
               </li>
 

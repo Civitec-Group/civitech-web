@@ -1,11 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { UseCase } from '../../core/models/use-case.model';
 import { UseCasesService } from '../../core/services/use-cases.service';
 import { SeoService } from 'src/app/core/services/seo.service';
-import { SchemaService } from 'src/app/core/services/schema.service';
-import { VIDEOS, VIDEO_POR_USECASE, VideoDato } from 'src/app/core/data/videos.data';
+import { VIDEO_POR_USECASE } from 'src/app/core/data/videos.data';
 
 @Component({
   selector: 'app-use-case-detalle',
@@ -14,119 +12,98 @@ import { VIDEOS, VIDEO_POR_USECASE, VideoDato } from 'src/app/core/data/videos.d
 })
 export class UseCaseDetalleComponent implements OnInit, OnDestroy {
   useCase?: UseCase;
-  faqExpandido: { [key: number]: boolean } = {};
-  videos: { dato: VideoDato, embedUrl: SafeResourceUrl }[] = [];
+  /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
+  videos: string[] = [];
+  pagina = '';
+  /** Enlace de WhatsApp con el texto de esta página. Empieza siempre por «Hola, os escribo desde la web»:
+   *  por esa frase se reconoce el origen del lead. */
+  whatsapp = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private useCasesService: UseCasesService,
-    private seoService: SeoService,
-    private schemaService: SchemaService,
-    private sanitizer: DomSanitizer
+    private seoService: SeoService
   ) { }
 
   ngOnInit(): void {
-    const slug = this.route.snapshot.paramMap.get('slug');
-    if (slug) {
+    // Se escucha el parámetro (no la foto fija): los enlaces «También te puede interesar» llevan de una
+    // página de /domotica a otra sin destruir el componente.
+    this.route.paramMap.subscribe(params => {
+      const slug = params.get('slug') || '';
       this.useCase = this.useCasesService.getUseCaseBySlug(slug);
       if (!this.useCase) {
         this.router.navigate(['/domotica-informacion']);
-      } else {
-        this.updateMetaTags();
-        this.addSchemaMarkup();
-        this.addVideoIfAny(slug);
+        return;
       }
-    }
-  }
-
-  // Solo videos PUBLICOS: embebido + VideoObject (uno o varios). Datos en videos.data.ts
-  private addVideoIfAny(slug: string): void {
-    const claves = VIDEO_POR_USECASE[slug] || [];
-    this.videos = claves
-      .map(c => VIDEOS[c])
-      .filter(Boolean)
-      .map(dato => ({
-        dato,
-        embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${dato.id}`)
-      }));
-    this.videos.forEach((v, i) => {
-      this.seoService.addStructuredData(
-        this.schemaService.getVideoSchema({
-          id: v.dato.id,
-          titulo: v.dato.titulo,
-          descripcion: v.dato.descripcion,
-          duracionISO: v.dato.duracionISO,
-          subidoISO: v.dato.subidoISO,
-          paginaUrl: `https://civitech.es${this.router.url}`
-        }),
-        `schema-video-detail-${i}`
-      );
+      this.updateMetaTags();
+      this.addSchemaMarkup();
+      this.videos = VIDEO_POR_USECASE[slug] || [];
+      this.pagina = `https://civitech.es/domotica/${slug}`;
+      this.whatsapp = 'https://wa.me/34624074920?text=' + encodeURIComponent(
+        `Hola, os escribo desde la web: me interesa ${this.useCase.waTexto || 'la domótica para mi casa'}.`);
     });
   }
 
   ngOnDestroy(): void {
-    this.videos.forEach((_, i) => this.seoService.removeStructuredData(`schema-video-detail-${i}`));
+    this.seoService.removeStructuredData('schema-service-detail');
+    this.seoService.removeStructuredData('schema-breadcrumb-detail');
+    if (this.useCase?.faqs?.length) { this.seoService.removeStructuredData('schema-FAQPage'); }
   }
 
   // Update SEO using the centralized service
   updateMetaTags(): void {
     if (!this.useCase) return;
 
-    // Clean description to avoid double dots
-    const cleanDesc = this.useCase.descripcion.trim().endsWith('.')
-      ? this.useCase.descripcion.trim().slice(0, -1)
-      : this.useCase.descripcion.trim();
-
-    const savingSuffix = this.useCase.ahorroEstimado
-      ? `. Ahorra hasta ${this.useCase.ahorroEstimado}`
-      : '';
-
-    // Handle technologies and categories for keywords
-    const techWords = this.useCase.tecnologias?.length
-      ? `, ${this.useCase.tecnologias.map(t => t.nombre).join(', ')}`
-      : '';
-
+    // Cada página lleva su título y su descripción completos. Antes se añadía a todas
+    // «| Domótica Zaragoza | Civitec Domótica» y «Instalación profesional en Zaragoza.», y las
+    // doce competían con la portada por la misma búsqueda (Search Console, 23-dic-2026).
     this.seoService.updateSeo({
-      title: `${this.useCase.seoTitle || this.useCase.titulo} | Domótica Zaragoza | Civitec Domótica`,
-      description: `${cleanDesc}${savingSuffix}. Instalación profesional en Zaragoza.`,
-      keywords: this.useCase.seoKeywords || `${this.useCase.titulo}, domótica ${this.useCase.categoria}${techWords}, Zaragoza, Aragón`,
+      title: this.useCase.seoTitle || `${this.useCase.titulo} | Civitec Domótica`,
+      description: this.useCase.metaDescription || this.useCase.descripcion,
+      keywords: this.useCase.seoKeywords,
       image: this.useCase.imagen,
-      url: `https://civitech.es${this.router.url}`
+      url: `https://civitech.es/domotica/${this.useCase.slug}`
     });
   }
 
   addSchemaMarkup(): void {
     if (!this.useCase) return;
+    const u = this.useCase;
+    const url = `https://civitech.es/domotica/${u.slug}`;
 
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": this.useCase.titulo,
-      "description": this.useCase.descripcionDetallada,
-      "provider": { "@id": "https://civitech.es/#negocio" },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Aragón, España"
-      },
-      "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/InStock"
-      }
-    };
+    this.seoService.addStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: u.h1 || u.titulo,
+      description: u.metaDescription || u.descripcion,
+      provider: { '@id': 'https://civitech.es/#negocio' },
+      areaServed: { '@type': 'City', name: 'Zaragoza' },
+      url
+    }, 'schema-service-detail');
 
-    this.seoService.addStructuredData(schema, 'schema-service-detail');
-  }
+    this.seoService.addStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://civitech.es' },
+        { '@type': 'ListItem', position: 2, name: 'Soluciones', item: 'https://civitech.es/domotica-informacion' },
+        { '@type': 'ListItem', position: 3, name: u.titulo, item: url }
+      ]
+    }, 'schema-breadcrumb-detail');
 
-  volver(): void {
-    this.router.navigate(['/domotica-informacion']);
-  }
-
-  contactar(): void {
-    this.router.navigate(['/contactanos']);
-  }
-
-  toggleFaq(index: number): void {
-    this.faqExpandido[index] = !this.faqExpandido[index];
+    // FAQPage con el MISMO id que el genérico de index.html (schema-FAQPage), para sustituirlo:
+    // dos FAQPage en una página es un error para Google.
+    if (u.faqs?.length) {
+      this.seoService.addStructuredData({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: u.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.pregunta,
+          acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+        }))
+      }, 'schema-FAQPage');
+    }
   }
 }

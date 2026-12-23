@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { Proyecto } from '../../core/models/proyecto.model';
 import { ProyectosService } from '../../core/services/proyectos.service';
 import { SeoService } from 'src/app/core/services/seo.service';
+import { VIDEO_POR_CASO } from 'src/app/core/data/videos.data';
 
 const WEB = 'https://civitech.es';
 
@@ -16,6 +17,9 @@ export class ProyectoDetalleComponent implements OnInit, OnDestroy {
   proyecto?: Proyecto;
   otros: Proyecto[] = [];
   whatsapp = '';
+  /** Claves de VIDEOS de este caso. Los pinta y los declara <app-video-youtube>. */
+  videos: string[] = [];
+  pagina = '';
   private sub?: Subscription;
 
   constructor(
@@ -34,6 +38,8 @@ export class ProyectoDetalleComponent implements OnInit, OnDestroy {
         return;
       }
       this.proyecto = caso;
+      this.videos = VIDEO_POR_CASO[caso.slug] || [];
+      this.pagina = `${WEB}/proyectos/${caso.slug}`;
       this.otros = this.proyectosService.getProyectos().filter(c => c.slug !== caso.slug)
         .sort((a, b) => this.parecido(b, caso) - this.parecido(a, caso)).slice(0, 3);
       this.whatsapp = 'https://wa.me/34624074920?text=' +

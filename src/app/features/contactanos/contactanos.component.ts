@@ -13,12 +13,7 @@ export class ContactanosComponent {
   opiniones: { src: string; nombre: string; resenia: string }[] = [];
 
   constructor(private seo: SeoService) {
-    this.seo.updateSeo({
-      title: 'Contacto | Presupuesto Gratis de Domótica en Zaragoza | Civitec Domótica',
-      description: 'Contacta con Civitec Domótica en Zaragoza y pide tu presupuesto gratis de domótica, energía y seguridad para tu hogar o negocio. Instalación sin obras.',
-      keywords: 'contacto domótica zaragoza, presupuesto domótica gratis, instalador domótica zaragoza, civitec domótica contacto',
-      url: 'https://civitech.es/contactanos'
-    });
+    this.seo.aplicarRuta('/contactanos');
   }
 
 }

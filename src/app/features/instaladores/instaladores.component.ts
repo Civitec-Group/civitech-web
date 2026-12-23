@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Inject, Renderer2, PLATFORM_ID } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-instaladores',
@@ -12,8 +12,7 @@ export class InstalladoresComponent implements OnInit, OnDestroy {
   private isBrowser: boolean;
 
   constructor(
-    private meta: Meta,
-    private title: Title,
+    private seo: SeoService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) platformId: Object
@@ -23,12 +22,7 @@ export class InstalladoresComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // 1. Configurar Metadatos SEO
-    this.title.setTitle('Hazte Partner Domótico | Gana más en tus Reformas - Civitec Domótica');
-
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Únete a la red de instaladores Civitec Domótica en Zaragoza. Ofrece domótica profesional en tus reformas sin complicaciones técnicas y aumenta tu ticket medio.'
-    });
+    this.seo.aplicarRuta('/instaladores');
 
     // 2. Insertar Schema.org JSON-LD (ProfessionalService)
     this.addStructuredData();

@@ -13,9 +13,9 @@
             </p>
             <p class="knx-eyebrow">Integración KNX · Zaragoza y Aragón</p>
             <h1>Instalador e integrador KNX en Zaragoza</h1>
-            <p class="knx-lead">Te damos la instalación KNX completa: proyecto, instalación eléctrica, programación con
-                ETS y puesta en marcha. Y te la dejamos lista para manejarla desde el móvil, con la voz y con acceso
-                en remoto.</p>
+            <p class="knx-lead">Hacemos la instalación KNX completa (proyecto, instalación eléctrica, programación con
+                ETS y puesta en marcha) y también solo la programación, si tu obra ya tiene electricista. En los dos
+                casos queda lista para manejarla desde el móvil, con la voz y con acceso en remoto.</p>
             <div class="knx-acciones">
                 <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i> Cuéntanos tu proyecto
@@ -126,7 +126,19 @@
     <section class="knx-sec">
         <div class="container knx-wrap">
             <p class="knx-eyebrow azul">Cómo trabajamos</p>
-            <h2>Nos encargamos de todo: proyecto, instalación, programación y puesta en marcha</h2>
+            <h2>Instalación KNX completa, o solo la programación</h2>
+            <div class="knx-comparar">
+                <div class="knx-caja">
+                    <h3>Instalación completa</h3>
+                    <p>Proyecto, instalación eléctrica, programación con ETS y puesta en marcha. Un solo
+                        interlocutor de principio a fin.</p>
+                </div>
+                <div class="knx-caja">
+                    <h3>Solo programación</h3>
+                    <p>Tu electricista monta el cuadro y tiende el bus. Nosotros revisamos el material, programamos
+                        con ETS, ponemos en marcha y entregamos la documentación.</p>
+                </div>
+            </div>
             <div class="knx-partner" *ngIf="partnerTxt">
                 <!-- Logo oficial de MyKNX, tal y como se entrega (contrato KNX Partnership: no se modifica) -->
                 <img *ngIf="knxPartner === 'certificado'" class="knx-partner-logo" src="/assets/images/knx-partner-logo.jpg"
