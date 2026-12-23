@@ -30,6 +30,10 @@ const VIEJAS = {
   '/proyectos/chalet-tesla-airzone': '/proyectos/',
   '/proyectos/casa-rural-control-total': '/proyectos/',
   '/proyectos/vivienda-autosuficiente-ia': '/proyectos/',
+  // 23-dic-2026 (SEO): «Acerca de nosotros» era la portada repetida en otra dirección.
+  '/acerca-de-nosotros': '/',
+  // 23-dic-2026 (SEO): la página de negocios dentro de /domotica competía con /empresas.
+  '/domotica/negocios-locales-inteligentes': '/empresas/',
 };
 
 function destinoViejo(ruta) {

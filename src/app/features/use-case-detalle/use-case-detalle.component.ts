@@ -12,10 +12,12 @@ import { VIDEO_POR_USECASE } from 'src/app/core/data/videos.data';
 })
 export class UseCaseDetalleComponent implements OnInit, OnDestroy {
   useCase?: UseCase;
-  faqExpandido: { [key: number]: boolean } = {};
   /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
   videos: string[] = [];
   pagina = '';
+  /** Enlace de WhatsApp con el texto de esta página. Empieza siempre por «Hola, os escribo desde la web»:
+   *  por esa frase se reconoce el origen del lead. */
+  whatsapp = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -25,22 +27,28 @@ export class UseCaseDetalleComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    const slug = this.route.snapshot.paramMap.get('slug');
-    if (slug) {
+    // Se escucha el parámetro (no la foto fija): los enlaces «También te puede interesar» llevan de una
+    // página de /domotica a otra sin destruir el componente.
+    this.route.paramMap.subscribe(params => {
+      const slug = params.get('slug') || '';
       this.useCase = this.useCasesService.getUseCaseBySlug(slug);
       if (!this.useCase) {
         this.router.navigate(['/domotica-informacion']);
-      } else {
-        this.updateMetaTags();
-        this.addSchemaMarkup();
-        this.videos = VIDEO_POR_USECASE[slug] || [];
-        this.pagina = `https://civitech.es/domotica/${slug}`;
+        return;
       }
-    }
+      this.updateMetaTags();
+      this.addSchemaMarkup();
+      this.videos = VIDEO_POR_USECASE[slug] || [];
+      this.pagina = `https://civitech.es/domotica/${slug}`;
+      this.whatsapp = 'https://wa.me/34624074920?text=' + encodeURIComponent(
+        `Hola, os escribo desde la web: me interesa ${this.useCase.waTexto || 'la domótica para mi casa'}.`);
+    });
   }
 
   ngOnDestroy(): void {
     this.seoService.removeStructuredData('schema-service-detail');
+    this.seoService.removeStructuredData('schema-breadcrumb-detail');
+    if (this.useCase?.faqs?.length) { this.seoService.removeStructuredData('schema-FAQPage'); }
   }
 
   // Update SEO using the centralized service
@@ -61,35 +69,41 @@ export class UseCaseDetalleComponent implements OnInit, OnDestroy {
 
   addSchemaMarkup(): void {
     if (!this.useCase) return;
+    const u = this.useCase;
+    const url = `https://civitech.es/domotica/${u.slug}`;
 
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": this.useCase.titulo,
-      "description": this.useCase.descripcionDetallada,
-      "provider": { "@id": "https://civitech.es/#negocio" },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Aragón, España"
-      },
-      "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/InStock"
-      }
-    };
+    this.seoService.addStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: u.h1 || u.titulo,
+      description: u.metaDescription || u.descripcion,
+      provider: { '@id': 'https://civitech.es/#negocio' },
+      areaServed: { '@type': 'City', name: 'Zaragoza' },
+      url
+    }, 'schema-service-detail');
 
-    this.seoService.addStructuredData(schema, 'schema-service-detail');
-  }
+    this.seoService.addStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://civitech.es' },
+        { '@type': 'ListItem', position: 2, name: 'Soluciones', item: 'https://civitech.es/domotica-informacion' },
+        { '@type': 'ListItem', position: 3, name: u.titulo, item: url }
+      ]
+    }, 'schema-breadcrumb-detail');
 
-  volver(): void {
-    this.router.navigate(['/domotica-informacion']);
-  }
-
-  contactar(): void {
-    this.router.navigate(['/contactanos']);
-  }
-
-  toggleFaq(index: number): void {
-    this.faqExpandido[index] = !this.faqExpandido[index];
+    // FAQPage con el MISMO id que el genérico de index.html (schema-FAQPage), para sustituirlo:
+    // dos FAQPage en una página es un error para Google.
+    if (u.faqs?.length) {
+      this.seoService.addStructuredData({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: u.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.pregunta,
+          acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+        }))
+      }, 'schema-FAQPage');
+    }
   }
 }

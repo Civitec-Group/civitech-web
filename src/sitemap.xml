@@ -3,79 +3,91 @@
   <!-- Páginas Principales -->
   <url>
     <loc>https://civitech.es/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://civitech.es/acerca-de-nosotros/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://civitech.es/domotica-informacion/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/lavanderias/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/hosteleria/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/apartamentos/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/gimnasios/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/clinicas/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/oficinas/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/comercio/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/hoteles/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/empresas/trasteros/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/empresas/comunidades/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/empresas/alarmas-camaras/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/empresas/control-acceso/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -183,73 +195,85 @@
   <!-- Casos de Uso -->
   <url>
     <loc>https://civitech.es/domotica/energia-inteligente/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/seguridad-inteligente/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/confort/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/optimizacion-solar/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/climatizacion-inteligente/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/persianas-automaticas/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/control-fugas/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/carga-vehiculo-electrico/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/riego-inteligente/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://civitech.es/domotica/negocios-locales-inteligentes/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/gestion-red-wifi/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/cuidado-mayores/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/domotica/instalador-home-assistant/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/domotica/yubii-home/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/domotica/delta-dore-tydom/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

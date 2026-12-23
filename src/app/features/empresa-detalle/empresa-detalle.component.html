@@ -45,8 +45,6 @@
             <div class="section-label" data-aos="fade-up">
                 <span class="label-chip problem"><i class="fas fa-triangle-exclamation"></i> El problema</span>
                 <h2>¿Te suena esto?</h2>
-                <p class="section-lead">Estos son los problemas más frecuentes que tienen los negocios como el tuyo
-                    antes de instalar domótica.</p>
             </div>
 
             <div class="pain-grid" data-aos="fade-up" data-aos-delay="100">
@@ -135,7 +133,52 @@
         </div>
     </section>
 
-    <!-- ===== CTA FINAL ===== -->
+    <!-- ===== COMPARATIVA (dos opciones, lado a lado) ===== -->
+    <section class="section-white comparativa" *ngIf="segmento.comparativa as c">
+        <div class="container">
+            <div class="texto-ancho">
+                <h2>{{ c.titulo }}</h2>
+                <div class="tabla-scroll">
+                    <table class="tabla-comparativa">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <th scope="col">{{ c.columnas[0] }}</th>
+                                <th scope="col">{{ c.columnas[1] }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let f of c.filas">
+                                <th scope="row">{{ f.concepto }}</th>
+                                <td>{{ f.a }}</td>
+                                <td>{{ f.b }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="comparativa__cierre" *ngIf="c.cierre">{{ c.cierre }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== APARTADOS (lo que la gente pregunta y no cabe en una tarjeta) ===== -->
+    <section class="section-white apartados" *ngIf="segmento.apartados?.length">
+        <div class="container">
+            <div class="texto-ancho">
+                <article class="apartado" *ngFor="let a of segmento.apartados">
+                    <h2>{{ a.titulo }}</h2>
+                    <p *ngFor="let p of a.parrafos">{{ p }}</p>
+                    <p class="apartado__fuente" *ngIf="a.fuentes?.length">
+                        Fuente:
+                        <ng-container *ngFor="let f of a.fuentes; let ultimo = last">
+                            <a [href]="f.url" target="_blank" rel="noopener">{{ f.texto }}</a><span *ngIf="!ultimo">; </span>
+                        </ng-container>
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== CASO REAL ===== -->
     <section class="section-white caso-real" *ngIf="segmento.caso">
         <div class="container">
@@ -162,18 +205,32 @@
         </div>
     </section>
 
+    <!-- ===== PÁGINAS VECINAS ===== -->
+    <section class="section-white relacionados" *ngIf="segmento.relacionados?.length">
+        <div class="container">
+            <div class="texto-ancho">
+                <h2>También te puede interesar</h2>
+                <ul class="relacionados__lista">
+                    <li *ngFor="let r of segmento.relacionados">
+                        <a [routerLink]="r.ruta">{{ r.texto }} <i class="fas fa-arrow-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section class="section-cta">
         <div class="container" data-aos="fade-up">
             <div class="cta-inner">
                 <div class="cta-icon"><i class="fas fa-comments"></i></div>
-                <h2>¿Tu negocio es diferente?<br><span>Te adaptamos la solución.</span></h2>
-                <p>Presupuesto gratuito en 24 horas desde que tenemos todos los datos. Sin compromiso ni visita previa.</p>
+                <h2>Cuéntanos tu caso.<br><span>Te decimos qué se puede hacer.</span></h2>
+                <p>Presupuesto gratuito en 24 horas desde que tenemos todos los datos.</p>
                 <div class="cta-actions">
                     <a routerLink="/contactanos" class="cta-btn-main">
                         <i class="fas fa-file-invoice"></i> Solicitar presupuesto gratis
                     </a>
-                    <a href="https://wa.me/34624074920?text=Hola%2C%20os%20escribo%20desde%20la%20web%3A%20me%20interesa%20la%20dom%C3%B3tica%20para%20mi%20negocio." target="_blank" class="cta-btn-wa">
-                        <i class="fab fa-whatsapp"></i> WhatsApp ahora
+                    <a [href]="whatsapp" target="_blank" rel="noopener" class="cta-btn-wa">
+                        <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
                     </a>
                 </div>
             </div>

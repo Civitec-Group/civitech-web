@@ -64,7 +64,7 @@ export class ProyectosService {
             ],
             saber: [
                 'KNX se decide en obra: el cable del bus se deja antes de cerrar las paredes. En una casa terminada solemos proponer otra cosa.',
-                'Aquí el cuadro y el cableado los montó el electricista de la obra; nosotros hicimos la programación y la puesta en marcha.',
+                'Aquí el cuadro y el cableado los montó el electricista de la obra; nosotros hicimos la programación y la puesta en marcha. Hacemos las dos cosas: la instalación KNX completa o solo la programación.',
                 'La casa ya está en marcha. Queda la última visita de obra, para dos de las pantallas.'
             ],
             comparador: {
@@ -113,7 +113,7 @@ export class ProyectosService {
                 { tipo: 'foto', src: 'assets/casos/calefaccion-cabezal.webp', alt: 'Cabezal termostático en la válvula de un radiador, marcando 23 grados', pie: 'Uno de los cinco cabezales, ya puesto en su radiador.', ancho: 788, alto: 1400 },
                 { tipo: 'movil', src: 'assets/casos/calefaccion-panel.webp', video: 'assets/casos/calefaccion-panel.mp4', alt: 'Panel en el móvil con la temperatura del salón y los radiadores que piden calor', pie: 'El panel real, en el móvil: el salón pide calor y sus dos radiadores abren.', ancho: 780, alto: 1688 }
             ],
-            enlace: { texto: 'Cómo hacemos la climatización por zonas', ruta: '/domotica/climatizacion-inteligente' },
+            enlace: { texto: 'Calefacción desde el móvil, por habitaciones', ruta: '/domotica/climatizacion-inteligente' },
             ficha: {
                 titulo: 'Calefacción por habitaciones en una casa con radiadores',
                 seoTitle: 'Calefacción por habitaciones en Zaragoza: caso real | Civitec Domótica',
@@ -152,7 +152,7 @@ export class ProyectosService {
                 { tipo: 'pared', src: 'assets/casos/alarma-protegida.webp', video: 'assets/casos/alarma-panel.mp4', alt: 'Panel de alarma en la pantalla: protegida, entrada detectada y ha saltado', pie: 'Nuestro panel, con los tres momentos: protegida, entrada detectada y ha saltado.', ancho: 702, alto: 798 },
                 { tipo: 'pared', src: 'assets/casos/alarma-ha-saltado.webp', alt: 'Panel de alarma en rojo con el botón de desarmar y parar', pie: 'Cuando salta, dice por dónde y deja un solo botón grande.', ancho: 702, alto: 798 }
             ],
-            enlace: { texto: 'Todo sobre seguridad inteligente', ruta: '/domotica/seguridad-inteligente' },
+            enlace: { texto: 'Alarma y cámaras para casa', ruta: '/domotica/seguridad-inteligente' },
             ficha: {
                 titulo: 'Una alarma que se entiende de un vistazo',
                 seoTitle: 'Alarma en el móvil sin cuota de central en Zaragoza | Civitec Domótica',
@@ -246,7 +246,7 @@ export class ProyectosService {
                 'El vídeo se guarda en un equipo dentro del taller, no en la nube.',
                 'Las cámaras y el registro de accesos obligan a informar a la plantilla y a poner los carteles. Conviene hablarlo con tu asesoría antes de instalar.'
             ],
-            enlace: { texto: 'Domótica para oficinas y talleres', ruta: '/empresas/oficinas' },
+            enlace: { texto: 'Domótica para naves, talleres y oficinas', ruta: '/empresas/oficinas' },
             ficha: {
                 titulo: 'Accesos, cámaras y alarma en un taller industrial',
                 seoTitle: 'Control de accesos y cámaras en un taller de Zaragoza | Civitec Domótica',
@@ -279,7 +279,7 @@ export class ProyectosService {
                 'Si tu casa tira de internet 4G y tus horarios no se cumplen, mira primero la hora de la pasarela.',
                 'Tras un corte de luz puede volver a perderla. Lo definitivo es una conexión que deje pasar el servicio de hora.'
             ],
-            enlace: { texto: 'Cómo hacemos la climatización por zonas', ruta: '/domotica/climatizacion-inteligente' },
+            enlace: { texto: 'Delta Dore Tydom: revisión y arreglo', ruta: '/domotica/delta-dore-tydom' },
             ficha: {
                 titulo: 'Los horarios de la calefacción no saltaban, y era el reloj',
                 seoTitle: 'Delta Dore Tydom: los horarios no funcionan, caso real | Civitec Domótica',
@@ -307,6 +307,7 @@ export class ProyectosService {
                 'Las ocho cámaras se ven en directo desde el móvil.',
                 'El sistema está a nombre de la comunidad, no del instalador: si un día cambian de empresa, sigue siendo suyo.'
             ],
+            enlace: { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
             ficha: {
                 titulo: 'Las cámaras de un garaje, a nombre de la comunidad',
                 seoTitle: 'Cámaras en el garaje de una comunidad: caso real | Civitec Domótica',

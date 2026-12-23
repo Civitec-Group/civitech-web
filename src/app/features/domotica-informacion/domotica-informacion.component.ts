@@ -15,7 +15,7 @@ export class DomoticaInformacionComponent {
   ) {
     this.seoService.aplicarRuta('/domotica-informacion');
   }
-  urlBoton: string = '/acerca-de-nosotros'
+  urlBoton: string = '/proyectos'
   opiniones = [
 
     {

@@ -27,6 +27,9 @@
  *   Juntar cámaras, cerradura o clima de otras marcas en la misma app: lo que hace Civitec Home.
  * - Solución completa, también el electricista (Xim, 2-dic-2026: «no digas tu electricista cablea, eso lo
  *   buscamos nosotros, le damos solución completa»). La división de instalación eléctrica: context/work.md.
+ * - Las DOS ofertas (Xim, 23-dic-2026: «de KNX podemos venderle ambas cosas»): instalación completa y también
+ *   solo la programación, cuando la obra ya tiene su electricista. En el caso del chalet la programación fue
+ *   nuestra y el cableado del electricista de la obra: no decir que cableamos nosotros allí.
  * - Cómo trabajamos (BOM, huecos, mapa con el electricista, ETS, puesta en marcha, entrega):
  *   .claude/skills/knx/SKILL.md · Cuándo KNX y cuándo otra cosa: references/catalog/ecosistemas-seleccion.md
  * - Zona de servicio: misma frase que el FAQPage general de src/index.html.
@@ -74,6 +77,10 @@ const FAQS_BASE: KnxFaq[] = [
     {
         pregunta: '¿Qué hace un integrador KNX?',
         respuesta: 'Proyecta la lógica de la instalación, programa cada aparato con ETS (la herramienta oficial de KNX), la pone en marcha y la deja documentada. Nosotros te damos además la instalación completa, también la parte eléctrica: un solo interlocutor de principio a fin.'
+    },
+    {
+        pregunta: '¿Puedo contrataros solo la programación KNX?',
+        respuesta: 'Sí. Hacemos las dos cosas: la instalación KNX completa, con la parte eléctrica, o solo la programación con ETS y la puesta en marcha cuando la obra ya tiene su electricista. En ese caso trabajamos con él sobre un mapa de circuitos compartido.'
     },
     {
         pregunta: '¿Necesito obra para tener KNX?',
@@ -133,7 +140,7 @@ export const KNX_FAQS: KnxFaq[] = KNX_PARTNER
 /** Título, descripción y canonical de las dos páginas. Los usan los componentes y el mapa de SeoService. */
 export const KNX_SEO = {
     title: 'Instalador e integrador KNX en Zaragoza | Civitec Domótica',
-    description: 'Instalación KNX completa en Zaragoza: proyecto, instalación eléctrica, programación con ETS y puesta en marcha. App en el móvil, voz y acceso remoto.',
+    description: 'KNX en Zaragoza: instalación completa o solo la programación con ETS y la puesta en marcha, si ya tienes electricista. KNX Partner certificado.',
     keywords: 'knx zaragoza, instalador knx zaragoza, integrador knx zaragoza, programacion knx, instalacion knx, domotica knx aragon',
     url: 'https://civitech.es/knx-zaragoza'
 };

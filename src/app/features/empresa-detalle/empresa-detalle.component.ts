@@ -15,6 +15,9 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
     /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
     videos: string[] = [];
     pagina = '';
+    /** Enlace de WhatsApp con el texto de esta página. Empieza siempre por «Hola, os escribo desde la web»:
+     *  por esa frase se reconoce el origen del lead. */
+    whatsapp = '';
 
     private heroGradients: { [key: string]: string } = {
         'azul': 'linear-gradient(135deg, #0a1628 0%, #0d2241 60%, #0a1628 100%)',
@@ -103,6 +106,9 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                     }))
                 }, 'schema-FAQPage');
             }
+
+            this.whatsapp = 'https://wa.me/34624074920?text=' + encodeURIComponent(
+                `Hola, os escribo desde la web: me interesa ${s.waTexto || 'la domótica para mi negocio'}.`);
 
             this.videos = VIDEO_POR_EMPRESA[slug] || [];
             this.pagina = `https://civitech.es/empresas/${slug}`;

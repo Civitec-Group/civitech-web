@@ -12,51 +12,46 @@ export class EmpresasComponent implements OnInit {
 
     segmentos: EmpresaSegmento[] = [];
 
+    /** Entradas por necesidad: llevan a la página que responde a esa búsqueda. */
     packs = [
         {
-            icon: 'fa-shield-halved',
-            nombre: 'Pack Seguridad Pro',
-            tag: 'Protección total',
-            descripcion: 'Para negocios que necesitan vigilancia y control de acceso, con la grabación en su propio local.',
+            icon: 'fa-video',
+            nombre: 'Cámaras y alarma',
+            descripcion: 'Un sistema propio que graba en tu local y te avisa a ti, sin contrato de permanencia.',
             incluye: [
-                'Cámaras con IA (detección de personas)',
-                'Control de acceso digital (tarjeta / PIN / app)',
-                'Alarma perimetral integrada',
-                'Grabación en tu local, sin depender de la nube',
-                'Alertas al móvil en tiempo real'
+                'Cámaras con grabador dentro del negocio',
+                'Sensores de puerta y de movimiento',
+                'Aviso al móvil, con foto si hay cámara en la zona',
+                'No está conectada a una central receptora'
             ],
-            precio: 'Presupuesto gratis',
-            popular: false
+            ruta: '/empresas/alarmas-camaras',
+            enlace: 'Ver cámaras y alarma'
         },
         {
-            icon: 'fa-solar-panel',
-            nombre: 'Pack Ahorro Energético Pro',
-            tag: 'El más solicitado',
-            descripcion: 'Para negocios con facturas altas: el local no gasta cuando no hay nadie.',
+            icon: 'fa-key',
+            nombre: 'Control de acceso',
+            descripcion: 'Cada persona entra con su código o su tarjeta, y tú das y quitas accesos desde el móvil.',
             incluye: [
-                'Climatización inteligente por zonas y horarios',
-                'Presencia: el local no consume en vacío',
-                'Gestión de excedentes solares (si hay placas)',
-                'Apagado total automático al cierre',
-                'Informes de consumo en tiempo real'
+                'Teclado con código o lector de tarjeta',
+                'Altas y bajas sin ir al local',
+                'Registro de quién entra y a qué hora',
+                'Sin huella ni reconocimiento facial'
             ],
-            precio: 'Presupuesto gratis',
-            popular: true
+            ruta: '/empresas/control-acceso',
+            enlace: 'Ver control de acceso'
         },
         {
             icon: 'fa-building',
-            nombre: 'Pack Negocio Inteligente',
-            tag: 'Solución completa',
-            descripcion: 'Seguridad + Ahorro + Confort + Conectividad. Gestiona tu negocio desde cualquier lugar.',
+            nombre: 'Comunidades y garajes',
+            descripcion: 'Cámaras en el garaje y en las zonas comunes, con el sistema a nombre de la comunidad.',
             incluye: [
-                'Todo del Pack Seguridad Pro',
-                'Todo del Pack Ahorro Energético Pro',
-                'WiFi mesh profesional sin puntos muertos',
-                'Escenas de luz por horario/día',
-                'Control remoto total desde el móvil'
+                'Cámaras en accesos, rampas y calles del garaje',
+                'Grabador dentro del edificio',
+                'Lo ve quien la comunidad designe',
+                'Presupuesto cerrado para llevar a la junta'
             ],
-            precio: 'Presupuesto gratis',
-            popular: false
+            ruta: '/empresas/comunidades',
+            enlace: 'Ver comunidades y garajes'
         }
     ];
 

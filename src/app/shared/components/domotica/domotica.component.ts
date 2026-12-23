@@ -17,7 +17,8 @@ export class DomoticaComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.useCases = this.useCasesService.getUseCases().slice(0, 3);
+    // Todas: con slice(0, 3) nueve páginas de /domotica se quedaban sin ningún enlace interno.
+    this.useCases = this.useCasesService.getUseCases();
   }
 
   verUseCase(slug: string): void {
