@@ -296,7 +296,12 @@ export class ProyectosService {
             sector: 'Garaje comunitario',
             usos: ['seguridad'],
             sistemas: ['hikvision'],
-            ilustracion: { src: 'assets/casos/garaje-ilustracion.svg', alt: 'Dibujo de una pantalla con las ocho cámaras de un garaje' },
+            medios: [{
+                tipo: 'tableta', src: 'assets/casos/garaje-3d.webp', video: 'assets/casos/garaje-3d.mp4',
+                alt: 'Recreación en 3D de las ocho cámaras de un garaje en una tableta: una en grande, por la que entra un coche con las luces puestas, y las otras siete debajo',
+                pie: 'Recreación en 3D, no son las cámaras del garaje del cliente: las de verdad no se enseñan. Una cámara en grande y las otras siete debajo.',
+                ancho: 1280, alto: 800
+            }],
             tecnologias: ['Hikvision', 'Hik-Connect'],
             problema: 'La comunidad quería ver el garaje a distancia, y su conexión a internet no permite entrar desde fuera de la forma habitual.',
             instalado: [
