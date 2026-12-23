@@ -8,8 +8,8 @@ export type UsoCaso = 'clima' | 'seguridad' | 'accesos' | 'luces' | 'energia';
 export type SistemaCaso = 'ha' | 'knx' | 'yubii' | 'deltadore' | 'hikvision';
 
 export interface MedioCaso {
-    /** foto = sin marco; movil, tableta y pared = pantalla dentro de su aparato. */
-    tipo: 'foto' | 'movil' | 'tableta' | 'pared';
+    /** foto = sin marco; movil, tableta y pared = pantalla dentro de su aparato; escena = recreación en 3D nuestra (el pie tiene que decirlo). */
+    tipo: 'foto' | 'movil' | 'tableta' | 'pared' | 'escena';
     /** Imagen fija. En las pantallas es también la carátula del vídeo. */
     src: string;
     video?: string;

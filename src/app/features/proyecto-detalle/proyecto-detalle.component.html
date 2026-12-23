@@ -10,7 +10,8 @@
       <app-antes-despues *ngIf="c.comparador as par; else medios" [antes]="par.antes" [despues]="par.despues"
         pie="Arrastra la foto: un cuadro en noviembre, con el cable esperando, y otro de la casa en diciembre, ya montado. El cuadro lo montó el electricista de la obra; la programación es nuestra."></app-antes-despues>
       <ng-template #medios>
-        <div class="cabecera__medios" *ngIf="c.medios?.length; else dibujo" [class.uno]="c.medios!.length === 1">
+        <div class="cabecera__medios" *ngIf="c.medios?.length; else dibujo" [class.uno]="c.medios!.length === 1"
+          [class.amplio]="c.medios![0].tipo === 'escena' || c.medios![0].tipo === 'tableta'">
           <app-medio-caso *ngFor="let m of c.medios" [medio]="m"></app-medio-caso>
         </div>
       </ng-template>

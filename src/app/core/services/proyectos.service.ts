@@ -352,7 +352,7 @@ export class ProyectosService {
             sector: 'Vivienda con suelo radiante',
             usos: ['luces', 'clima'],
             sistemas: ['yubii'],
-            ilustracion: { src: 'assets/casos/persianas-ilustracion.svg', alt: 'Dibujo de seis ventanas con sus persianas a distinta altura y cinco zonas de suelo radiante' },
+            medios: [{ tipo: 'escena', src: 'assets/casos/persianas-3d.webp', video: 'assets/casos/persianas-3d.mp4', alt: 'Recreación en 3D de un salón: las persianas suben, entra el sol, y bajo la tarima se ve el tubo del suelo radiante calentando por zonas', pie: 'Recreación en 3D, no es la casa del cliente. Las persianas suben y bajan, y bajo la tarima se ve el tubo del suelo radiante, que calienta zona a zona.', ancho: 960, alto: 720 }],
             tecnologias: ['Yubii Home (Nice)', 'Z-Wave'],
             problema: 'Había que ir persiana por persiana y termostato por termostato.',
             instalado: [

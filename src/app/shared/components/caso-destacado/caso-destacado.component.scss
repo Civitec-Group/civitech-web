@@ -31,6 +31,7 @@ app-medio-caso {
   &.movil { width: 42%; }
   &.pared { width: 72%; }
   &.tableta { width: 86%; }
+  &.llena { position: absolute; inset: 0; }
 }
 .con-foto app-medio-caso.movil { margin-left: 46%; }
 
