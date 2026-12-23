@@ -26,8 +26,6 @@
   </div>
 </div>
 
-<app-stats-civitech></app-stats-civitech>
-
 <!-- Cómo funciona: 3 pasos + móvil real -->
 <section data-aos="fade-up" style="padding:64px 20px;background:#fff">
   <div style="max-width:1060px;margin:0 auto;background:#f5f7fa;border:1px solid #eaeef3;border-radius:24px;padding:clamp(30px,5vw,60px)">
@@ -36,7 +34,7 @@
       <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 12px;color:#0f131c">Tu casa entera, en tu bolsillo</h2>
       <p style="color:#5a6472;line-height:1.6;margin:0">Instalamos, conectamos y tú controlas. Luces, persianas, clima y energía desde una sola app, o con la voz.</p>
     </div>
-    <div class="como-grid" style="display:grid;grid-template-columns:1fr minmax(250px,300px);gap:56px;align-items:center">
+    <div class="como-grid" style="display:grid;grid-template-columns:1fr minmax(250px,440px);gap:56px;align-items:center">
       <div>
         <div style="display:flex;gap:18px;margin-bottom:24px;text-align:left">
           <div style="flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,61,214,.09);display:flex;align-items:center;justify-content:center;color:#003DD6;font-size:1.25rem"><i class="fas fa-microchip"></i></div>
@@ -53,7 +51,10 @@
         <a href="https://wa.me/34624074920?text=Hola,%20quiero%20probar%20una%20demo%20gratis%20de%20Civitec%20Dom%C3%B3tica" target="_blank" rel="noopener" style="display:inline-block;background:#003DD6;color:#fff;font-weight:700;padding:.85rem 1.8rem;border-radius:6px;text-decoration:none">Solicita demo gratis</a>
       </div>
       <div style="text-align:center">
-        <app-medio-caso [medio]="movilCasa" style="max-width:270px;margin:0 auto"></app-medio-caso>
+        <div class="dos-moviles">
+          <app-medio-caso [medio]="movilCasa"></app-medio-caso>
+          <app-medio-caso [medio]="movilCamaras"></app-medio-caso>
+        </div>
       </div>
     </div>
   </div>
@@ -75,7 +76,7 @@
     <div class="casos-home__mas">
       <app-caso-destacado *ngFor="let c of casosDestacados" [proyecto]="c"></app-caso-destacado>
     </div>
-    <a routerLink="/proyectos" class="casos-home__todos">Ver los {{ totalCasos }} casos</a>
+    <a routerLink="/proyectos" class="casos-home__todos">Ver todos los casos</a>
   </div>
 </section>
 

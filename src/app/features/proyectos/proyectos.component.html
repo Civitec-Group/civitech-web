@@ -34,7 +34,7 @@
       </div>
     </div>
     <p class="cuenta" aria-live="polite">
-      {{ filtrando ? (visibles.length === 1 ? '1 caso' : visibles.length + ' casos') : 'Otros ' + visibles.length + ' casos, además del chalet' }}
+      {{ filtrando ? (visibles.length === 1 ? '1 caso' : visibles.length + ' casos') : 'Además del chalet, ' + (visibles.length - 1) + ' casos y nuestro panel de alarma' }}
       <button type="button" *ngIf="filtrando" (click)="quitarFiltros()">Ver todos</button>
     </p>
 

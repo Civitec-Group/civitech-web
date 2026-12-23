@@ -629,3 +629,11 @@
   .casos-home__knx { grid-template-columns: minmax(0, 300px) 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
   .casos-home__mas { grid-template-columns: repeat(3, 1fr); }
 }
+
+.dos-moviles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  app-medio-caso + app-medio-caso { margin-top: 48px; }
+}

@@ -26,7 +26,7 @@
   dd { margin: 0; color: #c3cbdb; }
 }
 
-.filtros { margin-top: $spacing-6; display: grid; gap: $spacing-3; }
+.filtros { grid-template-columns: minmax(0, 1fr); margin-top: $spacing-6; display: grid; gap: $spacing-3; }
 .filtro__nombre { display: block; margin-bottom: $spacing-1; color: $text-secondary; font-size: .95rem; }
 // En el móvil cada fila se desliza: tres filas de botones no empujan los casos fuera de la pantalla.
 .filtro__fila { display: flex; gap: $spacing-2; margin: 0 (-$spacing-5); padding: 3px $spacing-5; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
@@ -91,5 +91,5 @@ button:focus-visible { outline: 3px solid $p-500; outline-offset: 2px; }
   .knx { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: $spacing-12; align-items: center; }
   .rejilla { grid-template-columns: repeat(3, 1fr); }
   .paneles__casa { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: $spacing-12; align-items: center; }
-  .tira { justify-content: safe center; gap: $spacing-6; app-medio-caso { flex-basis: 196px; } }
+  .tira { justify-content: safe center; gap: $spacing-12; app-medio-caso { flex-basis: 244px; } }
 }

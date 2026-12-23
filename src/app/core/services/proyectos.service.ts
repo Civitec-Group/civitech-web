@@ -72,7 +72,7 @@ export class ProyectosService {
                 despues: { tipo: 'foto', src: 'assets/casos/knx-cuadro.webp', alt: 'Cuadro con los aparatos KNX de Gira montados, cableados y encendidos', pie: 'Diciembre', ancho: 800, alto: 825 }
             },
             medios: [
-                { tipo: 'foto', src: 'assets/casos/knx-pantalla.webp', video: 'assets/casos/knx-pantalla.mp4', alt: 'Pantalla Gira en la pared de la entrada, con las luces, los enchufes y las persianas', pie: 'La pantalla de la entrada, ya en su sitio y funcionando.', ancho: 576, alto: 1024 }
+                { tipo: 'foto', src: 'assets/casos/knx-pantalla-cerca.webp', video: 'assets/casos/knx-pantalla-cerca.mp4', alt: 'Pantalla Gira en la pared de la entrada, con las luces, los enchufes y las persianas', pie: 'La pantalla de la entrada, ya en su sitio y funcionando.', ancho: 460, alto: 680 }
             ],
             enlace: { texto: 'Cómo trabajamos con KNX', ruta: '/knx-zaragoza' },
             ficha: {
@@ -181,7 +181,7 @@ export class ProyectosService {
                 'Las luces y la puerta se manejan sin ir al local.'
             ],
             enlace: { texto: 'Domótica para lavanderías', ruta: '/empresas/lavanderias' },
-            medios: [{ ...PANELES[2], pie: 'Nuestro panel de demostración para lavanderías, con datos simulados.' }],
+            medios: [{ ...PANELES[2], pie: 'Nuestro panel de demostración para lavanderías, con datos simulados. Enseña más cosas de las que lleva este local.' }],
             ficha: {
                 titulo: 'Una lavandería sin personal que se maneja a distancia',
                 seoTitle: 'Domótica en una lavandería autoservicio: caso real | Civitec Domótica',
@@ -335,7 +335,7 @@ export class ProyectosService {
                 'Luces, persianas, clima y placas se manejan desde un solo sitio.'
             ],
             enlace: { texto: 'Cómo aprovechar los excedentes solares', ruta: '/domotica/optimizacion-solar' },
-            medios: [{ ...PANELES[1], pie: 'Nuestro panel de demostración de energía, con datos simulados.' }],
+            medios: [{ ...PANELES[1], pie: 'Nuestro panel de demostración de energía, con datos simulados. Enseña más aparatos de los que lleva esta casa.' }],
             ficha: {
                 titulo: 'El aire se enciende cuando sobra sol',
                 seoTitle: 'Aprovechar excedentes solares con domótica: caso real | Civitec Domótica',
