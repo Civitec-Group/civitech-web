@@ -1,11 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { UseCase } from '../../core/models/use-case.model';
 import { UseCasesService } from '../../core/services/use-cases.service';
 import { SeoService } from 'src/app/core/services/seo.service';
-import { SchemaService } from 'src/app/core/services/schema.service';
-import { VIDEOS, VIDEO_POR_USECASE, VideoDato } from 'src/app/core/data/videos.data';
+import { VIDEO_POR_USECASE } from 'src/app/core/data/videos.data';
 
 @Component({
   selector: 'app-use-case-detalle',
@@ -15,15 +13,15 @@ import { VIDEOS, VIDEO_POR_USECASE, VideoDato } from 'src/app/core/data/videos.d
 export class UseCaseDetalleComponent implements OnInit, OnDestroy {
   useCase?: UseCase;
   faqExpandido: { [key: number]: boolean } = {};
-  videos: { dato: VideoDato, embedUrl: SafeResourceUrl }[] = [];
+  /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
+  videos: string[] = [];
+  pagina = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private useCasesService: UseCasesService,
-    private seoService: SeoService,
-    private schemaService: SchemaService,
-    private sanitizer: DomSanitizer
+    private seoService: SeoService
   ) { }
 
   ngOnInit(): void {
@@ -35,38 +33,14 @@ export class UseCaseDetalleComponent implements OnInit, OnDestroy {
       } else {
         this.updateMetaTags();
         this.addSchemaMarkup();
-        this.addVideoIfAny(slug);
+        this.videos = VIDEO_POR_USECASE[slug] || [];
+        this.pagina = `https://civitech.es/domotica/${slug}`;
       }
     }
   }
 
-  // Solo videos PUBLICOS: embebido + VideoObject (uno o varios). Datos en videos.data.ts
-  private addVideoIfAny(slug: string): void {
-    const claves = VIDEO_POR_USECASE[slug] || [];
-    this.videos = claves
-      .map(c => VIDEOS[c])
-      .filter(Boolean)
-      .map(dato => ({
-        dato,
-        embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${dato.id}`)
-      }));
-    this.videos.forEach((v, i) => {
-      this.seoService.addStructuredData(
-        this.schemaService.getVideoSchema({
-          id: v.dato.id,
-          titulo: v.dato.titulo,
-          descripcion: v.dato.descripcion,
-          duracionISO: v.dato.duracionISO,
-          subidoISO: v.dato.subidoISO,
-          paginaUrl: `https://civitech.es${this.router.url}`
-        }),
-        `schema-video-detail-${i}`
-      );
-    });
-  }
-
   ngOnDestroy(): void {
-    this.videos.forEach((_, i) => this.seoService.removeStructuredData(`schema-video-detail-${i}`));
+    this.seoService.removeStructuredData('schema-service-detail');
   }
 
   // Update SEO using the centralized service

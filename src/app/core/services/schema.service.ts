@@ -158,9 +158,11 @@ export class SchemaService {
         descripcion: string,
         duracionISO: string,
         subidoISO: string,
-        paginaUrl: string
+        paginaUrl: string,
+        transcripcion?: string[]
     }): SchemaOrgService {
         return {
+            ...(video.transcripcion?.length ? { 'transcript': video.transcripcion.join(' ') } : {}),
             '@context': 'https://schema.org',
             '@type': 'VideoObject',
             'name': video.titulo,

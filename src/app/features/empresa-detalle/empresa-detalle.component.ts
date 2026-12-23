@@ -1,10 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { EmpresaSegmentosService, EmpresaSegmento } from '../../core/services/empresa-segmentos.service';
 import { SeoService } from '../../core/services/seo.service';
-import { SchemaService } from '../../core/services/schema.service';
-import { VIDEOS, VIDEO_POR_EMPRESA, VideoDato } from '../../core/data/videos.data';
+import { VIDEO_POR_EMPRESA } from '../../core/data/videos.data';
 
 @Component({
     selector: 'app-empresa-detalle',
@@ -14,8 +12,9 @@ import { VIDEOS, VIDEO_POR_EMPRESA, VideoDato } from '../../core/data/videos.dat
 export class EmpresaDetalleComponent implements OnInit, OnDestroy {
 
     segmento: EmpresaSegmento | undefined;
-    videos: { dato: VideoDato, embedUrl: SafeResourceUrl }[] = [];
-    private videoSchemaIds: string[] = [];
+    /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
+    videos: string[] = [];
+    pagina = '';
 
     private heroGradients: { [key: string]: string } = {
         'azul': 'linear-gradient(135deg, #0a1628 0%, #0d2241 60%, #0a1628 100%)',
@@ -36,9 +35,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
         private route: ActivatedRoute,
         private router: Router,
         private segmentosService: EmpresaSegmentosService,
-        private seo: SeoService,
-        private schemaService: SchemaService,
-        private sanitizer: DomSanitizer
+        private seo: SeoService
     ) { }
 
     ngOnInit(): void {
@@ -107,30 +104,8 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                 }, 'schema-FAQPage');
             }
 
-            // Vídeo(s) (solo públicos). Se resetea en cada cambio de slug.
-            this.videoSchemaIds.forEach(id => this.seo.removeStructuredData(id));
-            const claves = VIDEO_POR_EMPRESA[slug] || [];
-            this.videos = claves
-                .map(c => VIDEOS[c])
-                .filter(Boolean)
-                .map(dato => ({
-                    dato,
-                    embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${dato.id}`)
-                }));
-            this.videoSchemaIds = this.videos.map((_, i) => `schema-video-${i}`);
-            this.videos.forEach((v, i) => {
-                this.seo.addStructuredData(
-                    this.schemaService.getVideoSchema({
-                        id: v.dato.id,
-                        titulo: v.dato.titulo,
-                        descripcion: v.dato.descripcion,
-                        duracionISO: v.dato.duracionISO,
-                        subidoISO: v.dato.subidoISO,
-                        paginaUrl: `https://civitech.es/empresas/${slug}`
-                    }),
-                    `schema-video-${i}`
-                );
-            });
+            this.videos = VIDEO_POR_EMPRESA[slug] || [];
+            this.pagina = `https://civitech.es/empresas/${slug}`;
         });
     }
 
@@ -138,6 +113,5 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
         this.seo.removeStructuredData('schema-service');
         this.seo.removeStructuredData('schema-breadcrumb');
         if (this.segmento?.faqs?.length) { this.seo.removeStructuredData('schema-FAQPage'); }
-        this.videoSchemaIds.forEach(id => this.seo.removeStructuredData(id));
     }
 }

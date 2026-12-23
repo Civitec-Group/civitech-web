@@ -44,6 +44,13 @@
     </div>
   </section>
 
+  <section class="bloque" *ngIf="videos.length">
+    <div class="ancho">
+      <h2>En vídeo</h2>
+      <app-video-youtube [claves]="videos" [pagina]="pagina"></app-video-youtube>
+    </div>
+  </section>
+
   <section class="bloque bloque--gris" *ngIf="c.saber?.length">
     <div class="ancho saber">
       <h2>Antes de pedirlo, conviene saber</h2>

@@ -3,9 +3,12 @@
  * transcripciones corregidas a mano el 15-oct-2026).
  *
  * REGLA: solo se declara VideoObject / se embebe de videos PUBLICOS. Declarar
- * uno privado es una senal rota hacia Google. El tercero (TV de los ninos,
- * YTncYZaT5_k) se publica solo el 22-oct-2026 17:00 UTC -> entra entonces en
- * VIDEO_POR_USECASE['confort'] como segundo video.
+ * uno privado es una senal rota hacia Google.
+ *
+ * 23-dic-2026: nueve videos publicos. Fecha, duracion y titulo salen de la API de YouTube
+ * (assistant: projects/civitec-domotica-web-fotos/seo-2026-12-23/videos_youtube.json).
+ * TRANSCRIPCION: solo lo que se dice en el audio publicado. Si el video no tiene voz, o lo
+ * que dice no se puede poner en la web, va vacia ([]) y la plantilla no pinta ese bloque.
  */
 
 export interface VideoDato {
@@ -65,31 +68,112 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
             '— Me voy de casa.'
         ]
     },
-    // PRIVADO hasta el 22-oct-2026 17:00 UTC (oEmbed da 403). NO esta en los mapas
-    // de abajo todavia: cuando sea publico, anadir 'tvninos' a VIDEO_POR_USECASE['confort'].
     tvninos: {
         id: 'YTncYZaT5_k',
         titulo: 'Apagar la TV de los niños a la hora de dormir, sola | Civitec Domótica Zaragoza',
         descripcion: 'Cómo monitorizar el tiempo de televisión de los niños y apagar la tele automáticamente a la hora que elijas, con control de qué canales ven.',
         duracionISO: 'PT15S',
         duracionSeg: 15,
-        subidoISO: '2026-10-08T20:42:00Z',
+        subidoISO: '2026-10-22T17:00:39Z',
         transcripcion: [
             '¿Cansado de que tus hijos estén viendo la tele hasta las tantas?',
             'Monitoriza el tiempo de televisión y apágala a la hora que tú quieras. Además, puedes monitorizar qué canales están viendo y apagarla a las dos horas.',
             'Escríbenos si quieres más información.'
         ]
+    },
+    placas: {
+        id: 'QOIX1GjPYW0',
+        titulo: 'Placas solares: que el termo y el aire usen lo que te sobra | Civitec Domótica Zaragoza',
+        descripcion: 'Si tienes placas solares, hay horas en las que sobra energía y se va a la red. Con domótica, cuando sobra sol se enciende el termo eléctrico o el aire acondicionado.',
+        duracionISO: 'PT34S',
+        duracionSeg: 34,
+        subidoISO: '2026-11-26T09:00:32Z',
+        // Audio del vídeo publicado (faster-whisper sobre content/videos/reels/2026-11_placas-solares, 23-dic).
+        transcripcion: [
+            '¿Tienes placas solares y no haces esto? Entonces estás perdiendo dinero.',
+            'Escucha esto: muchas casas generan energía y, cuando no la usan, la regalan a la red. No hagas eso. Cuando tengas excedentes, enciende el termo o el aire acondicionado.',
+            'De esta manera, lo que harás es calentar el agua con la que te vas a duchar o mantener la casa a una buena temperatura.',
+            'Esto no es magia, es domótica.'
+        ]
+    },
+    modulo: {
+        id: 'eOB21XePYa0',
+        titulo: 'Domótica sin obra: el módulo que va detrás de tu interruptor | Civitec Domótica Zaragoza',
+        descripcion: 'Detrás del interruptor ya hay una caja, y ahí dentro cabe un módulo pequeño que no se ve. El interruptor sigue funcionando como siempre, y además se maneja desde el móvil o con la voz.',
+        duracionISO: 'PT31S',
+        duracionSeg: 31,
+        subidoISO: '2026-12-03T09:00:34Z',
+        // Sin voz: animación con rótulos y música.
+        transcripcion: []
+    },
+    navidad: {
+        id: 'CWPOMngM-BU',
+        titulo: 'Luces de Navidad que se encienden solas con un enchufe inteligente | Civitec Domótica Zaragoza',
+        descripcion: 'Con un enchufe inteligente y Home Assistant, las luces del árbol se encienden solas cuando se pone el sol y se apagan a la hora de dormir.',
+        duracionISO: 'PT29S',
+        duracionSeg: 29,
+        subidoISO: '2026-12-13T20:34:44Z',
+        // Sin voz: animación con rótulos y música.
+        transcripcion: []
+    },
+    calefaccion: {
+        id: 'yb7kOZ9aQC0',
+        titulo: 'Calefacción por habitaciones: cada habitación, su temperatura | Civitec Domótica Zaragoza',
+        descripcion: 'Con un cabezal inteligente en cada radiador, cada habitación tiene su propia temperatura. Se ve y se cambia desde el móvil, con horarios por habitación y un modo ausencia.',
+        duracionISO: 'PT45S',
+        duracionSeg: 45,
+        subidoISO: '2026-12-13T20:34:59Z',
+        // Audio del vídeo publicado (faster-whisper sobre content/videos/reels/2026-12_calefaccion-por-habitaciones, 23-dic).
+        transcripcion: [
+            'Si en tu casa la calefacción es todo o nada, mira esto: cada radiador lleva su cabezal inteligente y cada habitación tiene su propia temperatura.',
+            'Desde el móvil ves cómo está cada una de las habitaciones y la puedes subir o bajar. Puedes poner horarios por habitación: los dormitorios por la noche y el salón por la tarde.',
+            'Y si te vas de casa, un botón y todo pasa a modo ausencia. Y lo mejor es que lo manejas tú, sin depender de nadie.',
+            'Además, la enciendes desde el móvil antes de llegar y así te encuentras la casa calentita. Solo calientas las habitaciones que usas, y así ahorras.',
+            'Si este invierno quieres calefacción por habitaciones, escríbenos.'
+        ]
+    },
+    alarma: {
+        id: 'XqYQIy9b-CA',
+        titulo: 'Alarma sin suscripción que te avisa al móvil | Domótica en Zaragoza',
+        descripcion: 'La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.',
+        duracionISO: 'PT29S',
+        duracionSeg: 29,
+        subidoISO: '2026-12-21T11:55:03Z',
+        // Tiene voz, pero la transcripción NO se publica en la web: el audio habla de cuotas y
+        // suscripciones de una forma que en la web se retiró el 30-nov-2026. Pendiente del dueño.
+        transcripcion: []
+    },
+    regalo: {
+        id: 'ohvrWe1mfzU',
+        titulo: 'Qué regalar esta Navidad: domótica que se usa todo el año | Civitec Domótica Zaragoza',
+        descripcion: 'Tres regalos que se usan todo el año: un enchufe que enciende las luces solo, un sensor que avisa en el móvil si hay agua en el suelo y una cerradura que se abre con el móvil.',
+        duracionISO: 'PT31S',
+        duracionSeg: 31,
+        subidoISO: '2026-12-21T11:55:09Z',
+        // Sin voz: animación con rótulos y música.
+        transcripcion: []
     }
 };
 
 /** ruta /domotica/:slug -> claves de VIDEOS (LISTA, solo publicos). Varios por pagina. */
 export const VIDEO_POR_USECASE: { [slug: string]: string[] } = {
-    'seguridad-inteligente': ['cerradura'],
-    // 22-oct-2026 (cuando 'tvninos' sea publico): ['voz', 'tvninos']
-    'confort': ['voz']
+    'seguridad-inteligente': ['alarma', 'cerradura'],
+    'confort': ['modulo', 'voz', 'navidad', 'tvninos', 'regalo'],
+    'climatizacion-inteligente': ['calefaccion'],
+    'optimizacion-solar': ['placas'],
+    'persianas-automaticas': ['modulo']
 };
 
 /** ruta /empresas/:slug -> claves de VIDEOS (LISTA, solo publicos) */
 export const VIDEO_POR_EMPRESA: { [slug: string]: string[] } = {
-    'apartamentos': ['cerradura']
+    'apartamentos': ['cerradura'],
+    'hoteles': ['cerradura'],
+    'alarmas-camaras': ['alarma']
+};
+
+/** ruta /proyectos/:slug -> claves de VIDEOS (LISTA, solo publicos) */
+export const VIDEO_POR_CASO: { [slug: string]: string[] } = {
+    'calefaccion-por-habitaciones': ['calefaccion'],
+    'vivienda-con-placas': ['placas'],
+    'alarma-en-el-movil': ['alarma']
 };

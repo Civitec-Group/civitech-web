@@ -94,13 +94,7 @@
                 <span class="label-chip solution"><i class="fas fa-play"></i> En vídeo</span>
                 <h2>Míralo funcionando</h2>
             </div>
-            <div class="video-yt" data-aos="fade-up" data-aos-delay="100">
-                <div class="video-yt__frame" *ngFor="let v of videos">
-                    <iframe [src]="v.embedUrl" [title]="v.dato.titulo" loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-            </div>
+            <app-video-youtube [claves]="videos" [pagina]="pagina"></app-video-youtube>
         </div>
     </section>
 

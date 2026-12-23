@@ -58,14 +58,10 @@
         </div>
     </div>
 
-    <!-- Vídeo(s) YouTube (SEO/GEO) -->
+    <!-- Vídeo(s) de YouTube, con su transcripción si la hay -->
     <div class="container video-yt" data-aos="fade-up" *ngIf="videos.length">
         <h2 class="section-title">Míralo en vídeo</h2>
-        <div class="video-yt__frame" *ngFor="let v of videos">
-            <iframe [src]="v.embedUrl" [title]="v.dato.titulo" loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
+        <app-video-youtube [claves]="videos" [pagina]="pagina"></app-video-youtube>
     </div>
 
     <!-- Video Demo Section -->

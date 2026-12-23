@@ -5,9 +5,20 @@
   <url>
     <loc>https://civitech.es/domotica/seguridad-inteligente/</loc>
     <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XqYQIy9b-CA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Alarma sin suscripción que te avisa al móvil | Domótica en Zaragoza</video:title>
+      <video:description>La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XqYQIy9b-CA</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-21T11:55:03+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/PGCBKFYYqSw/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Alquila tu piso sin entregar llaves: cerradura inteligente | Civitec Domótica Zaragoza</video:title>
-      <video:description>Cómo alquilar un piso sin entregar llaves con una cerradura inteligente: generar un código de acceso, enviárselo al huésped, que caduque tras la estancia y recibir un aviso con cada acceso.</video:description>
+      <video:description>Cómo alquilar un piso sin entregar llaves con una cerradura inteligente: generar un código de acceso y enviárselo al huésped, que el código deje de funcionar tras la estancia y recibir un aviso con cada acceso a la vivienda.</video:description>
       <video:player_loc>https://www.youtube.com/embed/PGCBKFYYqSw</video:player_loc>
       <video:duration>47</video:duration>
       <video:publication_date>2026-10-08T21:00:46+00:00</video:publication_date>
@@ -20,12 +31,101 @@
   <url>
     <loc>https://civitech.es/domotica/confort/</loc>
     <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eOB21XePYa0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Domótica sin obra: el módulo que va detrás de tu interruptor | Civitec Domótica Zaragoza</video:title>
+      <video:description>Detrás del interruptor ya hay una caja, y ahí dentro cabe un módulo pequeño que no se ve. El interruptor sigue funcionando como siempre, y además se maneja desde el móvil o con la voz.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/eOB21XePYa0</video:player_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-03T09:00:34+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/ynjSllNMKZo/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Tu casa puede hacer mucho más que encender las luces | Civitec Domótica Zaragoza</video:title>
-      <video:description>Control por voz de una vivienda con Home Assistant: encender luces, consultar el estado de la casa, encender la televisión y el aire acondicionado y fijar la temperatura hablando con el asistente.</video:description>
+      <video:description>Demostración de control por voz de una vivienda con Home Assistant: encender las luces, consultar el estado de la casa, encender la televisión y el aire acondicionado y fijar la temperatura, todo hablando con el asistente de voz.</video:description>
       <video:player_loc>https://www.youtube.com/embed/ynjSllNMKZo</video:player_loc>
       <video:duration>55</video:duration>
       <video:publication_date>2026-10-15T14:01:50+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/CWPOMngM-BU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Luces de Navidad que se encienden solas con un enchufe inteligente | Civitec Domótica Zaragoza</video:title>
+      <video:description>Con un enchufe inteligente y Home Assistant, las luces del árbol se encienden solas cuando se pone el sol y se apagan a la hora de dormir.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/CWPOMngM-BU</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-13T20:34:44+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/YTncYZaT5_k/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Apagar la TV de los niños a la hora de dormir, sola | Civitec Domótica Zaragoza</video:title>
+      <video:description>Cómo monitorizar el tiempo de televisión de los niños y apagar la tele automáticamente a la hora que elijas, con control de qué canales ven.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/YTncYZaT5_k</video:player_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-22T17:00:39+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ohvrWe1mfzU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Qué regalar esta Navidad: domótica que se usa todo el año | Civitec Domótica Zaragoza</video:title>
+      <video:description>Tres regalos que se usan todo el año: un enchufe que enciende las luces solo, un sensor que avisa en el móvil si hay agua en el suelo y una cerradura que se abre con el móvil.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ohvrWe1mfzU</video:player_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-21T11:55:09+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/domotica/climatizacion-inteligente/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/yb7kOZ9aQC0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Calefacción por habitaciones: cada habitación, su temperatura | Civitec Domótica Zaragoza</video:title>
+      <video:description>Con un cabezal inteligente en cada radiador, cada habitación tiene su propia temperatura. Se ve y se cambia desde el móvil, con horarios por habitación y un modo ausencia.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/yb7kOZ9aQC0</video:player_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-13T20:34:59+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/domotica/optimizacion-solar/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/QOIX1GjPYW0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Placas solares: que el termo y el aire usen lo que te sobra | Civitec Domótica Zaragoza</video:title>
+      <video:description>Si tienes placas solares, hay horas en las que sobra energía y se va a la red. Con domótica, cuando sobra sol se enciende el termo eléctrico o el aire acondicionado.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/QOIX1GjPYW0</video:player_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-11-26T09:00:32+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/domotica/persianas-automaticas/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eOB21XePYa0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Domótica sin obra: el módulo que va detrás de tu interruptor | Civitec Domótica Zaragoza</video:title>
+      <video:description>Detrás del interruptor ya hay una caja, y ahí dentro cabe un módulo pequeño que no se ve. El interruptor sigue funcionando como siempre, y además se maneja desde el móvil o con la voz.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/eOB21XePYa0</video:player_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-03T09:00:34+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
       <video:live>no</video:live>
@@ -37,10 +137,85 @@
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/PGCBKFYYqSw/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Alquila tu piso sin entregar llaves: cerradura inteligente | Civitec Domótica Zaragoza</video:title>
-      <video:description>Para apartamentos turísticos: alquila sin entregar llaves con una cerradura inteligente, genera códigos de acceso por huésped que caducan tras la estancia y recibe avisos de cada acceso.</video:description>
+      <video:description>Cómo alquilar un piso sin entregar llaves con una cerradura inteligente: generar un código de acceso y enviárselo al huésped, que el código deje de funcionar tras la estancia y recibir un aviso con cada acceso a la vivienda.</video:description>
       <video:player_loc>https://www.youtube.com/embed/PGCBKFYYqSw</video:player_loc>
       <video:duration>47</video:duration>
       <video:publication_date>2026-10-08T21:00:46+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/empresas/hoteles/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/PGCBKFYYqSw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Alquila tu piso sin entregar llaves: cerradura inteligente | Civitec Domótica Zaragoza</video:title>
+      <video:description>Cómo alquilar un piso sin entregar llaves con una cerradura inteligente: generar un código de acceso y enviárselo al huésped, que el código deje de funcionar tras la estancia y recibir un aviso con cada acceso a la vivienda.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/PGCBKFYYqSw</video:player_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-10-08T21:00:46+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/empresas/alarmas-camaras/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XqYQIy9b-CA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Alarma sin suscripción que te avisa al móvil | Domótica en Zaragoza</video:title>
+      <video:description>La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XqYQIy9b-CA</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-21T11:55:03+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/proyectos/calefaccion-por-habitaciones/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/yb7kOZ9aQC0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Calefacción por habitaciones: cada habitación, su temperatura | Civitec Domótica Zaragoza</video:title>
+      <video:description>Con un cabezal inteligente en cada radiador, cada habitación tiene su propia temperatura. Se ve y se cambia desde el móvil, con horarios por habitación y un modo ausencia.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/yb7kOZ9aQC0</video:player_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-13T20:34:59+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/proyectos/vivienda-con-placas/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/QOIX1GjPYW0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Placas solares: que el termo y el aire usen lo que te sobra | Civitec Domótica Zaragoza</video:title>
+      <video:description>Si tienes placas solares, hay horas en las que sobra energía y se va a la red. Con domótica, cuando sobra sol se enciende el termo eléctrico o el aire acondicionado.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/QOIX1GjPYW0</video:player_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-11-26T09:00:32+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/proyectos/alarma-en-el-movil/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XqYQIy9b-CA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Alarma sin suscripción que te avisa al móvil | Domótica en Zaragoza</video:title>
+      <video:description>La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XqYQIy9b-CA</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-21T11:55:03+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
       <video:live>no</video:live>
