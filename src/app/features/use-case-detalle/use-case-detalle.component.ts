@@ -4,6 +4,8 @@ import { UseCase } from '../../core/models/use-case.model';
 import { UseCasesService } from '../../core/services/use-cases.service';
 import { SeoService } from 'src/app/core/services/seo.service';
 import { VIDEO_POR_USECASE } from 'src/app/core/data/videos.data';
+import { MEDIO_POR_USECASE } from 'src/app/core/data/medios-paginas.data';
+import { MedioCaso } from 'src/app/core/models/proyecto.model';
 
 @Component({
   selector: 'app-use-case-detalle',
@@ -14,6 +16,8 @@ export class UseCaseDetalleComponent implements OnInit, OnDestroy {
   useCase?: UseCase;
   /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
   videos: string[] = [];
+  /** Imagen nuestra. Si no hay, se queda la foto de la solución. */
+  medio?: MedioCaso;
   pagina = '';
   /** Enlace de WhatsApp con el texto de esta página. Empieza siempre por «Hola, os escribo desde la web»:
    *  por esa frase se reconoce el origen del lead. */
@@ -38,6 +42,7 @@ export class UseCaseDetalleComponent implements OnInit, OnDestroy {
       }
       this.updateMetaTags();
       this.addSchemaMarkup();
+      this.medio = MEDIO_POR_USECASE[slug];
       this.videos = VIDEO_POR_USECASE[slug] || [];
       this.pagina = `https://civitech.es/domotica/${slug}`;
       this.whatsapp = 'https://wa.me/34624074920?text=' + encodeURIComponent(

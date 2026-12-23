@@ -226,6 +226,12 @@
     }
 }
 
+.descripcion-medio.movil {
+    width: 100%;
+    max-width: 260px;
+    justify-self: center;
+}
+
 .descripcion-imagen {
     background: white;
     border-radius: $radius-xl;

@@ -35,6 +35,22 @@ export const PANELES: MedioCaso[] = [
     { ...movil, demo: true, src: 'assets/casos/panel-oficina.webp', alt: 'Panel en el móvil con el consumo del clima, los servidores y los puestos de una oficina', pie: 'Oficina' }
 ];
 
+// Medios que comparten su caso y su página de solución o de sector (core/data/medios-paginas.data.ts).
+export const ALARMA_3D: MedioCaso = {
+    tipo: 'escena', src: 'assets/casos/alarma-3d.webp', video: 'assets/casos/alarma-3d.mp4',
+    alt: 'Recreación en 3D de un recibidor de noche con un móvil delante: la luz pasa de azul a ámbar cuando se abre la puerta y a rojo cuando salta la alarma, y el móvil enseña cada estado',
+    pie: 'Recreación en 3D, no es la casa de ningún cliente. Lo que se ve en el móvil sí es nuestro panel: protegida, entrada detectada y ha saltado.',
+    ancho: 960, alto: 720
+};
+export const GARAJE_3D: MedioCaso = {
+    tipo: 'tableta', src: 'assets/casos/garaje-3d.webp', video: 'assets/casos/garaje-3d.mp4',
+    alt: 'Recreación en 3D de las ocho cámaras de un garaje en una tableta: una en grande, por la que entra un coche con las luces puestas, y las otras siete debajo',
+    pie: 'Recreación en 3D, no son las cámaras del garaje del cliente: las de verdad no se enseñan. Una cámara en grande y las otras siete debajo.',
+    ancho: 1280, alto: 800
+};
+export const PERSIANAS_3D: MedioCaso = { tipo: 'escena', src: 'assets/casos/persianas-3d.webp', video: 'assets/casos/persianas-3d.mp4', alt: 'Recreación en 3D de un salón: las persianas suben, entra el sol, y bajo la tarima se ve el tubo del suelo radiante calentando por zonas', pie: 'Recreación en 3D, no es la casa del cliente. Las persianas suben y bajan, y bajo la tarima se ve el tubo del suelo radiante, que calienta zona a zona.', ancho: 960, alto: 720 };
+export const PANEL_CALEFACCION: MedioCaso = { tipo: 'movil', src: 'assets/casos/calefaccion-panel.webp', video: 'assets/casos/calefaccion-panel.mp4', alt: 'Panel en el móvil con la temperatura del salón y los radiadores que piden calor', pie: 'El panel real, en el móvil: el salón pide calor y sus dos radiadores abren.', ancho: 780, alto: 1688 };
+
 // Casos comprobados el 23-dic-2026. La evidencia y los límites de cada uno están en el asistente:
 // projects/civitec-domotica-web-fotos/enjambre/. No añadir nada que no esté allí.
 @Injectable({ providedIn: 'root' })
@@ -111,7 +127,7 @@ export class ProyectosService {
             ],
             medios: [
                 { tipo: 'foto', src: 'assets/casos/calefaccion-cabezal.webp', alt: 'Cabezal termostático en la válvula de un radiador, marcando 23 grados', pie: 'Uno de los cinco cabezales, ya puesto en su radiador.', ancho: 788, alto: 1400 },
-                { tipo: 'movil', src: 'assets/casos/calefaccion-panel.webp', video: 'assets/casos/calefaccion-panel.mp4', alt: 'Panel en el móvil con la temperatura del salón y los radiadores que piden calor', pie: 'El panel real, en el móvil: el salón pide calor y sus dos radiadores abren.', ancho: 780, alto: 1688 }
+                PANEL_CALEFACCION
             ],
             enlace: { texto: 'Calefacción desde el móvil, por habitaciones', ruta: '/domotica/climatizacion-inteligente' },
             ficha: {
@@ -141,7 +157,7 @@ export class ProyectosService {
             resultado: [
                 'Un color para cada estado: azul si está protegida, amarillo mientras hay tiempo de desarmar y rojo si ha saltado.',
                 'Si te dejas una ventana abierta, lo ves antes de armar.',
-                'La alarma avisa en tu móvil y no lleva cuota de central.'
+                'La alarma avisa en tu móvil. Sin permanencia y el equipo es tuyo.'
             ],
             saber: [
                 'No está conectada a una central receptora: el aviso te llega a ti, no a un vigilante ni a la policía.',
@@ -149,20 +165,13 @@ export class ProyectosService {
                 'Si buscas una alarma con central y acuda, te diremos que eso no es lo nuestro.'
             ],
             medios: [
-                {
-                    tipo: 'escena', src: 'assets/casos/alarma-3d.webp', video: 'assets/casos/alarma-3d.mp4',
-                    alt: 'Recreación en 3D de un recibidor de noche con un móvil delante: la luz pasa de azul a ámbar cuando se abre la puerta y a rojo cuando salta la alarma, y el móvil enseña cada estado',
-                    pie: 'Recreación en 3D, no es la casa de ningún cliente. Lo que se ve en el móvil sí es nuestro panel: protegida, entrada detectada y ha saltado.',
-                    ancho: 960, alto: 720
-                },
-                { tipo: 'pared', src: 'assets/casos/alarma-protegida.webp', video: 'assets/casos/alarma-panel.mp4', alt: 'Panel de alarma en la pantalla: protegida, entrada detectada y ha saltado', pie: 'Nuestro panel, con los tres momentos: protegida, entrada detectada y ha saltado.', ancho: 702, alto: 798 },
-                { tipo: 'pared', src: 'assets/casos/alarma-ha-saltado.webp', alt: 'Panel de alarma en rojo con el botón de desarmar y parar', pie: 'Cuando salta, dice por dónde y deja un solo botón grande.', ancho: 702, alto: 798 }
+                ALARMA_3D
             ],
             enlace: { texto: 'Alarma y cámaras para casa', ruta: '/domotica/seguridad-inteligente' },
             ficha: {
                 titulo: 'Una alarma que se entiende de un vistazo',
-                seoTitle: 'Alarma en el móvil sin cuota de central en Zaragoza | Civitec Domótica',
-                seoDescription: 'Nuestro panel de alarma para casa: tres modos, sirenas y luces a la vez y aviso en el móvil, sin cuota de central. Míralo funcionando.',
+                seoTitle: 'Alarma en el móvil sin permanencia en Zaragoza | Civitec Domótica',
+                seoDescription: 'Nuestro panel de alarma para casa: tres modos, sirenas y luces a la vez y aviso en el móvil. Míralo funcionando.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
             }
@@ -180,7 +189,7 @@ export class ProyectosService {
             instalado: [
                 'Las luces se encienden al atardecer y se apagan al amanecer.',
                 'La puerta se abre desde el móvil.',
-                'Cámaras y una alarma que vigila de 00:00 a 06:00.'
+                'Cámaras y una alarma que vigila de noche.'
             ],
             resultado: [
                 'Si de noche una cámara ve a una persona, se enciende un foco, suenan las sirenas y llega una foto al móvil.',
@@ -240,7 +249,7 @@ export class ProyectosService {
             instalado: [
                 'Un lector en la entrada, con una tarjeta para cada persona.',
                 'Tres cámaras motorizadas que se mueven desde el móvil.',
-                'Una alarma que se arma sola de 21:00 a 06:00.',
+                'Una alarma que se arma sola por la noche.',
                 'Un panel que junta los accesos, las cámaras y la alarma.'
             ],
             resultado: [
@@ -302,12 +311,7 @@ export class ProyectosService {
             sector: 'Garaje comunitario',
             usos: ['seguridad'],
             sistemas: ['hikvision'],
-            medios: [{
-                tipo: 'tableta', src: 'assets/casos/garaje-3d.webp', video: 'assets/casos/garaje-3d.mp4',
-                alt: 'Recreación en 3D de las ocho cámaras de un garaje en una tableta: una en grande, por la que entra un coche con las luces puestas, y las otras siete debajo',
-                pie: 'Recreación en 3D, no son las cámaras del garaje del cliente: las de verdad no se enseñan. Una cámara en grande y las otras siete debajo.',
-                ancho: 1280, alto: 800
-            }],
+            medios: [GARAJE_3D],
             tecnologias: ['Hikvision', 'Hik-Connect'],
             problema: 'La comunidad quería ver el garaje a distancia, y su conexión a internet no permite entrar desde fuera de la forma habitual.',
             instalado: [
@@ -364,23 +368,23 @@ export class ProyectosService {
             sector: 'Vivienda con suelo radiante',
             usos: ['luces', 'clima'],
             sistemas: ['yubii'],
-            medios: [{ tipo: 'escena', src: 'assets/casos/persianas-3d.webp', video: 'assets/casos/persianas-3d.mp4', alt: 'Recreación en 3D de un salón: las persianas suben, entra el sol, y bajo la tarima se ve el tubo del suelo radiante calentando por zonas', pie: 'Recreación en 3D, no es la casa del cliente. Las persianas suben y bajan, y bajo la tarima se ve el tubo del suelo radiante, que calienta zona a zona.', ancho: 960, alto: 720 }],
+            medios: [PERSIANAS_3D],
             tecnologias: ['Yubii Home (Nice)', 'Z-Wave'],
             problema: 'Había que ir persiana por persiana y termostato por termostato.',
             instalado: [
                 'Un módulo en cada una de las seis persianas.',
                 'Cinco termostatos, uno por zona de suelo radiante.',
-                'Una central Yubii que los reúne en el móvil.'
+                'Una central Yubii que lo reúne todo.'
             ],
             resultado: [
                 'Las seis persianas se mueven desde el móvil.',
-                'Cada zona del suelo radiante se enciende y se apaga a distancia.'
+                'Cada zona del suelo radiante tiene su termostato, en la misma central que las persianas.'
             ],
             enlace: { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' },
             ficha: {
                 titulo: 'Persianas y suelo radiante en una sola central Yubii',
                 seoTitle: 'Yubii Home en una vivienda: persianas y suelo radiante | Civitec Domótica',
-                seoDescription: 'Seis persianas y cinco zonas de suelo radiante reunidas en una central Yubii Home de Nice y manejadas desde el móvil.',
+                seoDescription: 'Seis persianas y cinco zonas de suelo radiante reunidas en una central Yubii Home de Nice. Las persianas se mueven desde el móvil.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
             }

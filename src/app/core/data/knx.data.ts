@@ -35,7 +35,7 @@
  * - Zona de servicio: misma frase que el FAQPage general de src/index.html.
  * - Proyecto en marcha (sin nombre del cliente, sin fotos): chalet de 4 plantas con visualización Gira X1
  *   (.claude/skills/knx/SKILL.md y references/catalog/ecosistemas-seleccion.md §KNX); Gira y JUNG en la
- *   misma línea (curso-knx-partner/01-argumentos-del-sistema.md, «Para Sauce 81»); DALI con la DCA, persianas,
+ *   misma línea (curso-knx-partner/01-argumentos-del-sistema.md); DALI con la DCA, persianas,
  *   calefacción y órdenes generales (skill /knx §5b, puesta-en-marcha-obra.md, commit 035cbb7 del 1-dic-2026).
  * - ETS6 Professional: memoria curso-knx-partner-gira-1-4-dic-2026-11-26 («Tiene ETS6 Professional»).
  * - «Qué es un KNX Partner»: temario p. 21. «Seguir una instalación de otro»: el ETS documenta la instalación

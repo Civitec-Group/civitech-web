@@ -1,0 +1,29 @@
+import { MedioCaso } from '../models/proyecto.model';
+import { ALARMA_3D, GARAJE_3D, PANELES, PANEL_CALEFACCION, PERSIANAS_3D } from '../services/proyectos.service';
+
+/** Imagen nuestra de cada página. La que no está aquí no tiene ninguna honesta que enseñar: no rellenar con fotos de catálogo. */
+const demo = (m: MedioCaso, de: string): MedioCaso => ({ ...m, pie: `Nuestro panel de demostración ${de}, con datos simulados.` });
+
+export const CASA_3D: MedioCaso = {
+    tipo: 'movil', demo: true, src: 'assets/casos/casa3d-movil.webp', video: 'assets/casos/casa3d-movil.mp4', ancho: 780, alto: 1688,
+    alt: 'Una casa en 3D en el móvil: anochece y se van encendiendo las luces de cada estancia',
+    pie: 'Tocas una habitación y mandas en ella. Es nuestra casa de demostración, y la puedes probar.'
+};
+
+export const MEDIO_POR_EMPRESA: { [slug: string]: MedioCaso } = {
+    'lavanderias': demo(PANELES[2], 'para lavanderías'),
+    'comunidades': GARAJE_3D,
+    'alarmas-camaras': ALARMA_3D,
+    'control-acceso': demo(PANELES[0], 'de una casa'),
+    'apartamentos': demo(PANELES[3], 'para pisos turísticos'),
+    'oficinas': demo(PANELES[5], 'para oficinas')
+};
+
+export const MEDIO_POR_USECASE: { [slug: string]: MedioCaso } = {
+    'persianas-automaticas': PERSIANAS_3D,
+    'yubii-home': PERSIANAS_3D,
+    'climatizacion-inteligente': PANEL_CALEFACCION,
+    'seguridad-inteligente': ALARMA_3D,
+    'optimizacion-solar': demo(PANELES[1], 'de una casa con placas'),
+    'instalador-home-assistant': CASA_3D
+};

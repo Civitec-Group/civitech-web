@@ -1,3 +1,4 @@
+import { CASA_3D } from '../../core/data/medios-paginas.data';
 import { Component, OnInit } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { ProyectosService } from '../../core/services/proyectos.service';
@@ -17,11 +18,7 @@ export class AcercaDeNosotrosComponent implements OnInit {
 
   readonly movilCamaras: MedioCaso = { ...PANELES[0], pie: 'Cámaras, cerradura y alarma en la misma app. La imagen de cámara es una vista de la casa en 3D.' };
 
-  readonly movilCasa: MedioCaso = {
-    tipo: 'movil', demo: true, src: 'assets/casos/casa3d-movil.webp', video: 'assets/casos/casa3d-movil.mp4', ancho: 780, alto: 1688,
-    alt: 'Una casa en 3D en el móvil: anochece y se van encendiendo las luces de cada estancia',
-    pie: 'Tocas una habitación y mandas en ella. Es nuestra casa de demostración, y la puedes probar.'
-  };
+  readonly movilCasa: MedioCaso = CASA_3D;
 
   constructor(private seoService: SeoService, private proyectosService: ProyectosService) { }
 

@@ -513,13 +513,13 @@ export class UseCasesService {
                 {
                     titulo: 'Lo que no te vamos a decir',
                     parrafos: [
-                        'Que todas las averías de Tydom sean esta. Tenemos un caso resuelto, no un catálogo. Si tu avería es otra, la miramos y te decimos si sabemos arreglarla.'
+                        'Que todas las averías de Tydom sean esta. Tenemos un caso diagnosticado, no un catálogo. Si tu avería es otra, la miramos y te decimos si sabemos arreglarla.'
                     ]
                 }
             ],
             faqs: [
-                { pregunta: '¿Por qué no saltan los horarios de mi Tydom?', respuesta: 'En el caso que resolvimos, porque la pasarela tenía mal la fecha y la conexión de la casa no le dejaba corregirla. No es la única causa posible.' },
-                { pregunta: '¿Trabajáis con Delta Dore?', respuesta: 'Hemos diagnosticado y arreglado una instalación con pasarela Tydom.' },
+                { pregunta: '¿Por qué no saltan los horarios de mi Tydom?', respuesta: 'En el caso que diagnosticamos, porque la pasarela tenía mal la fecha y la conexión de la casa no le dejaba corregirla. No es la única causa posible.' },
+                { pregunta: '¿Trabajáis con Delta Dore?', respuesta: 'Hemos diagnosticado una instalación con pasarela Tydom y la dejamos en hora.' },
                 { pregunta: '¿Se puede juntar Tydom con otra domótica?', respuesta: 'Depende del modelo de pasarela y de lo que quieras juntar. Lo miramos con tu instalación delante.' },
                 { pregunta: '¿Podéis mirarlo sin venir a casa?', respuesta: 'Empezamos por lo que se puede ver a distancia: fotos, la app y cómo está conectada la pasarela. Si hace falta ir, te lo decimos.' }
             ],

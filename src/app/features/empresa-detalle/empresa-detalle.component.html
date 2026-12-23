@@ -1,7 +1,7 @@
 <div *ngIf="segmento">
 
     <!-- ===== HERO ===== -->
-    <section class="detalle-hero" [ngStyle]="heroStyle">
+    <section class="detalle-hero">
         <div class="hero-glow"></div>
         <div class="container">
 
@@ -11,8 +11,8 @@
                 <span>{{ segmento.nombre }}</span>
             </div>
 
-            <div class="hero-body">
-                <div class="hero-icon-wrap" data-aos="zoom-in" data-aos-delay="100">
+            <div class="hero-body" [class.con-medio]="medio">
+                <div class="hero-icon-wrap" *ngIf="!medio" data-aos="zoom-in" data-aos-delay="100">
                     <i class="fas" [ngClass]="segmento.icon"></i>
                 </div>
                 <div class="hero-text" data-aos="fade-up" data-aos-delay="150">
@@ -27,6 +27,7 @@
                         </a>
                     </div>
                 </div>
+                <app-medio-caso *ngIf="medio as m" class="hero-medio" [ngClass]="m.tipo" [medio]="m"></app-medio-caso>
             </div>
 
         </div>
@@ -43,7 +44,6 @@
     <section class="section-white">
         <div class="container">
             <div class="section-label" data-aos="fade-up">
-                <span class="label-chip problem"><i class="fas fa-triangle-exclamation"></i> El problema</span>
                 <h2>¿Te suena esto?</h2>
             </div>
 
@@ -66,7 +66,6 @@
     <section class="section-dark-alt">
         <div class="container">
             <div class="section-label light" data-aos="fade-up">
-                <span class="label-chip solution"><i class="fas fa-check-circle"></i> Nuestra solución</span>
                 <h2>Qué instalamos exactamente</h2>
                 <p class="section-lead">{{ segmento.solucionIntro }}</p>
             </div>
@@ -89,7 +88,6 @@
     <section class="section-white video-yt-section" *ngIf="videos.length">
         <div class="container">
             <div class="section-label" data-aos="fade-up">
-                <span class="label-chip solution"><i class="fas fa-play"></i> En vídeo</span>
                 <h2>Míralo funcionando</h2>
             </div>
             <app-video-youtube [claves]="videos" [pagina]="pagina"></app-video-youtube>
@@ -100,7 +98,6 @@
     <section class="section-white">
         <div class="container">
             <div class="section-label" data-aos="fade-up">
-                <span class="label-chip process"><i class="fas fa-list-ol"></i> El proceso</span>
                 <h2>Cómo funciona, paso a paso</h2>
             </div>
 
@@ -119,7 +116,6 @@
     <section class="section-stats">
         <div class="container">
             <div class="section-label light" data-aos="fade-up">
-                <span class="label-chip benefit"><i class="fas fa-chart-line"></i> Resultados</span>
                 <h2>Lo que consigues</h2>
             </div>
 

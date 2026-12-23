@@ -33,7 +33,7 @@
         align-items: center;
         gap: $spacing-2;
         background: rgba($p-500, 0.15);
-        color: #ff8080;
+        color: #6ea0ff;
         border: 1px solid rgba($p-500, 0.3);
         padding: 6px 20px;
         border-radius: $radius-full;
@@ -84,7 +84,7 @@
         @include tr-smooth;
 
         &:hover {
-            background: #8a0000;
+            background: darken($p-500, 8%);
             transform: translateY(-2px);
             box-shadow: 0 8px 30px rgba($p-500, 0.35);
             text-decoration: none;
@@ -412,7 +412,7 @@ a.segmento-card {
         @include tr-smooth;
 
         &:hover {
-            background: #8a0000;
+            background: darken($p-500, 8%);
             text-decoration: none;
             color: white;
         }
@@ -666,7 +666,7 @@ a.segmento-card {
 // ===== CTA FINAL =====
 .empresas-cta-final {
     padding: $spacing-24 0;
-    background: linear-gradient(135deg, $p-500 0%, #8a0000 100%);
+    background: $p-500;
     text-align: center;
 
     h2 {

@@ -21,9 +21,10 @@
                 <p class="descripcion-texto">{{ useCase.descripcionDetallada }}</p>
                 <a class="enlace-presupuesto" routerLink="/contactanos">Pedir presupuesto <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="descripcion-imagen">
-                <img [src]="useCase.imagen" [alt]="useCase.titulo" loading="lazy" />
-            </div>
+            <app-medio-caso *ngIf="medio as m; else imagen" class="descripcion-medio" [ngClass]="m.tipo" [medio]="m"></app-medio-caso>
+            <ng-template #imagen>
+                <div class="descripcion-imagen"><img [src]="useCase.imagen" [alt]="useCase.titulo" loading="lazy" /></div>
+            </ng-template>
         </div>
     </div>
 

@@ -3,6 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EmpresaSegmentosService, EmpresaSegmento } from '../../core/services/empresa-segmentos.service';
 import { SeoService } from '../../core/services/seo.service';
 import { VIDEO_POR_EMPRESA } from '../../core/data/videos.data';
+import { MEDIO_POR_EMPRESA } from '../../core/data/medios-paginas.data';
+import { MedioCaso } from '../../core/models/proyecto.model';
 
 @Component({
     selector: 'app-empresa-detalle',
@@ -14,25 +16,11 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
     segmento: EmpresaSegmento | undefined;
     /** Claves de VIDEOS de esta página. Los pinta y los declara <app-video-youtube>. */
     videos: string[] = [];
+    medio?: MedioCaso;
     pagina = '';
     /** Enlace de WhatsApp con el texto de esta página. Empieza siempre por «Hola, os escribo desde la web»:
      *  por esa frase se reconoce el origen del lead. */
     whatsapp = '';
-
-    private heroGradients: { [key: string]: string } = {
-        'azul': 'linear-gradient(135deg, #0a1628 0%, #0d2241 60%, #0a1628 100%)',
-        'naranja': 'linear-gradient(135deg, #1a0d00 0%, #2d1800 60%, #1a0d00 100%)',
-        'morado': 'linear-gradient(135deg, #130a1e 0%, #1e0d30 60%, #130a1e 100%)',
-        'verde': 'linear-gradient(135deg, #071a0e 0%, #0d2c18 60%, #071a0e 100%)',
-        'cian': 'linear-gradient(135deg, #071a1a 0%, #0d2c2c 60%, #071a1a 100%)',
-        'gris': 'linear-gradient(135deg, #0f1117 0%, #1c2028 60%, #0f1117 100%)',
-        'rojo': 'linear-gradient(135deg, #1a0000 0%, #2d0000 60%, #1a0000 100%)'
-    };
-
-    get heroStyle(): { [key: string]: string } {
-        const colorClass = this.segmento?.colorClass || 'azul';
-        return { background: this.heroGradients[colorClass] || this.heroGradients['azul'] };
-    }
 
     constructor(
         private route: ActivatedRoute,
@@ -52,6 +40,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
             }
 
             const s = this.segmento;
+            this.medio = MEDIO_POR_EMPRESA[slug];
 
             // Standard meta tags
             this.seo.updateSeo({
