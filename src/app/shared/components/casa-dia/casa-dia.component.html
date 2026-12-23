@@ -1,0 +1,29 @@
+<section class="casa">
+  <div class="casa__marco">
+    <div class="casa__texto">
+      <h1 *ngIf="esH1; else subtitulo">{{ titulo }}</h1>
+      <ng-template #subtitulo><h2>{{ titulo }}</h2></ng-template>
+      <p class="casa__intro">{{ intro }}</p>
+    </div>
+
+    <div class="casa__escena">
+      <video #video [muted]="true" loop playsinline preload="none" width="1280" height="960"
+        poster="assets/casos/casa-dia.webp"
+        aria-label="Casa en 3D vista desde arriba: se encienden las luces al llegar, se apagan de noche, amanece y se queda protegida al salir"></video>
+      <button type="button" class="casa__pausa" (click)="alternar()"
+        [attr.aria-label]="enMarcha ? 'Pausar la animación' : 'Reproducir la animación'">
+        <i class="fas" [class.fa-pause]="enMarcha" [class.fa-play]="!enMarcha" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <ol class="casa__momentos">
+      <li *ngFor="let m of momentos; let i = index" [class.activo]="i === activo">
+        <button type="button" (click)="irA(i)" [attr.aria-current]="i === activo ? 'step' : null">
+          <span class="casa__nombre">{{ m.nombre }}</span>
+          <span class="casa__que">{{ m.texto }}</span>
+        </button>
+      </li>
+    </ol>
+    <p class="casa__nota">Recreación en 3D de una vivienda inventada.</p>
+  </div>
+</section>

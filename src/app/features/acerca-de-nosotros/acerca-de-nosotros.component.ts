@@ -12,12 +12,12 @@ export class AcercaDeNosotrosComponent implements OnInit {
 
   // Proyectos reales destacados en la home. Tira del mismo ProyectosService,
   // así al añadir proyectos nuevos la home se actualiza sola.
-  proyectosDestacados: Proyecto[] = [];
+  casosDestacados: Proyecto[] = [];
 
   constructor(private seoService: SeoService, private proyectosService: ProyectosService) { }
 
   ngOnInit(): void {
-    this.proyectosDestacados = this.proyectosService.getProyectos().slice(0, 3);
+    this.casosDestacados = this.proyectosService.getFichas().filter(c => c.medios?.length);
   }
 
   // Testimonios retirados (eran inventados). Solo reseñas REALES de Google. Rellenar cuando existan.

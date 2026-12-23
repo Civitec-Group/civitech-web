@@ -1,339 +1,242 @@
 import { Injectable } from '@angular/core';
-import { Proyecto } from '../models/proyecto.model';
+import { LugarCaso, Proyecto, UsoCaso } from '../models/proyecto.model';
 
-@Injectable({
-    providedIn: 'root'
-})
+export const LUGARES: { id: LugarCaso; nombre: string }[] = [
+    { id: 'vivienda', nombre: 'En casa' },
+    { id: 'negocio', nombre: 'En un negocio' },
+    { id: 'comunidad', nombre: 'En una comunidad' }
+];
+
+export const USOS: { id: UsoCaso; nombre: string }[] = [
+    { id: 'clima', nombre: 'Calefacción y clima' },
+    { id: 'seguridad', nombre: 'Alarma y cámaras' },
+    { id: 'accesos', nombre: 'Puertas y accesos' },
+    { id: 'luces', nombre: 'Luces y persianas' },
+    { id: 'energia', nombre: 'Placas solares' }
+];
+
+// Casos comprobados el 23-dic-2026. La evidencia y los límites de cada uno están en el asistente:
+// projects/civitec-domotica-web-fotos/enjambre/. No añadir nada que no esté allí.
+@Injectable({ providedIn: 'root' })
 export class ProyectosService {
 
     private proyectos: Proyecto[] = [
         {
-            id: 'casa-huesca',
-            slug: 'casa-huesca-integral',
-            nombre: 'Domótica Integral Casa 4 Plantas',
-            ubicacion: 'Huesca (Pirineo)',
-            tipo: 'Residencial Gran Escala',
-            resumen: 'Control total de 4 plantas. 120 dispositivos gestionados: Shelly, Daikin VRV (Modbus) y Seguridad IA.',
-            descripcionCompleta: 'Proyecto masivo en vivienda unifamiliar de 4 alturas en la montaña. El sistema integra más de 70 dispositivos Shelly para iluminación y válvulas, videovigilancia 4K con IA que envía capturas al móvil, y una gestión climática profesional integrada por Modbus (Daikin VRV) con pasarelas locales. Destaca la automatización por geolocalización: la casa detecta cuando la familia sale de Madrid y pre-calienta la vivienda automáticamente para su llegada.',
-            imagenPrincipal: 'assets/images/proyecto_huesca.png',
-            imagenes: [
-                'assets/images/proyecto_huesca.png'
+            slug: 'calefaccion-por-habitaciones',
+            nombre: 'Calefacción por habitaciones',
+            resumen: 'Una casa con radiadores donde la calefacción era todo o nada. Ahora cada habitación pide el calor que necesita.',
+            lugar: 'vivienda',
+            sector: 'Vivienda con radiadores',
+            usos: ['clima'],
+            tecnologias: ['Netatmo', 'Matter', 'Home Assistant'],
+            problema: 'La caldera calentaba toda la casa a la vez. No había forma de tener el salón a gusto sin calentar también las habitaciones vacías.',
+            instalado: [
+                'Un termostato que enciende y apaga la caldera.',
+                'Cinco cabezales en los radiadores, que abren o cierran el paso del agua de cada uno.',
+                'Un panel en el móvil con la temperatura de cada habitación y su gráfica.',
+                'Un botón «Me voy de casa» que baja todas a la vez.'
             ],
-            fecha: 'Abril 2025',
-            duracion: '5 semanas',
-            presupuesto: '25.000€ - 30.000€',
-            clienteNombre: 'Familia Pirineos',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 400,
-            habitaciones: 6,
-            dispositivosInstalados: [
-                { nombre: 'Shelly (Luces/Válvulas)', cantidad: 70, categoria: 'iluminacion' },
-                { nombre: 'Cámaras 4K', cantidad: 6, categoria: 'seguridad' },
-                { nombre: 'Tablets Control', cantidad: 4, categoria: 'otros' },
-                { nombre: 'Nodos WiFi Mesh', cantidad: 4, categoria: 'multimedia' },
-                { nombre: 'Pasarela Modbus Daikin', cantidad: 1, categoria: 'climatizacion' }
+            resultado: [
+                'Cada habitación tiene su temperatura, y el salón responde a lo que se le pide.',
+                'Se ve en el móvil qué radiador está pidiendo calor en cada momento.',
+                'Se maneja igual desde el sofá que desde fuera de casa.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Shelly', url: 'https://www.shelly.com', logo: 'assets/logos/shelly.png' },
-                { nombre: 'Daikin VRV', url: 'https://www.daikin.es', logo: 'assets/logos/daikin.png' },
-                { nombre: 'Alexa', url: 'https://alexa.amazon.com', logo: 'assets/logos/alexa.png' },
-                { nombre: 'WiFi Mesh', url: '', logo: 'assets/logos/wifi.png' }
+            saber: [
+                'Sirve para calefacción de radiadores con agua. El cabezal se enrosca en la válvula: antes de nada miramos si la tuya es compatible.',
+                'Si un radiador ya calienta mal por su llave, el cabezal no lo arregla. Lo revisamos en la visita.',
+                'No damos una cifra de ahorro: depende de la casa, de la caldera y de cómo se use.'
             ],
-            ahorroEnergetico: 'hasta ~40% (clima)',
-            tiempoRespuesta: 'Realtime',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Despliegue Red Mesh', descripcion: 'Instalación de 4 nodos para cubrir las 4 plantas sin zonas muertas', duracion: '1 semana', completada: true },
-                { titulo: 'Integración Shelly', descripcion: 'Instalación de 70 relés en cuadros y cajas para control total de luces y persianas', duracion: '2 semanas', completada: true },
-                { titulo: 'Clima & Geolocalización', descripcion: 'Configuración pasarela Modbus Daikin y automatización "Coming Home" desde Madrid', duracion: '1 semana', completada: true }
+            medios: [
+                { tipo: 'foto', src: 'assets/casos/calefaccion-cabezal.webp', alt: 'Cabezal termostático en la válvula de un radiador, marcando 23 grados', pie: 'Uno de los cinco cabezales, ya puesto en su radiador.', ancho: 788, alto: 1400 },
+                { tipo: 'pantalla', src: 'assets/casos/calefaccion-panel.webp', video: 'assets/casos/calefaccion-panel.mp4', alt: 'Panel en el móvil con la temperatura del salón y los radiadores que piden calor', pie: 'El panel real, en el móvil: el salón pide calor y sus dos radiadores abren.', ancho: 780, alto: 1380 }
             ],
-            caracteristicas: [
-                'Geolocalización avanzada (Madrid -> Huesca)',
-                'Integración Modbus Industrial VRV',
-                'Notificaciones con captura de cámara',
-                'Tablets de control por planta'
-            ],
-            retos: [
-                { reto: 'Cubrir 4 plantas con WiFi estable', solucion: 'Red Mesh profesional cableada entre nodos para máxima velocidad' },
-                { reto: 'Unificar 120 dispositivos', solucion: 'Plataforma de control centralizada como orquestador único con interfaz simplificada en tablets' }
-            ]
+            enlace: { texto: 'Cómo hacemos la climatización por zonas', ruta: '/domotica/climatizacion-inteligente' },
+            ficha: {
+                titulo: 'Calefacción por habitaciones en una casa con radiadores',
+                seoTitle: 'Calefacción por habitaciones en Zaragoza: caso real | Civitec Domótica',
+                seoDescription: 'Cómo pasamos una casa con radiadores de calentarlo todo a la vez a controlar cada habitación desde el móvil: termostato, cinco cabezales y un panel.',
+                publicado: '2026-12-23',
+                actualizado: '2026-12-23'
+            }
         },
         {
-            id: 'lavanderia-24h',
-            slug: 'lavanderia-autowash',
-            nombre: 'Gestión Integral Lavandería Autoservicio 24h',
-            ubicacion: 'Zaragoza (Actur)',
-            tipo: 'Local Comercial Desatendido',
-            resumen: 'Automatización total 24/7. Seguridad activa con IA, control de accesos y gestión remota de vending.',
-            descripcionCompleta: 'Transformación de un local comercial en un negocio 100% desatendido y seguro. El sistema integra cámaras con detección de humanos (IA en borde) que notifican intrusiones fuera de horario. La iluminación es astronómica (sigue al sol) y las persianas se gestionan en remoto. Como medida antisabotaje, la máquina de vending incorpora sensores de vibración Aqara que alertan de intentos de robo o vandalismo al instante.',
-            imagenPrincipal: 'https://images.pexels.com/photos/8774367/pexels-photo-8774367.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-            imagenes: [
-                'https://images.pexels.com/photos/8774367/pexels-photo-8774367.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            slug: 'alarma-en-el-movil',
+            nombre: 'Nuestro panel de alarma',
+            resumen: 'La alarma de casa en una pantalla que se entiende de un vistazo: protegida, alguien entra o ha saltado.',
+            lugar: 'vivienda',
+            sector: 'Vivienda',
+            usos: ['seguridad'],
+            tecnologias: ['Home Assistant'],
+            problema: 'En muchas casas ya hay sensores de puerta, detectores de movimiento o una sirena, pero cada uno va por su lado y ninguno hace de alarma. Y el panel que viene de serie cuesta entenderlo.',
+            instalado: [
+                'Sensores de puertas, ventanas y movimiento. Si ya los tienes y son compatibles, usamos los tuyos.',
+                'Tres modos: Ausente, Noche y En casa. Cada sensor vigila solo en los que tú digas.',
+                'Sirenas, luces y altavoces que saltan a la vez.',
+                'Un panel propio en el móvil, en claro y en oscuro.'
             ],
-            fecha: 'Enero 2026',
-            duracion: '3 semanas',
-            presupuesto: '12.000€ - 15.000€',
-            clienteNombre: 'Lavanderías Express S.L.',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 120,
-            habitaciones: 2,
-            dispositivosInstalados: [
-                { nombre: 'Cámaras Reolink POE', cantidad: 4, categoria: 'seguridad' },
-                { nombre: 'NVR Frigate IA', cantidad: 1, categoria: 'seguridad' },
-                { nombre: 'Sensor Vibración Aqara', cantidad: 2, categoria: 'seguridad' },
-                { nombre: 'Persiana Shelly 2PM', cantidad: 1, categoria: 'otros' },
-                { nombre: 'Iluminación Astronomica', cantidad: 8, categoria: 'iluminacion' }
+            resultado: [
+                'Un color para cada estado: azul si está protegida, amarillo mientras hay tiempo de desarmar y rojo si ha saltado.',
+                'Si te dejas una ventana abierta, lo ves antes de armar.',
+                'La alarma avisa en tu móvil y no lleva cuota de central.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Reolink AI', url: 'https://reolink.com', logo: 'assets/logos/reolink.png' },
-                { nombre: 'Shelly', url: 'https://www.shelly.com', logo: 'assets/logos/shelly.png' },
-                { nombre: 'Aqara', url: 'https://www.aqara.com', logo: 'assets/logos/aqara_official.png' },
-                { nombre: 'Ethernet POE', url: '', logo: '' }
+            saber: [
+                'No está conectada a una central receptora: el aviso te llega a ti, no a un vigilante ni a la policía.',
+                'Para que el aviso te llegue fuera de casa hace falta internet en la vivienda.',
+                'Si buscas una alarma con central y acuda, te diremos que eso no es lo nuestro.'
             ],
-            ahorroEnergetico: 'Seguridad 24/7',
-            tiempoRespuesta: '< 1s',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Diseño de Seguridad', descripcion: 'Estudio de puntos ciegos y ubicación de sensores antisabotaje', duracion: '1 semana', completada: true },
-                { titulo: 'Cableado Estructurado', descripcion: 'Instalación de cableado Ethernet CAT6 para cámaras POE y gestión de datos', duracion: '3 días', completada: true },
-                { titulo: 'Automatización', descripcion: 'Programación de reglas horarias y alertas push a móvil', duracion: '1 semana', completada: true }
+            medios: [
+                { tipo: 'pantalla', src: 'assets/casos/alarma-protegida.webp', video: 'assets/casos/alarma-panel.mp4', alt: 'Panel de alarma en el móvil: protegida, entrada detectada y ha saltado', pie: 'Nuestro panel, con los tres momentos: protegida, entrada detectada y ha saltado.', ancho: 702, alto: 798 },
+                { tipo: 'pantalla', src: 'assets/casos/alarma-ha-saltado.webp', alt: 'Panel de alarma en rojo con el botón de desarmar y parar', pie: 'Cuando salta, dice por dónde y deja un solo botón grande.', ancho: 702, alto: 798 }
             ],
-            caracteristicas: [
-                'Detección de personas fuera de horario',
-                'Sensor de impacto en vending',
-                'Apertura remota de emergencia',
-                'Iluminación automática solar',
-                'Grabación local 24/7 sin cuotas nube'
-            ],
-            retos: [
-                { reto: 'Falsas alarmas por movimiento', solucion: 'Uso de IA (Frigate) que distingue entre personas, gatos y sombras' },
-                { reto: 'Seguridad en máquina de cambio', solucion: 'Sensores de vibración de alta sensibilidad con alerta prioritaria' }
-            ]
+            enlace: { texto: 'Todo sobre seguridad inteligente', ruta: '/domotica/seguridad-inteligente' },
+            ficha: {
+                titulo: 'Una alarma que se entiende de un vistazo',
+                seoTitle: 'Alarma en el móvil sin cuota de central en Zaragoza | Civitec Domótica',
+                seoDescription: 'Nuestro panel de alarma para casa: tres modos, sirenas y luces a la vez y aviso en el móvil, sin cuota de central. Míralo funcionando.',
+                publicado: '2026-12-23',
+                actualizado: '2026-12-23'
+            }
         },
         {
-            id: 'chalet-tesla',
-            slug: 'chalet-tesla-airzone',
-            nombre: 'Climatización Industrial y Carga EV',
-            ubicacion: 'Zaragoza (Miralbueno)',
-            tipo: 'Residencial Alto Standing',
-            resumen: 'Gestión inteligente de excedentes: Prioridad dinámica entre Clima Toshiba y Carga Tesla.',
-            descripcionCompleta: 'Integración avanzada de máquinas de conductos industriales Toshiba mediante pasarelas Airzone Aidoo Pro. El sistema lee el excedente solar en tiempo real desde el **inversor Tesla** y ejecuta un algoritmo de prioridad: primero pre-enfría la vivienda aprovechando la inercia térmica, y luego deriva la potencia restante al **Tesla Wall Connector** mediante Ethernet. Doble integración Tesla: inversor solar + cargador de vehículo.',
-            imagenPrincipal: 'https://images.pexels.com/photos/9800009/pexels-photo-9800009.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-            imagenes: [
-                'https://images.pexels.com/photos/9800009/pexels-photo-9800009.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-                'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            slug: 'lavanderia-autoservicio',
+            nombre: 'Lavandería autoservicio',
+            resumen: 'Un local sin personal que su dueño maneja a distancia: luces, puerta, cámaras y alarma de noche.',
+            lugar: 'negocio',
+            sector: 'Lavandería autoservicio',
+            usos: ['seguridad', 'accesos', 'luces'],
+            tecnologias: ['Home Assistant'],
+            problema: 'El local está abierto sin nadie detrás del mostrador. Encender las luces o mirar qué pasa de noche obligaba a acercarse.',
+            instalado: [
+                'Las luces se encienden al atardecer y se apagan al amanecer.',
+                'La puerta se abre desde el móvil.',
+                'Cámaras y una alarma que vigila de 00:00 a 06:00.'
             ],
-            fecha: 'Diciembre 2025',
-            duracion: '4 semanas',
-            presupuesto: '20.000€ - 25.000€',
-            clienteNombre: 'Familia S.',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 350,
-            habitaciones: 5,
-            dispositivosInstalados: [
-                { nombre: 'Cargador Tesla Wall', cantidad: 1, categoria: 'energia' },
-                { nombre: 'Pasarela Airzone Aidoo', cantidad: 3, categoria: 'climatizacion' },
-                { nombre: 'Inversor Híbrido', cantidad: 1, categoria: 'energia' },
-                { nombre: 'Lavadoras Conectadas', cantidad: 2, categoria: 'otros' }
+            resultado: [
+                'Si de noche una cámara ve a una persona, se enciende un foco, suenan las sirenas y llega una foto al móvil.',
+                'Las luces y la puerta se manejan sin ir al local.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Toshiba VRF', url: 'https://www.toshiba-aircon.co.uk', logo: 'assets/logos/toshiba.svg' },
-                { nombre: 'Airzone Cloud', url: 'https://www.airzonecontrol.com', logo: 'assets/logos/airzone.svg' },
-                { nombre: 'Tesla', url: 'https://www.tesla.com/es_es/', logo: 'assets/logos/tesla.png' },
-                { nombre: 'Ethernet Ind', url: '', logo: '' }
-            ],
-            ahorroEnergetico: 'hasta ~40% (solar)',
-            tiempoRespuesta: 'Realtime',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Integración Clima', descripcion: 'Conexión de pasarelas WiFi en máquinas de conductos', duracion: '1 semana', completada: true },
-                { titulo: 'Gestión de Carga', descripcion: 'Cableado Ethernet a cargador y programación de script de excedentes', duracion: '1 semana', completada: true },
-                { titulo: 'Puesta en Marcha', descripcion: 'Pruebas de carga dinámica y ajuste de curvas de confort', duracion: '1 semana', completada: true }
-            ],
-            caracteristicas: [
-                'Algoritmo de prioridad de cargas',
-                'Control de clima industrial por zonas',
-                'Conectividad Ethernet para máxima fiabilidad',
-                'Gestión de electrodomésticos según precio luz'
-            ],
-            retos: [
-                { reto: 'Integrar máquinas industriales Toshiba', solucion: 'Uso de interfaces Airzone Aidoo Pro para control local total' },
-                { reto: 'Optimizar carga de coche con nubes', solucion: 'Algoritmos suavizados que evitan arranques/paradas continuos del cargador' }
-            ]
+            enlace: { texto: 'Domótica para lavanderías', ruta: '/empresas/lavanderias' }
         },
         {
-            id: 'casa-rural-asturias',
-            slug: 'casa-rural-control-total',
-            nombre: 'Control Remoto Segunda Vivienda',
-            ubicacion: 'Asturias (Oviedo)',
-            tipo: 'Casa Rural Inteligente',
-            resumen: 'Confort y seguridad a distancia. Clima Daikin, deshumidificador automático y sensores de puerta Zigbee.',
-            descripcionCompleta: 'Automatización integral de una segunda residencia para garantizar el confort antes de la llegada. El sistema permite encender la calefacción Daikin en remoto, monitorear la humedad para activar el deshumidificador automáticamente y recibir alertas de intrusión con foto (captura de cámara) si se detecta movimiento. Al abrir ventanas, el clima se apaga solo para no desperdiciar energía.',
-            imagenPrincipal: 'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-            imagenes: [
-                'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            slug: 'trasteros-con-codigo',
+            nombre: 'Trasteros con código de acceso',
+            resumen: 'El dueño da y quita códigos desde su móvil y ve quién ha entrado, sin repartir llaves.',
+            lugar: 'negocio',
+            sector: 'Trasteros de alquiler',
+            usos: ['accesos', 'seguridad'],
+            tecnologias: ['Hikvision', 'Hik-Connect'],
+            problema: 'Dar acceso a cada inquilino sin repartir llaves y poder ver los pasillos a distancia.',
+            instalado: [
+                'Un teclado en la puerta, con un código para cada inquilino.',
+                'Tres cámaras y un grabador en el propio edificio.',
+                'Una sola app para los códigos, las cámaras y el registro.'
             ],
-            fecha: 'Noviembre 2025',
-            duracion: '2 semanas',
-            presupuesto: '8.000€ - 10.000€',
-            clienteNombre: 'Javier M.',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 180,
-            habitaciones: 4,
-            dispositivosInstalados: [
-                { nombre: 'Split Daikin WiFi', cantidad: 3, categoria: 'climatizacion' },
-                { nombre: 'Sensor Puerta Zigbee', cantidad: 8, categoria: 'seguridad' },
-                { nombre: 'Deshumidificador Smart', cantidad: 1, categoria: 'climatizacion' },
-                { nombre: 'Cámaras Tapo Interior', cantidad: 2, categoria: 'seguridad' }
+            resultado: [
+                'El dueño crea los códigos él mismo y abren la puerta.',
+                'Cada entrada queda apuntada en el registro de accesos.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Daikin Onecta', url: 'https://www.daikin.eu', logo: 'assets/logos/daikin.png' },
-                { nombre: 'Tapo (TP-Link)', url: 'https://www.tapo.com', logo: 'assets/logos/tapo.svg' },
-                { nombre: 'WiFi', url: '', logo: 'assets/logos/wifi.png' },
-                { nombre: 'Zigbee', url: 'https://csa-iot.org', logo: 'assets/logos/zigbee.svg' }
-            ],
-            ahorroEnergetico: 'hasta ~30%',
-            tiempoRespuesta: 'Instantáneo',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Instalación Sensores', descripcion: 'Colocación de magnéticos en todas las ventanas y puertas', duracion: '2 días', completada: true },
-                { titulo: 'Integración Clima', descripcion: 'Conexión de Daikin al WiFi y programación reglas de corte', duracion: '1 día', completada: true },
-                { titulo: 'Lógica Deshumidificador', descripcion: 'Automatización basada en sensor de humedad (>60% ON)', duracion: '1 día', completada: true }
-            ],
-            caracteristicas: [
-                'Corte automático clima al abrir ventana',
-                'Control de humedad y olores',
-                'Simulación de presencia con luces',
-                ' Aviso con foto al móvil si hay intrusión'
-            ],
-            retos: [
-                { reto: 'Gestionar humedad en casa cerrada meses', solucion: 'Automatización de deshumidificador Daikin que mantiene la casa "sana" sola' },
-                { reto: 'Evitar consumo fantasma', solucion: 'Enchufes inteligentes que apagan termo y TV cuando no hay nadie' }
-            ]
+            saber: ['Aquí nos encargamos de configurarlo y entregarlo. El montaje lo hizo una empresa colaboradora.'],
+            enlace: { texto: 'Control de acceso para trasteros', ruta: '/empresas/trasteros' }
         },
         {
-            id: 'taller-ia-zaragoza',
             slug: 'taller-ia-carga-zaragoza',
-            nombre: 'Taller 4.0: IA y Carga EV',
-            ubicacion: 'Zaragoza (Delicias)',
-            tipo: 'Industrial / Electricidad',
-            resumen: 'Seguridad perimetral con IA facial y gestión de flota eléctrica. Frigate NVR y cargadores V2C integrados.',
-            descripcionCompleta: 'Modernización tecnológica de un taller de electricistas en el barrio de las Delicias. Se implementó un sistema de videovigilancia 4K con IA (Frigate) capaz de reconocer caras conocidas ("¿Ha estado Pepe hoy?") y buscar eventos por persona. Además, se instaló un control de acceso RFID que registra quién entra y cuándo, generando un log completo de eventos. Los cargadores V2C gestionados por nuestro sistema de automatización permiten controlar costes y tiempos de carga de las furgonetas de empresa en tiempo real.',
-            imagenPrincipal: 'https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-            imagenes: [
-                'https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            nombre: 'Taller con control de accesos',
+            resumen: 'Tarjeta para entrar, cámaras motorizadas y una alarma que se arma sola por la noche.',
+            lugar: 'negocio',
+            sector: 'Taller industrial',
+            usos: ['accesos', 'seguridad'],
+            tecnologias: ['Reolink', 'Frigate', 'Home Assistant'],
+            problema: 'Hacía falta saber quién entra al taller y cuándo, y que la alarma no dependiera de que el último se acordara de ponerla.',
+            instalado: [
+                'Un lector en la entrada, con una tarjeta para cada persona.',
+                'Tres cámaras motorizadas que se mueven desde el móvil.',
+                'Una alarma que se arma sola de 21:00 a 06:00.',
+                'Un panel que junta los accesos, las cámaras y la alarma.'
             ],
-            fecha: 'Febrero 2026',
-            duracion: '1 mes',
-            presupuesto: '15.000€ - 18.000€',
-            clienteNombre: 'Instalaciones Eléctricas Delicias',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 500,
-            habitaciones: 3,
-            dispositivosInstalados: [
-                { nombre: 'Cámaras Reolink 4K POE', cantidad: 6, categoria: 'seguridad' },
-                { nombre: 'Servidor IA Frigate', cantidad: 1, categoria: 'seguridad' },
-                { nombre: 'Cargador V2C Trydan', cantidad: 2, categoria: 'energia' },
-                { nombre: 'Tablet Control Taller', cantidad: 1, categoria: 'otros' }
+            resultado: [
+                'Cada entrada queda registrada con su hora.',
+                'La alarma se pone sola todas las noches a la misma hora.',
+                'Accesos, cámaras y alarma se miran en la misma pantalla.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Frigate NVR', url: 'https://frigate.video', logo: 'assets/logos/frigate_text.png' },
-                { nombre: 'V2C', url: 'https://v2charge.com/es/', logo: 'assets/logos/v2c_real.png' },
-                { nombre: 'Reolink 4K', url: 'https://reolink.com', logo: 'assets/logos/reolink.png' },
-                { nombre: 'Ethernet POE', url: '', logo: '' }
+            saber: [
+                'El vídeo se guarda en un equipo dentro del taller, no en la nube.',
+                'Las cámaras y el registro de accesos obligan a informar a la plantilla y a poner los carteles. Conviene hablarlo con tu asesoría antes de instalar.'
             ],
-            ahorroEnergetico: 'Control de costes',
-            labelAhorro: 'SEGURIDAD',
-            tiempoRespuesta: 'Realtime',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Cableado Red POE', descripcion: 'Despliegue de red gigabit para soportar flujo de vídeo 4K continuo', duracion: '1 semana', completada: true },
-                { titulo: 'Servidor IA', descripcion: 'Configuración de Coral TPU y entrenamiento básico de caras', duracion: '3 días', completada: true },
-                { titulo: 'Integración V2C', descripcion: 'Conexión de cargadores vía Modbus/WiFi al sistema central para gestión de potencia', duracion: '2 días', completada: true }
+            enlace: { texto: 'Domótica para oficinas y talleres', ruta: '/empresas/oficinas' },
+            ficha: {
+                titulo: 'Accesos, cámaras y alarma en un taller industrial',
+                seoTitle: 'Control de accesos y cámaras en un taller de Zaragoza | Civitec Domótica',
+                seoDescription: 'Un taller industrial con entrada por tarjeta, cámaras motorizadas y una alarma que se arma sola por la noche, todo en un mismo panel.',
+                publicado: '2026-02-01',
+                actualizado: '2026-12-23'
+            }
+        },
+        {
+            slug: 'garaje-comunitario',
+            nombre: 'Garaje de una comunidad',
+            resumen: 'Ocho cámaras que se ven desde el móvil, con el sistema a nombre de la comunidad.',
+            lugar: 'comunidad',
+            sector: 'Garaje comunitario',
+            usos: ['seguridad'],
+            tecnologias: ['Hikvision', 'Hik-Connect'],
+            problema: 'La comunidad quería ver el garaje a distancia, y su conexión a internet no permite entrar desde fuera de la forma habitual.',
+            instalado: [
+                'Un grabador en el garaje que guarda el vídeo de ocho cámaras.',
+                'Acceso desde el móvil sin abrir puertos en el router.'
             ],
-            caracteristicas: [
-                'Búsqueda de vídeo por caras (Face Rec)',
-                'Detección de matrículas (LPR)',
-                'Gestión de potencia de carga dinámica',
-                'Alertas de intrusión nocturna selectiva'
-            ],
-            retos: [
-                { reto: 'Falsos positivos con herramientas/piezas', solucion: 'Máscaras de privacidad y ajuste fino de zonas de detección en Frigate' },
-                { reto: 'Gestión de ancho de banda 4K', solucion: 'Subnet separada para videovigilancia para no saturar la red de oficina' }
+            resultado: [
+                'Las ocho cámaras se ven en directo desde el móvil.',
+                'El sistema está a nombre de la comunidad, no del instalador: si un día cambian de empresa, sigue siendo suyo.'
             ]
         },
         {
-            id: 'vivienda-autosuficiente-ia',
-            slug: 'vivienda-autosuficiente-ia',
-            nombre: 'Vivienda Autosuficiente con Voz Local',
-            ubicacion: 'Zaragoza (Centro)',
-            tipo: 'Residencial Premium',
-            resumen: 'El hogar que te escucha. Integración total Schneider Wiser con gestión de excedentes solares y comandos de voz naturales.',
-            descripcionCompleta: 'El pináculo de la integración domótica. Una vivienda que gestiona su propia energía: cuando la batería está llena, el sistema deriva excedentes al termo Ariston o climatiza la casa automáticamente. Todo controlado por una IA de voz avanzada que entiende contextos complejos como "Me voy de viaje 2 días", ajustando la calefacción para tener la casa lista a tu regreso preciso.',
-            imagenPrincipal: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-            imagenes: [
-                'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            slug: 'vivienda-con-placas',
+            nombre: 'Aire acondicionado con el sol que sobra',
+            resumen: 'Una casa con placas donde el aire se pone en marcha cuando sobra energía.',
+            lugar: 'vivienda',
+            sector: 'Vivienda con placas solares',
+            usos: ['energia', 'clima', 'luces'],
+            tecnologias: ['Home Assistant'],
+            problema: 'Las placas producían de más a mediodía y esa energía se iba a la red mientras la casa se calentaba.',
+            instalado: [
+                'Una regla que mira cuánta energía sobra y qué temperatura hace antes de encender el clima.',
+                'Luces y siete persianas en el mismo panel, también por voz.',
+                'Un modo vacaciones que enciende y apaga luces como si hubiera gente.'
             ],
-            fecha: 'Marzo 2025',
-            duracion: '3 semanas',
-            presupuesto: '18.000€ - 22.000€',
-            clienteNombre: 'Familia R.',
-            testimonioCliente: '',
-            valoracionEstrellas: 5,
-            superficieM2: 240,
-            habitaciones: 4,
-            dispositivosInstalados: [
-                { nombre: 'Termostatos Schneider Wiser', cantidad: 6, categoria: 'climatizacion' },
-                { nombre: 'Luces y Persianas Zigbee', cantidad: 18, categoria: 'iluminacion' },
-                { nombre: 'Sensores (Fugas/Movim.)', cantidad: 5, categoria: 'seguridad' },
-                { nombre: 'Altavoces Assist', cantidad: 3, categoria: 'multimedia' },
-                { nombre: 'Inversor Solarman', cantidad: 1, categoria: 'energia' }
+            resultado: [
+                'El aire se enciende cuando hay sol de sobra y la casa lo necesita, no a una hora fija.',
+                'Luces, persianas, clima y placas se manejan desde un solo sitio.'
             ],
-            tecnologiasUtilizadas: [
-                { nombre: 'Schneider Wiser', url: 'https://www.se.com/es/es/', logo: 'assets/logos/schneider.svg' },
-                { nombre: 'Control por Voz Local', url: '', logo: '' },
-                { nombre: 'Solarman PV', url: 'https://www.solarmanpv.com/', logo: 'assets/logos/solarman.png' },
-                { nombre: 'Tuya Smart', url: 'https://www.tuya.com/', logo: 'assets/logos/tuya.png' },
-                { nombre: 'Ariston Net', url: 'https://www.ariston.com/es-es/', logo: 'assets/logos/ariston_real.png' },
-                { nombre: 'Daikin', url: 'https://www.daikin.es/', logo: 'assets/logos/daikin.png' }
+            enlace: { texto: 'Cómo aprovechar los excedentes solares', ruta: '/domotica/optimizacion-solar' }
+        },
+        {
+            slug: 'persianas-y-suelo-radiante',
+            nombre: 'Persianas y suelo radiante',
+            resumen: 'Seis persianas y cinco zonas de suelo radiante en una sola central.',
+            lugar: 'vivienda',
+            sector: 'Vivienda con suelo radiante',
+            usos: ['luces', 'clima'],
+            tecnologias: ['Yubii Home (Nice)', 'Z-Wave'],
+            problema: 'Había que ir persiana por persiana y termostato por termostato.',
+            instalado: [
+                'Un módulo en cada una de las seis persianas.',
+                'Cinco termostatos, uno por zona de suelo radiante.',
+                'Una central Yubii que los reúne en el móvil.'
             ],
-            ahorroEnergetico: '~35-40% (estimado)',
-            tiempoRespuesta: 'Voz Local < 0.5s',
-            satisfaccionCliente: '',
-            fases: [
-                { titulo: 'Integración Solar', descripcion: 'Lectura de inversor Solarman para lógica de derivación de excedentes', duracion: '3 días', completada: true },
-                { titulo: 'Seguridad Técnica', descripcion: 'Despliegue de sensores de fugas de agua con corte de suministro automático', duracion: '2 días', completada: true },
-                { titulo: 'Wiser & Assist', descripcion: 'Configuración de voz local (sin nube) para control de clima y TV', duracion: '1 semana', completada: true }
+            resultado: [
+                'Las seis persianas se mueven desde el móvil.',
+                'Cada zona del suelo radiante se enciende y se apaga a distancia.'
             ],
-            caracteristicas: [
-                'Control por voz 100% privado (Assist)',
-                'Corte de agua automático si hay fugas',
-                'Gestión predictiva de confort vuelta a casa',
-                'Integración TV: "Pon Netflix" al detectar sofá'
-            ],
-            retos: [
-                { reto: 'Unificar marcas cerradas', solucion: 'Plataforma de control centralizada orquestando WiFi y Zigbee en una sola app' },
-                { reto: 'Maximizar batería solar', solucion: 'Algoritmo que solo gasta energía en confort térmico cuando la batería rebosa' }
-            ]
+            enlace: { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' }
         }
     ];
 
-    constructor() { }
+    getProyectos(): Proyecto[] { return this.proyectos; }
 
-    getProyectos(): Proyecto[] {
-        return this.proyectos;
-    }
+    getFichas(): Proyecto[] { return this.proyectos.filter(p => p.ficha); }
 
+    /** Solo devuelve los que tienen página propia: los demás no existen como URL. */
     getProyectoBySlug(slug: string): Proyecto | undefined {
-        return this.proyectos.find(p => p.slug === slug);
-    }
-
-    getProyectoById(id: string): Proyecto | undefined {
-        return this.proyectos.find(p => p.id === id);
+        return this.proyectos.find(p => p.slug === slug && p.ficha);
     }
 }

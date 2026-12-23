@@ -81,7 +81,7 @@ export class SeoService {
                 description: 'Proyectos reales de domótica en Zaragoza: pisos, chalets, locales y oficinas con Home Assistant y Shelly. Casos de éxito.',
                 keywords: 'proyectos domótica zaragoza, instalaciones domótica zaragoza, casos domótica, domótica zaragoza',
                 url: `${this.baseUrl}/proyectos`,
-                image: `${this.baseUrl}/assets/images/proyecto1.png`
+                image: `${this.baseUrl}/assets/casos/casa-dia.webp`
             },
             '/contactanos': {
                 title: 'Contacto · Presupuesto domótica Zaragoza 24h',

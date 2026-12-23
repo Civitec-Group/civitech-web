@@ -81,7 +81,7 @@
   </url>
   <url>
     <loc>https://civitech.es/proyectos/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -120,38 +120,20 @@
 
   <!-- Proyectos (detail pages) -->
   <url>
-    <loc>https://civitech.es/proyectos/casa-huesca-integral/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <loc>https://civitech.es/proyectos/calefaccion-por-habitaciones/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://civitech.es/proyectos/lavanderia-autowash/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://civitech.es/proyectos/chalet-tesla-airzone/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://civitech.es/proyectos/casa-rural-control-total/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <loc>https://civitech.es/proyectos/alarma-en-el-movil/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://civitech.es/proyectos/taller-ia-carga-zaragoza/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://civitech.es/proyectos/vivienda-autosuficiente-ia/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

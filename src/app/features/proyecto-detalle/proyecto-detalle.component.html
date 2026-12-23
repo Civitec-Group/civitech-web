@@ -1,174 +1,64 @@
-<!-- HERO SECTION CON PARALLAX -->
-<div class="proyecto-hero" *ngIf="proyecto" [style.background-image]="'url(' + proyecto.imagenPrincipal + ')'">
-    <div class="hero-overlay"></div>
-    <div class="hero-content" data-aos="fade-up">
-        <button class="btn-back" (click)="volverAProyectos()" aria-label="Volver a proyectos">
-            <i class="fas fa-arrow-left"></i> Volver
-        </button>
-        <span class="proyecto-tipo-badge">{{proyecto.tipo}}</span>
-        <h1 class="proyecto-titulo">{{proyecto.nombre}}</h1>
-        <div class="proyecto-meta">
-            <span class="meta-item"><i class="fas fa-map-marker-alt"></i> {{proyecto.ubicacion}}</span>
-            <span class="meta-item"><i class="fas fa-calendar"></i> {{proyecto.fecha}}</span>
-            <span class="meta-item"><i class="fas fa-clock"></i> {{proyecto.duracion}}</span>
-        </div>
+<article *ngIf="proyecto as c">
+  <header class="cabecera">
+    <div class="ancho cabecera__rejilla" [class.sin-medios]="!c.medios?.length">
+      <div>
+        <nav aria-label="Dónde estás"><a routerLink="/proyectos">Casos</a> / {{ c.sector }}</nav>
+        <h1>{{ c.ficha!.titulo }}</h1>
+        <p class="cabecera__intro">{{ c.resumen }}</p>
+        <a class="boton" [href]="whatsapp" target="_blank" rel="noopener">Quiero algo parecido</a>
+      </div>
+      <div class="cabecera__medios" *ngIf="c.medios?.length">
+        <app-medio-caso *ngFor="let m of c.medios" [medio]="m"></app-medio-caso>
+      </div>
     </div>
-    <div class="scroll-indicator">
-        <i class="fas fa-chevron-down"></i>
+  </header>
+
+  <section class="bloque">
+    <div class="ancho cuerpo">
+      <div class="cuerpo__problema">
+        <h2>El problema</h2>
+        <p>{{ c.problema }}</p>
+      </div>
+      <div>
+        <h2>Qué lleva</h2>
+        <ul><li *ngFor="let x of c.instalado">{{ x }}</li></ul>
+        <p class="con">Funciona con {{ c.tecnologias.join(', ') }}.</p>
+      </div>
+      <div>
+        <h2>Qué cambia</h2>
+        <ul><li *ngFor="let x of c.resultado">{{ x }}</li></ul>
+      </div>
     </div>
-</div>
+  </section>
 
-<!-- RESUMEN DEL PROYECTO -->
-<section class="proyecto-resumen" *ngIf="proyecto">
-    <div class="container" data-aos="fade-up">
-        <h2 class="section-title">Resumen del Proyecto</h2>
-        <p class="proyecto-descripcion">{{proyecto.descripcionCompleta}}</p>
+  <section class="bloque bloque--gris" *ngIf="c.saber?.length">
+    <div class="ancho saber">
+      <h2>Antes de pedirlo, conviene saber</h2>
+      <div>
+        <p *ngFor="let s of c.saber">{{ s }}</p>
+        <a *ngIf="c.enlace" [routerLink]="c.enlace.ruta">{{ c.enlace.texto }}</a>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- ESTADÍSTICAS IMPACTANTES -->
-<section class="proyecto-stats-section" *ngIf="proyecto">
-    <div class="container">
-        <div class="stats-grid" data-aos="fade-up">
-            <div class="stat-card" *ngIf="proyecto.ahorroEnergetico">
-                <div class="stat-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="stat-number" *ngIf="esAhorroNumerico">{{ahorroNumerico}}%</div>
-                <div class="stat-number text-md" *ngIf="!esAhorroNumerico">{{textoAhorro}}
-                </div>
-                <div class="stat-label">{{proyecto.labelAhorro || 'Ahorro Energético'}}</div>
-            </div>
-
-            <div class="stat-card" *ngIf="proyecto.dispositivosInstalados">
-                <div class="stat-icon">
-                    <i class="fas fa-microchip"></i>
-                </div>
-                <div class="stat-number">{{totalDispositivos}}</div>
-                <div class="stat-label">Dispositivos Instalados</div>
-            </div>
-
-            <div class="stat-card" *ngIf="proyecto.satisfaccionCliente">
-                <div class="stat-icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <div class="stat-number">{{satisfaccionNumerica}}%</div>
-                <div class="stat-label">Satisfacción del Cliente</div>
-            </div>
-        </div>
+  <section class="bloque">
+    <div class="ancho">
+      <h2>Otros casos</h2>
+      <ul class="otros">
+        <li *ngFor="let o of otros">
+          <a *ngIf="o.ficha; else ancla" [routerLink]="['/proyectos', o.slug]">{{ o.nombre }}</a>
+          <ng-template #ancla><a routerLink="/proyectos" [fragment]="o.slug">{{ o.nombre }}</a></ng-template>
+          <span>{{ o.resumen }}</span>
+        </li>
+      </ul>
     </div>
-</section>
+  </section>
 
-
-
-<!-- TIMELINE DEL PROYECTO -->
-<section class="timeline-section" *ngIf="proyecto && proyecto.fases && proyecto.fases.length > 0">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Proceso de Instalación</h2>
-
-        <div class="timeline">
-            <div *ngFor="let fase of proyecto.fases; let i = index" class="timeline-item"
-                [attr.data-aos]="'fade-' + (i % 2 === 0 ? 'right' : 'left')">
-                <div class="timeline-marker">
-                    <span class="timeline-number">{{i + 1}}</span>
-                </div>
-                <div class="timeline-content">
-                    <h3>{{fase.titulo}}</h3>
-                    <p>{{fase.descripcion}}</p>
-                    <span class="timeline-duration"><i class="fas fa-clock"></i> {{fase.duracion}}</span>
-                </div>
-            </div>
-        </div>
+  <section class="bloque cierre">
+    <div class="ancho">
+      <h2>¿Quieres algo parecido?</h2>
+      <p>Mándanos una foto de lo que tienes ahora. Te decimos si se puede aprovechar y qué haría falta.</p>
+      <a class="boton" [href]="whatsapp" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
-</section>
-
-<!-- TECNOLOGÍAS Y SISTEMAS -->
-<section class="tecnologias-section" *ngIf="proyecto">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Tecnologías y Marcas</h2>
-
-        <div class="tecnologias-grid">
-            <a *ngFor="let tech of proyecto.tecnologiasUtilizadas" [href]="getTechUrl(tech) || null"
-                [target]="hasTechUrl(tech) ? '_blank' : '_self'" [class.disabled-link]="!hasTechUrl(tech)"
-                class="tecnologia-card" data-aos="flip-left">
-
-                <div class="tech-icon-container">
-                    <!-- Si hay LOGO -->
-                    <img *ngIf="hasTechLogo(tech)" [src]="getTechLogo(tech)" (error)="handleImageError(tech)"
-                        [alt]="getTechName(tech)" class="tech-logo-img">
-
-                    <!-- Si NO hay LOGO (Fallback) -->
-                    <div *ngIf="!hasTechLogo(tech)" class="tech-icon">
-                        <i class="fas" [ngClass]="getIconoTecnologia(tech)"></i>
-                    </div>
-                </div>
-
-                <h4>
-                    {{getTechName(tech)}}
-                    <i *ngIf="hasTechUrl(tech)" class="fas fa-external-link-alt ms-1"
-                        style="font-size: 0.7em; opacity: 0.7;"></i>
-                </h4>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- ESPECIFICACIONES TÉCNICAS -->
-<section class="especificaciones-section"
-    *ngIf="proyecto && proyecto.especificaciones && proyecto.especificaciones.length > 0">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Especificaciones Técnicas</h2>
-
-        <div class="especificaciones-list" data-aos="fade-up">
-            <div *ngFor="let esp of proyecto.especificaciones" class="especificacion-item">
-                <i class="fas fa-check-circle"></i>
-                <span>{{esp}}</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- TESTIMONIOS -->
-<section class="testimonio-section" *ngIf="proyecto && proyecto.testimonios && proyecto.testimonios.length > 0">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Lo que dice nuestro cliente</h2>
-
-        <div *ngFor="let testimonio of proyecto.testimonios" class="testimonio-card" data-aos="zoom-in">
-            <div class="quote-icon">
-                <i class="fas fa-quote-left"></i>
-            </div>
-            <p class="testimonio-texto">"{{testimonio.texto}}"</p>
-            <div class="testimonio-autor">
-                <p class="autor-nombre">{{testimonio.autor}}</p>
-                <p class="autor-cargo">{{testimonio.cargo}}</p>
-                <div class="estrellas">
-                    <i *ngFor="let star of getEstrellas()" class="fas fa-star"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="cta-section" data-aos="fade-up">
-    <div class="container">
-        <div class="cta-content">
-            <h2>¿Te gustaría un proyecto similar?</h2>
-            <p>Contáctanos y te ayudaremos a hacer realidad tu hogar inteligente</p>
-            <button class="btn-cta" (click)="irAContacto()">
-                <span>Solicita tu Presupuesto</span>
-                <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
-    </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" *ngIf="lightboxVisible" (click)="cerrarLightbox()">
-    <button class="lightbox-close" (click)="cerrarLightbox()" aria-label="Cerrar">
-        <i class="fas fa-times"></i>
-    </button>
-    <div class="lightbox-content" (click)="$event.stopPropagation()">
-        <img [src]="imagenActual" [alt]="proyecto?.nombre">
-    </div>
-</div>
+  </section>
+</article>

@@ -1,60 +1,43 @@
-export interface DispositivoInstalado {
-    nombre: string;
-    cantidad: number;
-    categoria: string;
+/** Dónde está: sirve para ordenar y filtrar en /proyectos. */
+export type LugarCaso = 'vivienda' | 'negocio' | 'comunidad';
+
+/** Qué resuelve: sirve para filtrar en /proyectos. */
+export type UsoCaso = 'clima' | 'seguridad' | 'accesos' | 'luces' | 'energia';
+
+export interface MedioCaso {
+    tipo: 'foto' | 'pantalla';
+    /** Imagen fija. En las pantallas es también la carátula del vídeo. */
+    src: string;
+    video?: string;
+    alt: string;
+    pie: string;
+    ancho: number;
+    alto: number;
 }
 
-export interface Tecnologia {
-    nombre: string;
-    url: string;
-    logo: string;
-}
-
-export interface Fase {
-    titulo: string;
-    descripcion: string;
-    duracion: string;
-    completada: boolean;
-}
-
-export interface Reto {
-    reto: string;
-    solucion: string;
-}
-
+/**
+ * Un caso real de Civitec. Reglas (REGLA #0 del asistente):
+ *  - sin nombre, dirección ni nada que identifique al cliente;
+ *  - sin cifras de ahorro, estrellas ni testimonios que no se puedan enseñar;
+ *  - sin fotos de stock: si no hay foto nuestra, el caso va sin foto.
+ */
 export interface Proyecto {
-    id: string;
     slug: string;
     nombre: string;
-    ubicacion: string;
-    tipo: string;
     resumen: string;
-    descripcionCompleta: string;
-    imagenPrincipal: string; // URL o path local
-    imagenes: string[];
-    fecha: string;
-    duracion: string;
-    presupuesto: string;
-    clienteNombre: string;
-    testimonioCliente: string;
-    valoracionEstrellas: number;
-    superficieM2: number;
-    habitaciones: number;
-
-    // Arrays complejos
-    dispositivosInstalados: DispositivoInstalado[];
-    tecnologiasUtilizadas: Tecnologia[];
-    fases: Fase[];
-    caracteristicas: string[];
-    retos: Reto[];
-
-    // Metrics
-    ahorroEnergetico: string;
-    tiempoRespuesta: string;
-    satisfaccionCliente: string;
-    labelAhorro?: string; // Optional custom label (e.g., 'SEGURIDAD')
-
-    // Optional legacy or future props
-    especificaciones?: any[];
-    testimonios?: any[];
+    lugar: LugarCaso;
+    /** Sector en llano: «Lavandería autoservicio», «Vivienda»… */
+    sector: string;
+    usos: UsoCaso[];
+    tecnologias: string[];
+    problema: string;
+    instalado: string[];
+    resultado: string[];
+    /** Lo que conviene saber antes de pedir algo parecido. */
+    saber?: string[];
+    medios?: MedioCaso[];
+    /** Página del sector o del servicio con la que se relaciona. */
+    enlace?: { texto: string; ruta: string };
+    /** Con página propia en /proyectos/<slug>. El resto se cuenta entero en /proyectos. */
+    ficha?: { titulo: string; seoTitle: string; seoDescription: string; publicado: string; actualizado: string };
 }

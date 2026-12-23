@@ -24,6 +24,12 @@ const VIEJAS = {
   '/domotica/seguridad-alarmas-sin-cuotas': '/domotica/seguridad-inteligente/',
   // 3-dic-2026: artículo «KNX o Home Assistant» quitado (Xim). Estuvo publicado del 2 al 3-dic.
   '/knx-zaragoza/knx-o-home-assistant': '/knx-zaragoza/',
+  // 23-dic-2026: fichas retiradas (llevaban fotos de stock y datos sin comprobar).
+  '/proyectos/casa-huesca-integral': '/proyectos/',
+  '/proyectos/lavanderia-autowash': '/proyectos/',
+  '/proyectos/chalet-tesla-airzone': '/proyectos/',
+  '/proyectos/casa-rural-control-total': '/proyectos/',
+  '/proyectos/vivienda-autosuficiente-ia': '/proyectos/',
 };
 
 function destinoViejo(ruta) {

@@ -1,0 +1,29 @@
+// Piezas comunes de /proyectos y sus fichas. Se importa después de variables.scss.
+
+.ancho { max-width: 1160px; margin: 0 auto; }
+
+.bloque {
+  padding: clamp(3rem, 7vw, 5.5rem) $spacing-5;
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 $spacing-3; text-align: left; }
+}
+.bloque--gris { background: #f4f6fa; }
+.entrada { margin: 0; color: $text-secondary; font-size: $text-lg; max-width: 40em; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  background: $p-500;
+  color: #fff;
+  font-weight: 600;
+  &:hover { background: $p-600; color: #fff; }
+  &:focus-visible { outline: 3px solid $p-300; outline-offset: 3px; }
+}
+
+.cierre {
+  background: $dark-bg;
+  h2 { color: #fff; }
+  p { color: #c3cbdb; font-size: $text-lg; max-width: 36em; margin: 0 0 $spacing-6; }
+}

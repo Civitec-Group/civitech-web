@@ -25,6 +25,9 @@ import { StatsCivitechComponent } from './components/stats-civitech/stats-civite
 import { FaqCivitechComponent } from './components/faq-civitech/faq-civitech.component';
 import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.component';
 import { NewsSectionComponent } from './components/news-section/news-section.component';
+import { MedioCasoComponent } from './components/medio-caso/medio-caso.component';
+import { CasoDestacadoComponent } from './components/caso-destacado/caso-destacado.component';
+import { CasaDiaComponent } from './components/casa-dia/casa-dia.component';
 import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-grid.component';
 
 
@@ -44,7 +47,10 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     FaqCivitechComponent,
     CookieBannerComponent,
     NewsSectionComponent,
-    EcosystemGridComponent
+    EcosystemGridComponent,
+    CasaDiaComponent,
+    MedioCasoComponent,
+    CasoDestacadoComponent
   ],
   imports: [
     CommonModule,
@@ -73,7 +79,10 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     FaqCivitechComponent,
     CookieBannerComponent,
     NewsSectionComponent,
-    EcosystemGridComponent
+    EcosystemGridComponent,
+    CasaDiaComponent,
+    MedioCasoComponent,
+    CasoDestacadoComponent
   ]
 })
 export class SharedModule { }

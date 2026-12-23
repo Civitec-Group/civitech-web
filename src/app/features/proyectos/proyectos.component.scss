@@ -1,105 +1,81 @@
 @import '../../../styles/variables';
+@import '../../../styles/casos';
 
-.video-hero-container {
-  position: relative;
-  height: 450px; // Slightly taller for better video impact
-  width: 100%;
-  overflow: hidden;
+.destacados { display: grid; gap: $spacing-6; margin-top: $spacing-8; }
+
+.filtros { margin-top: $spacing-6; display: grid; gap: $spacing-3; }
+.filtro { display: flex; flex-wrap: wrap; align-items: center; gap: $spacing-2; }
+.filtro__nombre { flex: 0 0 100%; color: $text-secondary; font-size: .95rem; }
+.filtro button {
+  min-height: 44px;
+  padding: 0 $spacing-4;
+  border-radius: $radius-md;
+  border: 1px solid #c5cedb;
+  background: #fff;
+  color: $text-primary;
+  font: 500 .98rem $font-secondary;
+  cursor: pointer;
+  &:hover { border-color: $p-500; }
+  &[aria-pressed='true'] { background: $p-500; border-color: $p-500; color: #fff; }
+}
+button:focus-visible, summary:focus-visible { outline: 3px solid $p-500; outline-offset: 2px; }
+
+.cuenta {
+  margin: $spacing-5 0 $spacing-3;
+  min-height: 44px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  color: white;
-  background-color: $dark-bg; // Fallback
+  gap: $spacing-3;
+  color: $text-secondary;
+  button { min-height: 44px; background: none; border: 0; padding: 0 $spacing-2; color: $p-500; font: 600 1rem $font-secondary; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 }
 
-.hero-video {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  object-fit: cover;
-  opacity: 0.9;
+.lista { border-top: 1px solid #d5dce7; }
+
+details {
+  border-bottom: 1px solid #d5dce7;
+  scroll-margin-top: 130px;
+  &[hidden] { display: none; }
+  &[open] summary .fa-plus { transform: rotate(45deg); }
 }
 
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  // Sleek dark gradient, no red
-  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7));
-  z-index: 2;
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: $spacing-1 $spacing-4;
+  padding: $spacing-5 0;
+  &::-webkit-details-marker { display: none; }
+  h3 { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  .resumen { grid-row: 2; color: $text-secondary; line-height: 1.5; }
+  .fa-plus { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; color: $p-500; transition: transform .2s; }
+  &:hover h3 { color: $p-500; }
 }
 
-.hero-content {
-  position: relative;
-  z-index: 3;
-  padding: $spacing-4;
+.detalle {
+  display: grid;
+  gap: $spacing-6;
+  padding: 0 0 $spacing-8;
+  h4 { margin: 0 0 $spacing-2; font-size: 1.05rem; font-weight: 700; }
+  p, li { color: $text-primary; line-height: 1.55; margin: 0; }
+  ul { margin: 0; padding-left: 1.1em; display: grid; gap: $spacing-2; }
+  .pie { color: $text-secondary; }
+  a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+}
+.vacio { padding: $spacing-8 0; margin: 0; }
 
-  h1 {
-    font-family: $font-primary;
-    font-size: $text-6xl;
-    font-weight: $font-extrabold;
-    margin-bottom: $spacing-4;
-    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    letter-spacing: -1px;
-    color: white !important; // FORZAR BLANCO
-
-    @include responsive($breakpoint-md) {
-      font-size: $text-4xl;
-    }
+@media (min-width: $breakpoint-md) {
+  .destacados { grid-template-columns: 1fr 1fr; }
+  .filtro__nombre { flex-basis: 72px; }
+  summary {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 24px;
+    column-gap: $spacing-8;
+    align-items: baseline;
+    .resumen { grid-row: 1; grid-column: 2; }
+    .fa-plus { grid-column: 3; }
   }
-
-  p {
-    font-size: $text-xl;
-    max-width: 700px;
-    margin: 0 auto $spacing-8;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    font-weight: 500;
-
-    @include responsive($breakpoint-md) {
-      font-size: $text-lg;
-    }
-  }
+  .detalle { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: $spacing-8; }
+  .detalle .pie { grid-column: 1 / -1; }
 }
-
-.boton-proyectos {
-  @extend %btn-modern;
-  @extend %btn-glass;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: $spacing-4 $spacing-10;
-
-  &:hover {
-    background: white;
-    color: #f5576c;
-    border-color: white;
-  }
-}
-
-.domotica-mensaje-container {
-  padding: $spacing-20 $spacing-6;
-  text-align: center;
-  background: white;
-
-  h1 {
-    font-family: $font-primary;
-    font-size: $text-4xl;
-    font-weight: $font-extrabold;
-    @include gradient-text($secondary-gradient);
-    max-width: 800px;
-    margin: 0 auto;
-
-    @include responsive($breakpoint-md) {
-      font-size: $text-3xl;
-    }
-  }
-}
+@media (prefers-reduced-motion: reduce) { summary .fa-plus { transition: none; } }

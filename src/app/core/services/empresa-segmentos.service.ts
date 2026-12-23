@@ -44,8 +44,8 @@ export interface EmpresaSegmento {
     seo: { title: string; description: string; keywords: string };
     /** Preguntas frecuentes: se pintan antes del CTA y salen como FAQPage en el JSON-LD. */
     faqs?: PreguntaFrecuente[];
-    /** Caso real publicado en /proyectos/<slug>, enlazado desde la página. */
-    caso?: { titulo: string; slug: string };
+    /** Caso real de /proyectos (ancla = slug del caso), enlazado desde la página. */
+    caso?: { titulo: string; ancla: string };
     /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas desde que tenemos todos los datos.» (plazo confirmado por Xim el 30-nov-2026) */
     ofertaSchema?: string;
 }
@@ -97,7 +97,7 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿Tengo que cerrar para que lo instaléis?', respuesta: 'Lo hablamos en la visita: organizamos la instalación para que afecte lo menos posible a tu horario.' },
                 { pregunta: '¿Podéis poner taquillas inteligentes para dejar y recoger la ropa?', respuesta: 'Sí, como proyecto a medida: taquillas con cerradura electrónica y código, controladas desde el mismo sistema que el resto de la lavandería. Lo estudiamos contigo en la visita.' }
             ],
-            caso: { titulo: 'Lavandería Autowash', slug: 'lavanderia-autowash' }
+            caso: { titulo: 'Lavandería autoservicio: luces, puerta y alarma de noche', ancla: 'lavanderia-autoservicio' }
         },
         {
             slug: 'hosteleria',
@@ -230,7 +230,7 @@ export class EmpresaSegmentosService {
             dispositivos: [
                 { icon: 'fa-shield-halved', nombre: 'Control de acceso NFC por zona', desc: 'Cada puerta tiene su lector. El personal solo accede a las zonas asignadas. Registro completo de movimientos.' },
                 { icon: 'fa-video', nombre: 'Cámaras con grabación local', desc: 'Todo el vídeo se almacena en tu servidor local. Sin depender de la nube y sin datos fuera de la clínica.' },
-                { icon: 'fa-temperature-half', nombre: 'Termostatos by room', desc: 'Consulta 1, Consulta 2, sala de espera: cada espacio con su temperatura, programada por horario de uso.' },
+                { icon: 'fa-temperature-half', nombre: 'Termostatos por habitación', desc: 'Consulta 1, Consulta 2, sala de espera: cada espacio con su temperatura, programada por horario de uso.' },
                 { icon: 'fa-tablet-screen-button', nombre: 'Panel de gestión', desc: 'El director médico o responsable ve en tiempo real qué puertas están abiertas y qué temperaturas hay.' }
             ],
             comoFunciona: [
@@ -274,7 +274,7 @@ export class EmpresaSegmentosService {
             comoFunciona: [
                 { paso: 1, titulo: 'Definimos el horario laboral', desc: 'Configuramos cuándo debe encenderse y apagarse cada sistema según los horarios reales de la empresa.' },
                 { paso: 2, titulo: 'Alta de empleados', desc: 'Cada persona recibe su tarjeta de acceso. Podemos crear grupos (contabilidad, taller, dirección) con permisos distintos.' },
-                { paso: 3, titulo: 'El sistema trabaja solo', desc: 'Llueves llega el primero: la calefacción ya estaba encendida. Sale el último: todo se apaga automáticamente.' },
+                { paso: 3, titulo: 'El sistema trabaja solo', desc: 'Llega el primero y la calefacción ya está encendida. Sale el último y se apaga todo solo.' },
                 { paso: 4, titulo: 'Control desde dirección', desc: 'El responsable ve en el móvil consumo, accesos y puede abrir/cerrar puertas a distancia.' }
             ],
             beneficios: [
@@ -402,6 +402,7 @@ export class EmpresaSegmentosService {
                 description: 'Control de acceso para trasteros en Zaragoza: PIN por inquilino que das y quitas en remoto, registro de entradas y cámaras con aviso. Mantenimiento incluido.',
                 keywords: 'control de acceso trasteros, trasteros zaragoza, acceso con pin trasteros, videovigilancia trasteros, trasteros sin personal, automatizar trasteros'
             },
+            caso: { titulo: 'Trasteros con código de acceso para cada inquilino', ancla: 'trasteros-con-codigo' },
             faqs: [
                 { pregunta: '¿Hace falta cambiar la cerradura de la puerta?', respuesta: 'Depende de la puerta. En la visita vemos si la cerradura actual sirve o hace falta una eléctrica, y te lo decimos antes de empezar.' },
                 { pregunta: '¿Puedo quitarle el acceso a un inquilino desde casa?', respuesta: 'Sí. Su PIN se da de baja desde el móvil y deja de abrir.' },
