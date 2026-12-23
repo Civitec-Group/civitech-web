@@ -6,39 +6,38 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #e9eef7;
-  border-radius: $radius-lg;
-  overflow: hidden;
   color: $text-primary;
 
   &:hover { color: $text-primary; }
-  &:hover .caso__ver { text-decoration-thickness: 2px; }
-  &:focus-visible { outline: 3px solid $p-500; outline-offset: 3px; }
+  &:hover h3 { color: $p-500; text-decoration: underline; text-underline-offset: 4px; }
+  &:focus-visible { outline: 3px solid $p-500; outline-offset: 6px; border-radius: $radius-lg; }
 }
 
-// Alto fijo para que las dos fichas queden a la par; las pantallas asoman por abajo.
-.caso__medios {
-  height: clamp(280px, 34vw, 420px);
-  padding: $spacing-8 $spacing-5;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 230px));
+.caso__imagen {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  align-items: safe center;
-  gap: $spacing-5;
   overflow: hidden;
+  border-radius: $radius-lg;
+  background: #dfe7f5;
 }
+.caso__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+// El aparato entra siempre entero.
+app-medio-caso {
+  position: relative;
+  &.movil { width: 42%; }
+  &.pared { width: 72%; }
+  &.tableta { width: 86%; }
+}
+.con-foto app-medio-caso.movil { margin-left: 46%; }
 
 .caso__texto {
-  position: relative;
-  background: #fff;
-  border: 1px solid #dfe5ee;
-  border-top: 0;
-  border-radius: 0 0 $radius-lg $radius-lg;
-  padding: $spacing-6;
-  flex: 1;
-
-  h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0 0 $spacing-2; font-weight: 700; }
-  p { margin: 0 0 $spacing-4; color: $text-secondary; line-height: 1.55; }
+  padding-top: $spacing-4;
+  h3 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 $spacing-2; font-weight: 700; }
+  p { margin: 0; color: $text-secondary; line-height: 1.5; }
 }
-
-.caso__ver { color: $p-500; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.caso__con { display: block; margin-bottom: $spacing-1; color: $p-500; font-weight: 600; font-size: .92rem; }
+.caso__con span { color: $text-secondary; font-weight: 400; }

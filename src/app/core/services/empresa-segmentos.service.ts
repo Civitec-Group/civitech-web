@@ -44,7 +44,7 @@ export interface EmpresaSegmento {
     seo: { title: string; description: string; keywords: string };
     /** Preguntas frecuentes: se pintan antes del CTA y salen como FAQPage en el JSON-LD. */
     faqs?: PreguntaFrecuente[];
-    /** Caso real de /proyectos (ancla = slug del caso), enlazado desde la página. */
+    /** Caso real de /proyectos (ancla = slug de su página), enlazado desde la página. */
     caso?: { titulo: string; ancla: string };
     /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas desde que tenemos todos los datos.» (plazo confirmado por Xim el 30-nov-2026) */
     ofertaSchema?: string;

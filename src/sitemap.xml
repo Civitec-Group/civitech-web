@@ -120,6 +120,12 @@
 
   <!-- Proyectos (detail pages) -->
   <url>
+    <loc>https://civitech.es/proyectos/chalet-con-knx/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://civitech.es/proyectos/calefaccion-por-habitaciones/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -132,7 +138,43 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://civitech.es/proyectos/lavanderia-autoservicio/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/proyectos/trasteros-con-codigo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://civitech.es/proyectos/taller-ia-carga-zaragoza/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/proyectos/calefaccion-que-no-saltaba/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/proyectos/garaje-comunitario/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/proyectos/vivienda-con-placas/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://civitech.es/proyectos/persianas-y-suelo-radiante/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

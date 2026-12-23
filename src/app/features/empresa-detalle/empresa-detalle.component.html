@@ -145,7 +145,7 @@
     <!-- ===== CASO REAL ===== -->
     <section class="section-white caso-real" *ngIf="segmento.caso">
         <div class="container">
-            <a class="caso-real__link" routerLink="/proyectos" [fragment]="segmento.caso.ancla">
+            <a class="caso-real__link" [routerLink]="['/proyectos', segmento.caso.ancla]">
                 <span class="caso-real__label">Caso real</span>
                 <span class="caso-real__titulo">{{ segmento.caso.titulo }}</span>
                 <span class="caso-real__ver">Ver el caso <i class="fas fa-arrow-right"></i></span>

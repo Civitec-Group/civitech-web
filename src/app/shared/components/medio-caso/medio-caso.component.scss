@@ -2,8 +2,68 @@
 
 :host { display: block; }
 figure { margin: 0; }
-.marco { overflow: hidden; border-radius: $radius-lg; }
 img, video { display: block; width: 100%; height: auto; }
-.pantalla .marco { background: #0f131c; border: 8px solid #0f131c; border-radius: 28px; }
-.pantalla img, .pantalla video { border-radius: 20px; }
-figcaption { margin-top: $spacing-3; font-size: .95rem; line-height: 1.45; color: $text-secondary; }
+.foto .cristal { overflow: hidden; border-radius: $radius-lg; }
+figcaption { margin-top: $spacing-4; font-size: .95rem; line-height: 1.45; color: var(--pie, #{$text-secondary}); }
+
+// Todo en % del ancho: el aparato conserva sus proporciones a cualquier tamaño.
+.movil .marco, .tableta .marco, .pared .marco { position: relative; }
+
+// --- Móvil: canto de titanio, borde negro fino, isla y botones a los lados.
+.movil .marco {
+  aspect-ratio: 844 / 1752;
+  padding: 1.1%;
+  border-radius: 17.2% / 8.3%;
+  background: linear-gradient(100deg, #8d9199 0, #d9dbdf 3%, #6f737b 8%, #8b8f97 50%, #6f737b 92%, #d9dbdf 97%, #83878f 100%);
+  box-shadow: 0 30px 50px -24px rgba(4, 10, 28, .55), 0 8px 18px -10px rgba(4, 10, 28, .4);
+
+  // Botones: volumen a la izquierda y encendido a la derecha.
+  &::before, &::after { content: ''; position: absolute; width: 1.1%; border-radius: 1px; background: #7a7e86; }
+  &::before {
+    left: -1%; top: 17%; height: 24%;
+    background: linear-gradient(to bottom, #7a7e86 0 15%, transparent 15% 30%, #7a7e86 30% 60%, transparent 60% 70%, #7a7e86 70% 100%);
+  }
+  &::after { right: -1%; top: 26%; height: 12%; }
+}
+.movil .cristal {
+  position: relative;
+  height: 100%;
+  padding: 2.7%;
+  border-radius: 16.4% / 7.9%;
+  background: #05070b;
+  img, video { height: 100%; object-fit: cover; border-radius: 14.2% / 6.6%; }
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 2.75%;
+    width: 29%;
+    aspect-ratio: 126 / 36;
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: radial-gradient(circle at 84% 50%, #1c2740 0 5%, #000 9%);
+  }
+}
+
+// --- Tableta apaisada.
+.tableta .marco {
+  padding: .45%;
+  border-radius: 3.6% / 5.1%;
+  background: linear-gradient(100deg, #9a9ea6, #d9dbdf 4%, #777b83 50%, #cfd1d6 96%, #8b8f97);
+  box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .7);
+}
+.tableta .cristal {
+  padding: 2.1%;
+  border-radius: 3.3% / 4.7%;
+  background: #05070b;
+  img, video { border-radius: 1.4% / 2%; }
+}
+
+// --- Pantalla fija en la pared: cristal negro, sin canto.
+.pared .marco { box-shadow: 0 18px 30px -14px rgba(4, 10, 28, .5), 0 2px 5px rgba(4, 10, 28, .3); border-radius: 3.4% / 3%; }
+.pared .cristal {
+  padding: 4.5% 4.5% 7%;
+  border-radius: 3.4% / 3%;
+  background: linear-gradient(160deg, #1d222c, #07090d 40%);
+  img, video { border-radius: 1.5%; }
+}

@@ -1,0 +1,53 @@
+@import '../../../../styles/variables';
+
+:host { display: block; }
+figure { margin: 0; }
+.lienzo { position: relative; overflow: hidden; border-radius: $radius-lg; user-select: none; }
+img { display: block; width: 100%; height: auto; }
+.antes { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+
+.etiqueta {
+  position: absolute;
+  top: $spacing-4;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-sm;
+  background: rgba(8, 12, 22, .82);
+  color: #fff;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: opacity .15s;
+}
+.etiqueta--antes { left: $spacing-4; }
+.etiqueta--despues { right: $spacing-4; }
+.fuera { opacity: 0; }
+
+.tirador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--corte);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: $p-500;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  }
+}
+
+// El control real ocupa toda la foto: se arrastra desde cualquier punto.
+input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.lienzo:focus-within { outline: 3px solid #6ea0ff; outline-offset: 4px; }
+
+figcaption { margin-top: $spacing-3; font-size: .95rem; line-height: 1.45; color: var(--pie, #{$text-secondary}); }

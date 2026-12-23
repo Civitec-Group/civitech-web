@@ -2,18 +2,18 @@ import { isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, Inject, Input, OnDestroy, PLATFORM_ID, ViewChild } from '@angular/core';
 import { MedioCaso } from '../../../core/models/proyecto.model';
 
-/** Foto o pantalla de móvil de un caso. Los vídeos solo se cargan y se mueven mientras se ven. */
+/** Foto, o pantalla dentro de su aparato (móvil, tableta o pantalla de pared). Los vídeos solo se cargan y se mueven mientras se ven. */
 @Component({
     selector: 'app-medio-caso',
     template: `
-    <figure [class.pantalla]="medio.tipo === 'pantalla'">
-      <div class="marco">
+    <figure [ngClass]="medio.tipo">
+      <div class="marco"><div class="cristal">
         <video *ngIf="medio.video; else fija" #video [muted]="true" loop playsinline preload="none"
           [poster]="medio.src" [attr.width]="medio.ancho" [attr.height]="medio.alto" [attr.aria-label]="medio.alt"></video>
         <ng-template #fija>
           <img [src]="medio.src" [alt]="medio.alt" [attr.width]="medio.ancho" [attr.height]="medio.alto" loading="lazy">
         </ng-template>
-      </div>
+      </div></div>
       <figcaption *ngIf="conPie">{{ medio.pie }}</figcaption>
     </figure>`,
     styleUrls: ['./medio-caso.component.scss']

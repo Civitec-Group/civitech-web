@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { ProyectosService } from '../../core/services/proyectos.service';
-import { Proyecto } from '../../core/models/proyecto.model';
+import { MedioCaso, Proyecto } from '../../core/models/proyecto.model';
 
 @Component({
   selector: 'app-acerca-de-nosotros',
@@ -10,14 +10,24 @@ import { Proyecto } from '../../core/models/proyecto.model';
 })
 export class AcercaDeNosotrosComponent implements OnInit {
 
-  // Proyectos reales destacados en la home. Tira del mismo ProyectosService,
-  // así al añadir proyectos nuevos la home se actualiza sola.
+  // Casos de ProyectosService. KNX va en grande con su vídeo; en /proyectos se cuenta con el antes y el después.
+  knx?: Proyecto;
   casosDestacados: Proyecto[] = [];
+  totalCasos = 0;
+
+  readonly movilCasa: MedioCaso = {
+    tipo: 'movil', demo: true, src: 'assets/casos/casa3d-movil.webp', video: 'assets/casos/casa3d-movil.mp4', ancho: 780, alto: 1688,
+    alt: 'Una casa en 3D en el móvil: anochece y se van encendiendo las luces de cada estancia',
+    pie: 'Tocas una habitación y mandas en ella. Es nuestra casa de demostración, y la puedes probar.'
+  };
 
   constructor(private seoService: SeoService, private proyectosService: ProyectosService) { }
 
   ngOnInit(): void {
-    this.casosDestacados = this.proyectosService.getFichas().filter(c => c.medios?.length);
+    this.totalCasos = this.proyectosService.getProyectos().length;
+    this.knx = this.proyectosService.getProyectoBySlug('chalet-con-knx');
+    this.casosDestacados = ['lavanderia-autoservicio', 'calefaccion-por-habitaciones', 'alarma-en-el-movil']
+      .map(s => this.proyectosService.getProyectoBySlug(s)!);
   }
 
   // Testimonios retirados (eran inventados). Solo reseñas REALES de Google. Rellenar cuando existan.

@@ -27,6 +27,7 @@ import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.
 import { NewsSectionComponent } from './components/news-section/news-section.component';
 import { MedioCasoComponent } from './components/medio-caso/medio-caso.component';
 import { CasoDestacadoComponent } from './components/caso-destacado/caso-destacado.component';
+import { AntesDespuesComponent } from './components/antes-despues/antes-despues.component';
 import { CasaDiaComponent } from './components/casa-dia/casa-dia.component';
 import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-grid.component';
 
@@ -50,6 +51,7 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     EcosystemGridComponent,
     CasaDiaComponent,
     MedioCasoComponent,
+    AntesDespuesComponent,
     CasoDestacadoComponent
   ],
   imports: [
@@ -82,6 +84,7 @@ import { EcosystemGridComponent } from './components/ecosystem-grid/ecosystem-gr
     EcosystemGridComponent,
     CasaDiaComponent,
     MedioCasoComponent,
+    AntesDespuesComponent,
     CasoDestacadoComponent
   ]
 })

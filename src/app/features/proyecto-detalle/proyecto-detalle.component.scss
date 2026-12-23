@@ -7,7 +7,7 @@
 nav { color: $text-secondary; margin-bottom: $spacing-5; a { text-decoration: underline; text-underline-offset: 4px; } }
 h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 $spacing-4; text-align: left; text-wrap: balance; }
 .cabecera__intro { font-size: $text-xl; line-height: 1.5; color: $text-primary; margin: 0 0 $spacing-6; max-width: 32em; }
-.cabecera__medios { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-4; align-items: start; }
+.cabecera__medios { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-4; align-items: start; &.uno { grid-template-columns: minmax(0, 270px); justify-content: center; } }
 
 .cuerpo { display: grid; gap: $spacing-10; }
 .cuerpo__problema p { font-size: $text-xl; line-height: 1.55; margin: 0; }
@@ -22,24 +22,25 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -
   a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 }
 
-.otros {
-  list-style: none;
-  margin: $spacing-5 0 0;
-  padding: 0;
-  border-top: 1px solid #d5dce7;
-  li { display: grid; gap: $spacing-1; padding: $spacing-5 0; border-bottom: 1px solid #d5dce7; }
-  a { font: 700 1.2rem $font-primary; }
-  span { color: $text-secondary; }
+.otros { display: grid; gap: $spacing-10 $spacing-6; margin-top: $spacing-6; }
+
+.dibujo {
+  margin: 0;
+  img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: $radius-lg; }
+  figcaption { margin-top: $spacing-3; font-size: .95rem; color: $text-secondary; }
 }
+.con-lateral { display: grid; gap: $spacing-10; }
+.con-lateral app-medio-caso { max-width: 340px; }
 
 @media (min-width: $breakpoint-md) {
-  .otros li { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: $spacing-8; align-items: baseline; }
+  .otros { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: $breakpoint-lg) {
   .cabecera__rejilla { grid-template-columns: 1fr 1fr; align-items: center; }
-  .cabecera__rejilla.sin-medios { grid-template-columns: minmax(0, 820px); }
   .cabecera__medios { gap: $spacing-6; }
+  .con-lateral { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: $spacing-16; align-items: start; }
   .cuerpo { grid-template-columns: 1fr 1fr; column-gap: $spacing-16; }
+  .con-lateral .cuerpo { column-gap: $spacing-10; }
   .cuerpo__problema { grid-column: 1 / -1; max-width: 46em; }
   .saber { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: $spacing-8; }
 }

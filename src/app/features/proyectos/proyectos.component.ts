@@ -1,25 +1,35 @@
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { LUGARES, ProyectosService, USOS } from '../../core/services/proyectos.service';
-import { LugarCaso, Proyecto, UsoCaso } from '../../core/models/proyecto.model';
+import { LUGARES, PANELES, ProyectosService, SISTEMAS, USOS } from '../../core/services/proyectos.service';
+import { MedioCaso, Proyecto } from '../../core/models/proyecto.model';
 import { SeoService } from '../../core/services/seo.service';
+
+type Grupo = 'lugar' | 'uso' | 'sistema';
 
 @Component({
   selector: 'app-proyectos',
   templateUrl: './proyectos.component.html',
   styleUrls: ['./proyectos.component.scss']
 })
-export class ProyectosComponent implements OnInit, AfterViewInit, OnDestroy {
-  readonly lugares = LUGARES;
-  readonly usos = USOS;
-  casos: Proyecto[] = [];
-  destacados: Proyecto[] = [];
+export class ProyectosComponent implements OnInit, OnDestroy {
+  readonly grupos: { id: Grupo; nombre: string; opciones: { id: string; nombre: string }[] }[] = [
+    { id: 'lugar', nombre: 'Dónde', opciones: LUGARES },
+    { id: 'uso', nombre: 'Para qué', opciones: USOS },
+    { id: 'sistema', nombre: 'Con qué', opciones: SISTEMAS }
+  ];
+  readonly paneles = PANELES;
+  readonly tableta: MedioCaso = {
+    tipo: 'tableta', demo: true, src: 'assets/casos/casa3d-tableta.webp', ancho: 1600, alto: 1112,
+    alt: 'Panel en una tableta con la casa en 3D de noche: se tocan las luces, las persianas y el aire de cada estancia',
+    pie: 'La casa en 3D: tocas una estancia y mandas en ella.'
+  };
 
-  lugar: LugarCaso | null = null;
-  uso: UsoCaso | null = null;
-  abierto: string | null = null;
+  elegido: Record<Grupo, string | null> = { lugar: null, uso: null, sistema: null };
+  casos: Proyecto[] = [];
+  visibles: Proyecto[] = [];
+  knx?: Proyecto;
   private sub?: Subscription;
 
   readonly whatsapp = 'https://wa.me/34624074920?text=' +
@@ -29,52 +39,57 @@ export class ProyectosComponent implements OnInit, AfterViewInit, OnDestroy {
     private proyectosService: ProyectosService,
     private seo: SeoService,
     private ruta: ActivatedRoute,
-    private el: ElementRef<HTMLElement>,
+    private router: Router,
     @Inject(PLATFORM_ID) private plataforma: object
   ) { }
 
   ngOnInit(): void {
     this.casos = this.proyectosService.getProyectos();
-    this.destacados = this.casos.filter(c => c.ficha && c.medios?.length);
+    this.knx = this.proyectosService.getProyectoBySlug('chalet-con-knx');
+    this.filtrar();
     this.seo.updateSeo({
       title: 'Casos reales de domótica en Zaragoza | Civitec Domótica',
-      description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes: calefacción por habitaciones, alarma, control de accesos, cámaras y placas solares.',
-      keywords: 'casos domótica zaragoza, proyectos domótica zaragoza, domótica viviendas, domótica negocios zaragoza',
-      image: 'https://civitech.es/assets/casos/casa-dia.webp',
+      description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con KNX, Home Assistant, Yubii, Delta Dore y Hikvision. Con fotos y paneles.',
+      keywords: 'casos domótica zaragoza, proyectos domótica zaragoza, domótica viviendas, domótica negocios zaragoza, knx zaragoza',
+      image: 'https://civitech.es/assets/casos/knx-cuadro.webp',
       url: 'https://civitech.es/proyectos'
     });
-  }
-
-  ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.plataforma)) { return; }
-    // Desde una página de sector se llega a /proyectos#caso: se abre y se baja hasta él.
+    // Enlaces antiguos /proyectos#caso: ahora cada caso tiene su página.
     this.sub = this.ruta.fragment.subscribe(f => {
-      if (!f || !this.casos.some(c => c.slug === f)) { return; }
-      setTimeout(() => {
-        const caso = this.el.nativeElement.querySelector<HTMLDetailsElement>('#' + CSS.escape(f));
-        if (!caso) { return; }
-        this.quitarFiltros();
-        caso.open = true;
-        caso.scrollIntoView({ block: 'start' });
-      }, 200);
+      if (f && this.proyectosService.getProyectoBySlug(f)) { this.router.navigate(['/proyectos', f], { replaceUrl: true }); }
     });
   }
 
   ngOnDestroy(): void { this.sub?.unsubscribe(); }
 
-  visible(c: Proyecto): boolean {
-    return (!this.lugar || c.lugar === this.lugar) && (!this.uso || c.usos.includes(this.uso));
+  get filtrando(): boolean { return Object.values(this.elegido).some(Boolean); }
+
+  /** Una opción que dejaría la lista vacía se desactiva. */
+  hay(grupo: Grupo, id: string): boolean {
+    return this.casos.some(c => this.cumple(c, { ...this.elegido, [grupo]: id }));
   }
 
-  /** Un filtro que dejaría la lista vacía se desactiva. */
-  hay(l: LugarCaso | null, u: UsoCaso | null): boolean {
-    return this.casos.some(c => (!l || c.lugar === l) && (!u || c.usos.includes(u)));
+  elegir(grupo: Grupo, id: string): void {
+    this.elegido = { ...this.elegido, [grupo]: this.elegido[grupo] === id ? null : id };
+    this.filtrar();
   }
 
-  get total(): number { return this.casos.filter(c => this.visible(c)).length; }
+  quitarFiltros(): void {
+    this.elegido = { lugar: null, uso: null, sistema: null };
+    this.filtrar();
+  }
 
-  elegirLugar(id: LugarCaso): void { this.lugar = this.lugar === id ? null : id; }
-  elegirUso(id: UsoCaso): void { this.uso = this.uso === id ? null : id; }
-  enLlano(t: string[]): string { return this.proyectosService.enLlano(t); }
-  quitarFiltros(): void { this.lugar = null; this.uso = null; }
+  /** Sin filtros, el caso KNX no se repite: ya preside la página. */
+  private filtrar(): void {
+    this.visibles = this.casos.filter(c => this.filtrando ? this.cumple(c, this.elegido) : c !== this.knx);
+  }
+
+  porSlug(_: number, c: Proyecto): string { return c.slug; }
+
+  private cumple(c: Proyecto, e: Record<Grupo, string | null>): boolean {
+    return (!e.lugar || c.lugar === e.lugar)
+      && (!e.uso || (c.usos as string[]).includes(e.uso))
+      && (!e.sistema || (c.sistemas as string[]).includes(e.sistema));
+  }
 }

@@ -1,20 +1,31 @@
 <article *ngIf="proyecto as c">
   <header class="cabecera">
-    <div class="ancho cabecera__rejilla" [class.sin-medios]="!c.medios?.length">
+    <div class="ancho cabecera__rejilla">
       <div>
         <nav aria-label="Dónde estás"><a routerLink="/proyectos">Casos</a> / {{ c.sector }}</nav>
         <h1>{{ c.ficha!.titulo }}</h1>
         <p class="cabecera__intro">{{ c.resumen }}</p>
         <a class="boton" [href]="whatsapp" target="_blank" rel="noopener">Quiero algo parecido</a>
       </div>
-      <div class="cabecera__medios" *ngIf="c.medios?.length">
-        <app-medio-caso *ngFor="let m of c.medios" [medio]="m"></app-medio-caso>
-      </div>
+      <app-antes-despues *ngIf="c.comparador as par; else medios" [antes]="par.antes" [despues]="par.despues"
+        pie="Arrastra la foto: un cuadro en noviembre, con el cable esperando, y otro de la casa en diciembre, ya montado."></app-antes-despues>
+      <ng-template #medios>
+        <div class="cabecera__medios" *ngIf="c.medios?.length; else dibujo" [class.uno]="c.medios!.length === 1">
+          <app-medio-caso *ngFor="let m of c.medios" [medio]="m"></app-medio-caso>
+        </div>
+      </ng-template>
+      <ng-template #dibujo>
+        <figure class="dibujo" *ngIf="c.ilustracion as i">
+          <img [src]="i.src" [alt]="i.alt" width="400" height="400">
+          <figcaption>Ilustración. De este caso no publicamos fotos.</figcaption>
+        </figure>
+      </ng-template>
     </div>
   </header>
 
   <section class="bloque">
-    <div class="ancho cuerpo">
+    <div class="ancho" [class.con-lateral]="c.comparador">
+    <div class="cuerpo">
       <div class="cuerpo__problema">
         <h2>El problema</h2>
         <p>{{ c.problema }}</p>
@@ -28,6 +39,8 @@
         <h2>Qué cambia</h2>
         <ul><li *ngFor="let x of c.resultado">{{ x }}</li></ul>
       </div>
+    </div>
+    <ng-container *ngIf="c.comparador"><app-medio-caso *ngFor="let m of c.medios" [medio]="m"></app-medio-caso></ng-container>
     </div>
   </section>
 
@@ -44,13 +57,9 @@
   <section class="bloque">
     <div class="ancho">
       <h2>Otros casos</h2>
-      <ul class="otros">
-        <li *ngFor="let o of otros">
-          <a *ngIf="o.ficha; else ancla" [routerLink]="['/proyectos', o.slug]">{{ o.nombre }}</a>
-          <ng-template #ancla><a routerLink="/proyectos" [fragment]="o.slug">{{ o.nombre }}</a></ng-template>
-          <span>{{ o.resumen }}</span>
-        </li>
-      </ul>
+      <div class="otros">
+        <app-caso-destacado *ngFor="let o of otros" [proyecto]="o"></app-caso-destacado>
+      </div>
     </div>
   </section>
 

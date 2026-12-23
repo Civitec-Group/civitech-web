@@ -55,7 +55,7 @@ export class ProyectoDetalleComponent implements OnInit, OnDestroy {
 
   private seo(c: Proyecto): void {
     const url = `${WEB}/proyectos/${c.slug}`;
-    const imagen = `${WEB}/${c.medios?.[0]?.src || 'assets/casos/casa-dia.webp'}`;
+    const imagen = `${WEB}/${c.comparador?.despues.src || c.medios?.[0]?.src || 'assets/casos/casa-dia.webp'}`;
     this.seoService.updateSeo({ title: c.ficha!.seoTitle, description: c.ficha!.seoDescription, image: imagen, url });
     this.seoService.addStructuredData({
       '@context': 'https://schema.org',
