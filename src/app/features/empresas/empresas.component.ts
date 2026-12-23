@@ -77,11 +77,6 @@ export class EmpresasComponent implements OnInit {
     ngOnInit(): void {
         this.segmentos = this.segmentosService.getAll();
 
-        this.seo.updateSeo({
-            title: 'Domótica para Empresas en Zaragoza | Sin Obras | Civitec Domótica',
-            description: 'Domótica profesional para negocios en Zaragoza: lavanderías, hostelería, oficinas, apartamentos turísticos, gimnasios, clínicas y comercios. Control total desde el móvil. Presupuesto gratis en 24h.',
-            keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras con grabación local, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
-            url: 'https://civitech.es/empresas'
-        });
+        this.seo.aplicarRuta('/empresas');
     }
 }

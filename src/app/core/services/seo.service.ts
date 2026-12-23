@@ -1,18 +1,11 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable, Inject } from '@angular/core';
+import { DOCUMENT, Location } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { KNX_SEO } from '../data/knx.data';
+import { SeoConfig, SEO_RUTAS, RUTA_CON_DATOS, rutaLimpia } from '../data/seo-rutas.data';
 
-export interface SeoConfig {
-    title: string;
-    description: string;
-    keywords?: string;
-    image?: string;
-    url?: string;
-}
+export type { SeoConfig } from '../data/seo-rutas.data';
 
 @Injectable({
     providedIn: 'root'
@@ -20,141 +13,34 @@ export interface SeoConfig {
 export class SeoService {
     private baseUrl = 'https://civitech.es';
     private defaultImage = `${this.baseUrl}/assets/images/logo_civitec_domotica.png`;
-    private isBrowser: boolean;
 
     constructor(
         private titleService: Title,
         private metaService: Meta,
         private router: Router,
-        @Inject(DOCUMENT) private document: Document,
-        @Inject(PLATFORM_ID) platformId: Object
+        private location: Location,
+        @Inject(DOCUMENT) private document: Document
     ) {
-        this.isBrowser = isPlatformBrowser(platformId);
-        // Ejecutar SEO sincrónicamente al construir — necesario para SSR/prerender
-        // (NavigationEnd no se dispara en prerender, solo en browser)
-        this.updateSeoForCurrentRoute();
-        // En browser, también escuchar cambios de ruta
-        if (this.isBrowser) {
-            this.setupRouteListener();
-        }
-    }
-
-    private setupRouteListener(): void {
+        // Fallo del 23-dic-2026: este servicio se construye con AppComponent, cuando el router
+        // todavía dice «/», y solo escuchaba los cambios de ruta en el navegador. En el prerender,
+        // toda ruta cuyo componente no llamara a updateSeo (las tres legales) salía con el título
+        // y el canonical de la portada, y /instaladores con su título pero canonical de portada.
+        // Ahora la ruta inicial se lee de Location (en el servidor ya trae la ruta pedida) y
+        // NavigationEnd se escucha también en el servidor.
+        this.aplicarRuta(this.location.path() || this.router.url);
         this.router.events
             .pipe(filter(event => event instanceof NavigationEnd))
-            .subscribe(() => {
-                this.updateSeoForCurrentRoute();
-            });
+            .subscribe(event => this.aplicarRuta((event as NavigationEnd).urlAfterRedirects));
     }
 
-    private updateSeoForCurrentRoute(): void {
-        const currentUrl = this.router.url;
-        const config = this.getSeoConfigForRoute(currentUrl);
-        this.updateSeo(config);
-    }
-
-    private getSeoConfigForRoute(url: string): SeoConfig {
-        const configs: { [key: string]: SeoConfig } = {
-            '/': {
-                title: 'Civitec Domótica Zaragoza · Instalación sin obras',
-                description: 'Instaladores de domótica en Zaragoza. Instalación sin obras, sistemas abiertos, control centralizado. Presupuesto gratis en 24h.',
-                keywords: 'domotica zaragoza, empresa domotica zaragoza, instalador domotica zaragoza, casa inteligente zaragoza, civitech',
-                url: this.baseUrl,
-                image: `${this.baseUrl}/assets/images/home.jpg`
-            },
-            '/acerca-de-nosotros': {
-                title: 'Sobre Civitec Domótica Zaragoza · Nuestro equipo',
-                description: 'Conoce a Civitec Domótica: equipo de instaladores en Zaragoza, sistemas abiertos e instalación sin obras.',
-                keywords: 'sobre civitech domotica, equipo civitec zaragoza, empresa domotica zaragoza, civitech quienes somos',
-                url: `${this.baseUrl}/acerca-de-nosotros`,
-                image: `${this.baseUrl}/assets/images/home.jpg`
-            },
-            '/domotica-informacion': {
-                title: 'Qué es la domótica y qué ahorra · Civitec Zaragoza',
-                description: 'Cómo la domótica transforma tu hogar en Zaragoza: ahorro energético, seguridad y confort. Instaladores sin obras. Pide presupuesto.',
-                keywords: 'domotica zaragoza, instalaciones domotica zaragoza, smart home zaragoza, automatizacion vivienda zaragoza',
-                url: `${this.baseUrl}/domotica-informacion`,
-                image: `${this.baseUrl}/assets/images/smart_home_control.png`
-            },
-            '/proyectos': {
-                title: 'Casos de éxito domótica Zaragoza · Civitec',
-                description: 'Proyectos reales de domótica en Zaragoza: pisos, chalets, locales y oficinas con Home Assistant y Shelly. Casos de éxito.',
-                keywords: 'proyectos domótica zaragoza, instalaciones domótica zaragoza, casos domótica, domótica zaragoza',
-                url: `${this.baseUrl}/proyectos`,
-                image: `${this.baseUrl}/assets/casos/casa-dia.webp`
-            },
-            '/contactanos': {
-                title: 'Contacto · Presupuesto domótica Zaragoza 24h',
-                description: 'Solicita tu presupuesto gratuito de domótica en Zaragoza en 24h. Llama al 624 074 920 o escríbenos. Instalación sin obras.',
-                keywords: 'presupuesto domótica zaragoza, contacto civitech, instalación domótica precio, consulta gratis',
-                url: `${this.baseUrl}/contactanos`,
-                image: `${this.baseUrl}/assets/images/contacto.jpg`
-            },
-            '/instaladores': {
-                title: 'Programa Partners para instaladores · Civitec',
-                description: 'Red de partners de Civitec Domótica: ofrece domótica en tus reformas sin complicaciones. Aumenta tu ticket medio.',
-                keywords: 'partners domótica, instaladores domótica zaragoza, colaboración reformas zaragoza, civitech partners',
-                url: `${this.baseUrl}/instaladores`,
-                image: `${this.baseUrl}/assets/images/partnership_collaboration.png`
-            },
-            '/empresas': {
-                title: 'Domótica para empresas en Zaragoza · Civitec',
-                description: 'Domótica para negocios en Zaragoza: lavanderías, trasteros, gimnasios, oficinas, clínicas. Control desde el móvil. Presupuesto gratis en 24h.',
-                keywords: 'domótica empresas zaragoza, automatización negocios zaragoza, control acceso empresas, cámaras con grabación local, ahorro energético negocios, domótica hostelería, domótica lavanderías, domótica oficinas, domótica zaragoza b2b, civitech empresas',
-                url: `${this.baseUrl}/empresas`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/empresas/lavanderias': {
-                title: 'Domótica para Lavanderías Autoservicio en Zaragoza | Civitec Domótica',
-                description: 'Abre, cierra y vigila tu lavandería autoservicio desde el móvil: cámaras con aviso, luces y persianas por horario y consumo de cada máquina. En Zaragoza.',
-                keywords: 'domotica lavanderias zaragoza, lavanderia autoservicio zaragoza, control lavanderia, automatizacion lavanderia autoservicio, civitech empresas',
-                url: `${this.baseUrl}/empresas/lavanderias`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/empresas/gimnasios': {
-                title: 'Domótica para gimnasios · Civitec Zaragoza',
-                description: 'Domótica para gimnasios en Zaragoza: control de aforo, iluminación por zonas, climatización eficiente. Presupuesto gratis.',
-                keywords: 'domotica gimnasios zaragoza, control gimnasio, automatizacion gimnasio, civitech empresas',
-                url: `${this.baseUrl}/empresas/gimnasios`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/empresas/clinicas': {
-                title: 'Domótica para clínicas · Civitec Zaragoza',
-                description: 'Domótica para clínicas en Zaragoza: control de accesos, climatización por consulta, cámaras con grabación local.',
-                keywords: 'domotica clinicas zaragoza, control clinica, automatizacion clinica dental, civitech empresas',
-                url: `${this.baseUrl}/empresas/clinicas`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/empresas/comercio': {
-                title: 'Domótica para comercios · Civitec Zaragoza',
-                description: 'Domótica para comercios en Zaragoza: control iluminación, escaparate programado, alarma sin central externa.',
-                keywords: 'domotica comercios zaragoza, tienda inteligente, automatizacion comercio, civitech empresas',
-                url: `${this.baseUrl}/empresas/comercio`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/empresas/trasteros': {
-                title: 'Control de Acceso para Trasteros en Zaragoza | Civitec Domótica',
-                description: 'Control de acceso para trasteros en Zaragoza: PIN por inquilino que das y quitas en remoto, registro de entradas y cámaras con aviso. Mantenimiento incluido.',
-                keywords: 'control de acceso trasteros, trasteros zaragoza, acceso con pin trasteros, videovigilancia trasteros, civitech empresas',
-                url: `${this.baseUrl}/empresas/trasteros`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            },
-            '/knx-zaragoza': KNX_SEO,
-            '/empresas/hoteles': {
-                title: 'Domótica para hoteles · Civitec Zaragoza',
-                description: 'Domótica para hoteles y apartamentos en Zaragoza: check-in remoto, climatización por habitación, ahorro energético.',
-                keywords: 'domotica hoteles zaragoza, apartamentos turisticos automatizacion, hotel inteligente, civitech empresas',
-                url: `${this.baseUrl}/empresas/hoteles`,
-                image: `${this.baseUrl}/assets/images/usecase-business.png`
-            }
-        };
-
-        return configs[url] || {
-            title: 'Civitec Domótica Zaragoza · Casas inteligentes',
-            description: 'Empresa de domótica en Zaragoza. Instalación sin obras, sistemas abiertos, control centralizado. Presupuesto gratis en 24h.',
-            keywords: 'domotica zaragoza, instalaciones domotica zaragoza, automatizacion, smart home, civitech',
-            url: `${this.baseUrl}${url}`
-        };
+    /**
+     * Pone título, descripción, robots y canonical de una ruta fija (SEO_RUTAS). Las rutas con
+     * datos las resuelve su componente; una ruta desconocida es un 404 y no se indexa.
+     */
+    aplicarRuta(url: string): void {
+        const ruta = rutaLimpia(url);
+        if (RUTA_CON_DATOS.test(ruta)) { return; }
+        this.updateSeo(SEO_RUTAS[ruta] || SEO_RUTAS['/404']);
     }
 
     updateSeo(config: SeoConfig): void {
@@ -165,7 +51,7 @@ export class SeoService {
         this.metaService.updateTag({ name: 'description', content: config.description });
         this.metaService.updateTag({ name: 'keywords', content: config.keywords || '' });
         this.metaService.updateTag({ name: 'author', content: 'Civitec Domótica' });
-        this.metaService.updateTag({ name: 'robots', content: 'index, follow' });
+        this.metaService.updateTag({ name: 'robots', content: config.robots || 'index, follow' });
 
         // Open Graph (Facebook, LinkedIn)
         this.metaService.updateTag({ property: 'og:type', content: 'website' });

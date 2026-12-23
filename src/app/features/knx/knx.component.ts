@@ -19,7 +19,7 @@ export class KnxComponent implements OnInit, OnDestroy {
     constructor(private seo: SeoService) { }
 
     ngOnInit(): void {
-        this.seo.updateSeo(KNX_SEO);
+        this.seo.aplicarRuta('/knx-zaragoza');
 
         this.seo.addStructuredData({
             '@context': 'https://schema.org',

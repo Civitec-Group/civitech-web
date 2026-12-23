@@ -4,6 +4,8 @@ export interface UseCase {
     titulo: string;
     subtitulo: string;
     seoTitle?: string;     // Título SEO específico (keywords de volumen) sin cambiar el display
+    /** Meta description completa. Si falta, se usa `descripcion`. */
+    metaDescription?: string;
     seoKeywords?: string;  // Keywords SEO específicas de búsqueda real
     descripcion: string;
     descripcionDetallada: string;
