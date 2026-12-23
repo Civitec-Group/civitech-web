@@ -39,6 +39,8 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -
 }
 @media (min-width: $breakpoint-lg) {
   .cabecera__rejilla { grid-template-columns: 1fr 1fr; align-items: center; }
+  // Con una escena y más pantallas debajo, la columna de imágenes es muy alta: el título se queda arriba.
+  .cabecera__rejilla:has(.cabecera__medios.amplio:not(.uno)) { align-items: start; }
   .cabecera__medios { gap: $spacing-6; }
   .con-lateral { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: $spacing-16; align-items: start; }
   .cuerpo { grid-template-columns: 1fr 1fr; column-gap: $spacing-16; }

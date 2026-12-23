@@ -19,8 +19,8 @@ export class ProyectosComponent implements OnInit, OnDestroy {
     { id: 'uso', nombre: 'Para qué', opciones: USOS },
     { id: 'sistema', nombre: 'Con qué', opciones: SISTEMAS }
   ];
-  /** Lavandería y energía ya salen en sus tarjetas. */
-  readonly paneles = PANELES.filter(p => !/energia|lavanderia/.test(p.src));
+  /** Lavandería, energía y cámaras ya salen en sus tarjetas (la de cámaras, en el taller). */
+  readonly paneles = PANELES.filter(p => !/energia|lavanderia|camaras/.test(p.src));
   readonly tableta: MedioCaso = {
     tipo: 'tableta', demo: true, src: 'assets/casos/casa3d-tableta.webp', ancho: 1600, alto: 1112,
     alt: 'Panel en una tableta con la casa en 3D de noche: se tocan las luces, las persianas y el aire de cada estancia',

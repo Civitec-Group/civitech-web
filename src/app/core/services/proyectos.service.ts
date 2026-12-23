@@ -149,6 +149,12 @@ export class ProyectosService {
                 'Si buscas una alarma con central y acuda, te diremos que eso no es lo nuestro.'
             ],
             medios: [
+                {
+                    tipo: 'escena', src: 'assets/casos/alarma-3d.webp', video: 'assets/casos/alarma-3d.mp4',
+                    alt: 'Recreación en 3D de un recibidor de noche con un móvil delante: la luz pasa de azul a ámbar cuando se abre la puerta y a rojo cuando salta la alarma, y el móvil enseña cada estado',
+                    pie: 'Recreación en 3D, no es la casa de ningún cliente. Lo que se ve en el móvil sí es nuestro panel: protegida, entrada detectada y ha saltado.',
+                    ancho: 960, alto: 720
+                },
                 { tipo: 'pared', src: 'assets/casos/alarma-protegida.webp', video: 'assets/casos/alarma-panel.mp4', alt: 'Panel de alarma en la pantalla: protegida, entrada detectada y ha saltado', pie: 'Nuestro panel, con los tres momentos: protegida, entrada detectada y ha saltado.', ancho: 702, alto: 798 },
                 { tipo: 'pared', src: 'assets/casos/alarma-ha-saltado.webp', alt: 'Panel de alarma en rojo con el botón de desarmar y parar', pie: 'Cuando salta, dice por dónde y deja un solo botón grande.', ancho: 702, alto: 798 }
             ],
@@ -228,7 +234,7 @@ export class ProyectosService {
             sector: 'Taller industrial',
             usos: ['accesos', 'seguridad'],
             sistemas: ['ha'],
-            ilustracion: { src: 'assets/casos/taller-ilustracion.svg', alt: 'Dibujo de un taller de noche con cámara, lector de tarjeta y un reloj que marca las 21:00' },
+            medios: [{ ...PANELES[0], pie: 'Nuestro panel de demostración de una casa, con datos simulados: no es el del taller. La imagen de cámara es una vista de nuestra casa en 3D.' }],
             tecnologias: ['Reolink', 'Frigate', 'Home Assistant'],
             problema: 'Hacía falta saber quién entra al taller y cuándo, y que la alarma no dependiera de que el último se acordara de ponerla.',
             instalado: [
