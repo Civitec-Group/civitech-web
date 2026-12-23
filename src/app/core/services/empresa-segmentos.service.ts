@@ -278,9 +278,15 @@ export class EmpresaSegmentosService {
                     fuentes: [AEPD_GARAJE]
                 },
                 {
+                    titulo: 'Abrir la puerta del garaje con el móvil',
+                    parrafos: [
+                        'También lo hacemos. Se añade un módulo al motor que ya tiene la puerta, los mandos de los vecinos siguen funcionando y la comunidad decide qué móviles pueden abrir. Antes de daros precio miramos el motor.'
+                    ]
+                },
+                {
                     titulo: 'Lo que no hacemos',
                     parrafos: [
-                        'No ofrecemos alarma conectada a central ni servicio de vigilantes. Abrir la puerta del garaje con el móvil depende del motor que tenga la puerta: no lo prometemos sin verla.'
+                        'No ofrecemos alarma conectada a central ni servicio de vigilantes.'
                     ]
                 }
             ],
@@ -301,7 +307,7 @@ export class EmpresaSegmentosService {
             relacionados: [
                 { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
-                { texto: 'Cámaras y alarma para tu casa', ruta: '/domotica/seguridad-inteligente' }
+                { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }
             ],
             waTexto: 'las cámaras para una comunidad o un garaje',
             ofertaSchema: 'Presupuesto gratuito y cerrado para llevar a la junta.'

@@ -1,5 +1,5 @@
 import { MedioCaso } from '../models/proyecto.model';
-import { ALARMA_3D, GARAJE_3D, PANELES, PANEL_CALEFACCION, PERSIANAS_3D } from '../services/proyectos.service';
+import { ALARMA_3D, GARAJE_3D, GARAJE_MOVIL_3D, PANELES, PANEL_CALEFACCION, PERSIANAS_3D } from '../services/proyectos.service';
 
 /** Imagen nuestra de cada página. La que no está aquí no tiene ninguna honesta que enseñar: no rellenar con fotos de catálogo. */
 const demo = (m: MedioCaso, de: string): MedioCaso => ({ ...m, pie: `Nuestro panel de demostración ${de}, con datos simulados.` });
@@ -21,6 +21,7 @@ export const MEDIO_POR_EMPRESA: { [slug: string]: MedioCaso } = {
 
 export const MEDIO_POR_USECASE: { [slug: string]: MedioCaso } = {
     'persianas-automaticas': PERSIANAS_3D,
+    'abrir-garaje-movil': GARAJE_MOVIL_3D,
     'yubii-home': PERSIANAS_3D,
     'climatizacion-inteligente': PANEL_CALEFACCION,
     'seguridad-inteligente': ALARMA_3D,

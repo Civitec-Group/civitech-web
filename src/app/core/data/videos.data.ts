@@ -134,7 +134,7 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
     },
     alarma: {
         id: 'XqYQIy9b-CA',
-        titulo: 'Alarma sin suscripción que te avisa al móvil | Domótica en Zaragoza',
+        titulo: 'Alarma sin permanencia que te avisa al móvil | Domótica en Zaragoza',
         descripcion: 'La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.',
         duracionISO: 'PT29S',
         duracionSeg: 29,

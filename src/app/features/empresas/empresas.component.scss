@@ -2,7 +2,7 @@
 
 // ===== HERO =====
 .empresas-hero {
-    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 60%, #1e0a0a 100%);
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 60%, #0d1a3a 100%);
     position: relative;
     overflow: hidden;
     padding-top: $spacing-32;
@@ -52,7 +52,7 @@
         margin-bottom: $spacing-6;
 
         .highlight {
-            color: $p-500;
+            color: #6ea0ff;
         }
     }
 
@@ -607,7 +607,7 @@ a.segmento-card {
         margin-bottom: $spacing-4;
 
         .highlight {
-            color: $p-500;
+            color: #6ea0ff;
         }
     }
 

@@ -242,19 +242,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://civitech.es/domotica/riego-inteligente/</loc>
+    <loc>https://civitech.es/domotica/abrir-garaje-movil/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://civitech.es/domotica/gestion-red-wifi/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://civitech.es/domotica/cuidado-mayores/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

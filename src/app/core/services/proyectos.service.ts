@@ -48,6 +48,7 @@ export const GARAJE_3D: MedioCaso = {
     pie: 'Recreación en 3D, no son las cámaras del garaje del cliente: las de verdad no se enseñan. Una cámara en grande y las otras siete debajo.',
     ancho: 1280, alto: 800
 };
+export const GARAJE_MOVIL_3D: MedioCaso = { tipo: 'escena', src: 'assets/casos/garaje-movil-3d.webp', video: 'assets/casos/garaje-movil-3d.mp4', alt: 'Recreación en 3D: un coche espera en la rampa, se toca el botón Abrir en el móvil, la puerta del garaje sube y el coche entra', pie: 'Recreación en 3D. Tocas el móvil, la puerta sube y el coche entra.', ancho: 960, alto: 720 };
 export const PERSIANAS_3D: MedioCaso = { tipo: 'escena', src: 'assets/casos/persianas-3d.webp', video: 'assets/casos/persianas-3d.mp4', alt: 'Recreación en 3D de un salón: las persianas suben, entra el sol, y bajo la tarima se ve el tubo del suelo radiante calentando por zonas', pie: 'Recreación en 3D, no es la casa del cliente. Las persianas suben y bajan, y bajo la tarima se ve el tubo del suelo radiante, que calienta zona a zona.', ancho: 960, alto: 720 };
 export const PANEL_CALEFACCION: MedioCaso = { tipo: 'movil', src: 'assets/casos/calefaccion-panel.webp', video: 'assets/casos/calefaccion-panel.mp4', alt: 'Panel en el móvil con la temperatura del salón y los radiadores que piden calor', pie: 'El panel real, en el móvil: el salón pide calor y sus dos radiadores abren.', ancho: 780, alto: 1688 };
 

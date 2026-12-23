@@ -203,7 +203,7 @@ export class UseCasesService {
                 { texto: '¿Es para un negocio? Cámaras y alarma para locales', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
                 { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' },
-                { texto: 'Casa de una persona mayor', ruta: '/domotica/cuidado-mayores' }
+                { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }
             ],
             waTexto: 'una alarma o cámaras para mi casa'
         },
@@ -571,7 +571,6 @@ export class UseCasesService {
             ],
             relacionados: [
                 { texto: 'Alarma y cámaras para casa', ruta: '/domotica/seguridad-inteligente' },
-                { texto: 'Casa de una persona mayor', ruta: '/domotica/cuidado-mayores' },
                 { texto: 'Apartamentos turísticos', ruta: '/empresas/apartamentos' }
             ],
             waTexto: 'un aviso de fugas de agua'
@@ -669,80 +668,59 @@ export class UseCasesService {
         },
         {
             id: '9',
-            slug: 'riego-inteligente',
-            titulo: 'Riego desde el móvil',
-            h1: 'Riego desde el móvil: cómo lo planteamos',
-            subtitulo: 'Todavía no tenemos un riego instalado que enseñarte. Te contamos qué miraríamos en el tuyo.',
-            seoTitle: 'Riego automático desde el móvil: cómo lo planteamos | Civitec Domótica',
-            metaDescription: 'Todavía no tenemos una instalación de riego que enseñar, y lo decimos. Qué miramos en tu programador y en tus electroválvulas antes de decirte si se puede.',
-            seoKeywords: 'riego automático desde el móvil, riego inteligente, domotizar riego jardín, programador de riego wifi, riego automático zaragoza',
-            descripcion: 'Aún no tenemos un riego instalado que enseñar. Qué miraríamos en el tuyo.',
-            descripcionDetallada: 'Preferimos decirlo antes de que nos llames: no tenemos todavía un riego instalado por nosotros que podamos enseñarte. Si quieres que el riego esté en el mismo sistema que el resto de la casa, esto es lo que miramos primero.',
-            imagen: '/assets/images/usecase-garden.png',
-            icono: 'fa-faucet-drip',
-            categoria: 'Jardín',
+            slug: 'abrir-garaje-movil',
+            titulo: 'Abrir el garaje con el móvil',
+            h1: 'Abrir la puerta del garaje con el móvil',
+            subtitulo: 'Aprovechamos el motor que ya tienes. Tu mando sigue funcionando.',
+            seoTitle: 'Abrir el garaje con el móvil en Zaragoza | Civitec Domótica',
+            metaDescription: 'Abre la puerta del garaje con el móvil sin cambiar el motor. El mando de siempre sigue funcionando. Mándanos una foto del motor y te decimos si se puede.',
+            seoKeywords: 'abrir garaje con el móvil, abrir puerta garaje con el móvil, abrir garaje desde el móvil, abrir puerta garaje wifi, abrir garaje comunitario con el móvil, mando garaje en el móvil',
+            descripcion: 'La puerta motorizada que ya tienes, también desde el móvil. El mando sigue funcionando.',
+            descripcionDetallada: 'Si tu puerta de garaje ya tiene motor, le añadimos un módulo que hace lo mismo que el pulsador de la pared. Tocas el móvil, la puerta se mueve, y el mando de siempre sigue sirviendo. No hay que cambiar la puerta ni el motor si el motor admite un pulsador.',
+            imagen: '/assets/casos/garaje-movil-3d.webp',
+            icono: 'fa-warehouse',
+            categoria: 'Accesos',
+            beneficios: [
+                { texto: 'Abres desde el móvil, estés donde estés', icono: 'fa-mobile-screen' },
+                { texto: 'El mando que ya tienes sigue funcionando', icono: 'fa-key' },
+                { texto: 'Ves si la puerta se ha quedado abierta', icono: 'fa-eye' },
+                { texto: 'Puede ir en la misma aplicación que tu alarma y tus luces', icono: 'fa-layer-group' }
+            ],
             apartados: [
                 {
-                    titulo: 'Qué miramos',
+                    titulo: 'Cómo se hace',
                     parrafos: [
-                        'El programador que tienes, las electroválvulas y si hay corriente y cobertura donde está el programador. Con una foto de cada cosa te decimos si se puede y cómo.'
+                        'Muchos motores tienen una entrada para un pulsador. Conectamos ahí un módulo pequeño que da la misma orden que ese pulsador, y el móvil habla con el módulo. Con un sensor en la puerta, además, ves si está abierta o cerrada.',
+                        'Las fotocélulas y las demás protecciones de la puerta no se tocan.'
                     ]
                 },
                 {
-                    titulo: 'Con las cartas boca arriba',
+                    titulo: 'Qué necesitamos ver',
                     parrafos: [
-                        'Si te encaja que el tuyo sea el primero, te lo presupuestamos sabiendo los dos que lo es.'
+                        'Una foto del motor, otra de su placa de conexiones y saber si llega el wifi hasta allí. Con eso te decimos si se puede y cuánto cuesta. Si no llega, te decimos cómo llevarlo.'
+                    ]
+                },
+                {
+                    titulo: 'Si el garaje es de la comunidad',
+                    parrafos: [
+                        'El motor es de todos, así que el módulo no se puede poner por cuenta de un solo vecino: lo tiene que autorizar la comunidad. Si os interesa, os preparamos el presupuesto para la junta.'
                     ]
                 }
             ],
             faqs: [
-                { pregunta: '¿Se puede regar desde el móvil?', respuesta: 'Depende del programador y de las electroválvulas que tengas. Mándanos una foto y te decimos si se puede y cómo.' },
-                { pregunta: '¿Tenéis algún riego instalado?', respuesta: 'Todavía no. Por eso no enseñamos ningún caso en esta página.' }
+                { pregunta: '¿Hay que cambiar el motor de la puerta?', respuesta: 'No, si admite un pulsador. Mándanos una foto del motor y de su placa y te lo decimos.' },
+                { pregunta: '¿Sigue funcionando el mando?', respuesta: 'Sí. El móvil se añade, no sustituye a nada.' },
+                { pregunta: '¿Funciona si se va internet?', respuesta: 'El mando, sí. Desde fuera de casa el móvil necesita internet para dar la orden.' },
+                { pregunta: '¿Y si mi puerta es manual?', respuesta: 'Primero hay que ponerle motor, y eso lo hace una empresa de puertas. Después le añadimos el móvil.' },
+                { pregunta: '¿Puedo dejar que abra otra persona?', respuesta: 'Sí. Se da acceso a los móviles que tú digas y se quita cuando quieras.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del motor y de si hay wifi en el garaje. Te damos un presupuesto cerrado después de ver las fotos.' }
             ],
             relacionados: [
-                { texto: 'Qué se puede automatizar en una casa', ruta: '/domotica-informacion' },
-                { texto: 'Casos reales', ruta: '/proyectos' }
+                { texto: 'Alarma y cámaras para casa', ruta: '/domotica/seguridad-inteligente' },
+                { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
+                { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' }
             ],
-            waTexto: 'el riego del jardín'
-        },
-        {
-            id: '12',
-            slug: 'cuidado-mayores',
-            titulo: 'Casa de una persona mayor',
-            h1: 'Avisos en casa de una persona mayor: qué se puede montar',
-            subtitulo: 'Avisos al móvil de la familia, sin cámaras si no las queréis. No es teleasistencia.',
-            seoTitle: 'Domótica para personas mayores: avisos a la familia | Civitec Domótica',
-            metaDescription: 'Avisos al móvil de la familia si hay una fuga de agua o se abre una puerta. No es teleasistencia ni un servicio de emergencias, y aún no tenemos caso que enseñar.',
-            seoKeywords: 'domótica personas mayores, sensores para personas mayores que viven solas, avisos familiares casa mayores, domótica asistencial, casa segura para mayores',
-            descripcion: 'Avisos al móvil de la familia. No es teleasistencia, y lo decimos claro.',
-            descripcionDetallada: 'Con las mismas piezas que usamos en otras casas se pueden montar avisos para la familia de una persona mayor que vive sola: una fuga de agua, una puerta que se abre a deshoras. Te contamos qué es y qué no es.',
-            imagen: '/assets/images/usecase-seniors.png',
-            icono: 'fa-heart-pulse',
-            categoria: 'Seguridad',
-            apartados: [
-                {
-                    titulo: 'Con qué se monta',
-                    parrafos: [
-                        'Con sensores de puerta y de movimiento, aviso de fuga de agua y avisos al móvil de quien vosotros digáis. No hacen falta cámaras si no las queréis.'
-                    ]
-                },
-                {
-                    titulo: 'Lo que no es',
-                    parrafos: [
-                        'No es teleasistencia ni un servicio de emergencias: nadie atiende los avisos por vosotros. Y todavía no tenemos una casa montada con este fin que podamos enseñar.'
-                    ]
-                }
-            ],
-            faqs: [
-                { pregunta: '¿Es un botón de emergencia?', respuesta: 'No. No sustituye a la teleasistencia ni a un servicio de emergencias.' },
-                { pregunta: '¿Hacen falta cámaras?', respuesta: 'No. Se puede montar solo con sensores.' },
-                { pregunta: '¿Quién recibe los avisos?', respuesta: 'Los móviles de la familia que vosotros digáis.' }
-            ],
-            relacionados: [
-                { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' },
-                { texto: 'Alarma y cámaras para casa', ruta: '/domotica/seguridad-inteligente' }
-            ],
-            waTexto: 'avisos en casa de una persona mayor'
+            waTexto: 'abrir el garaje con el móvil'
         }
     ];
 

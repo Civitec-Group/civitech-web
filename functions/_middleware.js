@@ -34,6 +34,9 @@ const VIEJAS = {
   '/acerca-de-nosotros': '/',
   // 23-dic-2026 (SEO): la página de negocios dentro de /domotica competía con /empresas.
   '/domotica/negocios-locales-inteligentes': '/empresas/',
+  // 23-dic-2026 (Xim): no tenemos ninguna instalación de esto, se quitan las páginas.
+  '/domotica/riego-inteligente': '/domotica-informacion/',
+  '/domotica/cuidado-mayores': '/domotica-informacion/',
 };
 
 function destinoViejo(ruta) {
