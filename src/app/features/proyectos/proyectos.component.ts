@@ -66,9 +66,15 @@ export class ProyectosComponent implements OnInit, AfterViewInit, OnDestroy {
     return (!this.lugar || c.lugar === this.lugar) && (!this.uso || c.usos.includes(this.uso));
   }
 
+  /** Un filtro que dejaría la lista vacía se desactiva. */
+  hay(l: LugarCaso | null, u: UsoCaso | null): boolean {
+    return this.casos.some(c => (!l || c.lugar === l) && (!u || c.usos.includes(u)));
+  }
+
   get total(): number { return this.casos.filter(c => this.visible(c)).length; }
 
   elegirLugar(id: LugarCaso): void { this.lugar = this.lugar === id ? null : id; }
   elegirUso(id: UsoCaso): void { this.uso = this.uso === id ? null : id; }
+  enLlano(t: string[]): string { return this.proyectosService.enLlano(t); }
   quitarFiltros(): void { this.lugar = null; this.uso = null; }
 }

@@ -19,11 +19,11 @@
     <div class="filtros">
       <div class="filtro" role="group" aria-label="Dónde">
         <span class="filtro__nombre" aria-hidden="true">Dónde</span>
-        <button type="button" *ngFor="let l of lugares" [attr.aria-pressed]="lugar === l.id" (click)="elegirLugar(l.id)">{{ l.nombre }}</button>
+        <button type="button" *ngFor="let l of lugares" [disabled]="!hay(l.id, uso)" [attr.aria-pressed]="lugar === l.id" (click)="elegirLugar(l.id)">{{ l.nombre }}</button>
       </div>
       <div class="filtro" role="group" aria-label="Qué resuelve">
         <span class="filtro__nombre" aria-hidden="true">Para qué</span>
-        <button type="button" *ngFor="let u of usos" [attr.aria-pressed]="uso === u.id" (click)="elegirUso(u.id)">{{ u.nombre }}</button>
+        <button type="button" *ngFor="let u of usos" [disabled]="!hay(lugar, u.id)" [attr.aria-pressed]="uso === u.id" (click)="elegirUso(u.id)">{{ u.nombre }}</button>
       </div>
     </div>
     <p class="cuenta" aria-live="polite">
@@ -52,7 +52,7 @@
             <ul><li *ngFor="let x of c.resultado">{{ x }}</li></ul>
           </div>
           <ng-container *ngIf="!c.ficha"><p class="pie" *ngFor="let s of c.saber">{{ s }}</p></ng-container>
-          <p class="pie">Funciona con {{ c.tecnologias.join(', ') }}.
+          <p class="pie">Funciona con {{ enLlano(c.tecnologias) }}.
             <a *ngIf="c.ficha" [routerLink]="['/proyectos', c.slug]">Ver el caso completo</a>
             <a *ngIf="!c.ficha && c.enlace" [routerLink]="c.enlace.ruta">{{ c.enlace.texto }}</a>
           </p>

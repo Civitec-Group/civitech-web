@@ -1,6 +1,6 @@
 @import '../../../../styles/variables';
 
-$noche: #01020e; // el mismo fondo que lleva el vídeo: si se cambia uno, se cambia el otro
+$noche: #000; // el vídeo se ve negro puro en el navegador (medido): otro fondo deja ver su rectángulo
 $azul-claro: #6ea0ff;
 
 :host { display: block; --avance: 0; }
@@ -8,7 +8,7 @@ $azul-claro: #6ea0ff;
 .casa { background: $noche; color: #fff; overflow: hidden; }
 
 .casa__marco {
-  max-width: 1320px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: $spacing-10 $spacing-5;
   display: grid;
@@ -113,22 +113,22 @@ button:focus-visible { outline: 2px solid $azul-claro; outline-offset: 4px; }
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto auto 1fr;
     column-gap: $spacing-8;
-    padding: $spacing-12 $spacing-8;
+    padding: $spacing-12 $spacing-5;
     align-items: start;
   }
   .casa__texto { grid-column: 1; grid-row: 1; padding-top: $spacing-4; }
   .casa__escena {
     grid-column: 2;
     grid-row: 1 / 4;
-    margin: 0 (-$spacing-8) 0 0;
+    margin: 0 (-$spacing-16) 0 0;
     video {
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%), linear-gradient(to bottom, #000 88%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 10%), linear-gradient(to bottom, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 94%, transparent 100%), linear-gradient(to bottom, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 94%, transparent 100%), linear-gradient(to bottom, #000 88%, transparent 100%);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
     }
   }
-  .casa__pausa { right: $spacing-8; }
+  .casa__pausa { right: $spacing-16; }
   .casa__momentos { grid-column: 1; grid-row: 2; margin-top: $spacing-8; column-gap: $spacing-6; }
   .casa__nota { grid-column: 1; grid-row: 3; }
 }

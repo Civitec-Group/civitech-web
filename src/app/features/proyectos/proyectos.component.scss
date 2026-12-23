@@ -15,7 +15,8 @@
   color: $text-primary;
   font: 500 .98rem $font-secondary;
   cursor: pointer;
-  &:hover { border-color: $p-500; }
+  &:hover:enabled { border-color: $p-500; }
+  &:disabled { background: transparent; border-style: dashed; color: #5f6b7d; cursor: not-allowed; }
   &[aria-pressed='true'] { background: $p-500; border-color: $p-500; color: #fff; }
 }
 button:focus-visible, summary:focus-visible { outline: 3px solid $p-500; outline-offset: 2px; }

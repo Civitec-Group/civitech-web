@@ -2,10 +2,10 @@
   <div class="menu-principal-redes">
     <div class="siguenos d-flex ">
       <p class="redes align-items-center justify-content-start">
-        <a href="https://www.facebook.com/profile.php?id=61567649371468" target="_blank"><span class="color-gris"><i class="fa-brands fa-facebook-f"></i></span></a>
-        <a href="https://www.instagram.com/civitech.es?igsh=MTVxNjQwcjkwODNsaw==" target="_blank"><span class="color-gris"><i class="fa-brands fa-instagram"></i></span></a>
+        <a href="https://www.facebook.com/profile.php?id=61567649371468" target="_blank" rel="noopener" aria-label="Civitec Domótica en Facebook"><span class="color-gris"><i class="fa-brands fa-facebook-f"></i></span></a>
+        <a href="https://www.instagram.com/civitech.es?igsh=MTVxNjQwcjkwODNsaw==" target="_blank" rel="noopener" aria-label="Civitec Domótica en Instagram"><span class="color-gris"><i class="fa-brands fa-instagram"></i></span></a>
         <a href=""><span class="color-gris"><i class="fa-brands fa-linkedin-in" target="_blank"></i></span></a>
-        <a href="https://www.tiktok.com/@civitech.es?_t=ZG-8t9VrCIYaPo&_r=1" target="_blank"><span class="color-gris"><i class="fa-brands fa-tiktok"></i></span></a>
+        <a href="https://www.tiktok.com/@civitech.es?_t=ZG-8t9VrCIYaPo&_r=1" target="_blank" rel="noopener" aria-label="Civitec Domótica en TikTok"><span class="color-gris"><i class="fa-brands fa-tiktok"></i></span></a>
       </p>
     </div>
   </div>
@@ -33,14 +33,14 @@
   <div class="menu-principal-redes">
     <div class="siguenos d-flex ">
       <p class="redes align-items-center justify-content-start">
-        <a href="https://www.facebook.com/profile.php?id=61567649371468" target="_blank"><span class="color-gris"><i
+        <a href="https://www.facebook.com/profile.php?id=61567649371468" target="_blank" rel="noopener" aria-label="Civitec Domótica en Facebook"><span class="color-gris"><i
               class="fa-brands fa-facebook-f"></i></span></a>
-        <a href="https://www.instagram.com/civitec.domotica" target="_blank"><span
+        <a href="https://www.instagram.com/civitec.domotica" target="_blank" rel="noopener" aria-label="Civitec Domótica en Instagram"><span
             class="color-gris"><i class="fa-brands fa-instagram"></i></span></a>
-        <a href="https://www.linkedin.com/company/civitech-es" target="_blank"><span class="color-gris"><i class="fa-brands fa-linkedin-in"></i></span></a>
-        <a href="https://www.tiktok.com/@civitech.es?_t=ZG-8t9VrCIYaPo&_r=1" target="_blank"><span class="color-gris"><i
+        <a href="https://www.linkedin.com/company/civitech-es" target="_blank" rel="noopener" aria-label="Civitec Domótica en LinkedIn"><span class="color-gris"><i class="fa-brands fa-linkedin-in"></i></span></a>
+        <a href="https://www.tiktok.com/@civitech.es?_t=ZG-8t9VrCIYaPo&_r=1" target="_blank" rel="noopener" aria-label="Civitec Domótica en TikTok"><span class="color-gris"><i
               class="fa-brands fa-tiktok"></i></span></a>
-        <a href="https://www.youtube.com/@civitec-domotica" target="_blank"><span class="color-gris"><i
+        <a href="https://www.youtube.com/@civitec-domotica" target="_blank" rel="noopener" aria-label="Civitec Domótica en YouTube"><span class="color-gris"><i
               class="fa-brands fa-youtube"></i></span></a>
       </p>
     </div>
@@ -55,14 +55,14 @@
     </div>
 
     <!-- Botón de menú hamburguesa (visible en XS, SM) -->
-    <button class="hamburger" (click)="toggleMenu()">
+    <button type="button" class="hamburger" aria-label="Abrir el menú" [attr.aria-expanded]="isMenuOpen" (click)="toggleMenu()">
       <i class="fas fa-bars"></i>
     </button>
 
     <!-- Menú de navegación -->
     <nav [ngClass]="{ 'active': isMenuOpen }">
       <!-- Botón de cerrar dentro del menú en móviles (solo se muestra en SM y XS) -->
-      <button class="close-btn" (click)="closeMenu()">
+      <button type="button" class="close-btn" aria-label="Cerrar el menú" (click)="closeMenu()">
         <i class="fas fa-times"></i>
       </button>
       <!-- <li><a [routerLink]="['/contactanos']" routerLinkActive="active-link" (click)="closeMenu()" class="text-decoration-none text-shadow">Domótica</a></li>

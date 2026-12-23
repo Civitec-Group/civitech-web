@@ -77,7 +77,7 @@ export class Nl2brPipe implements PipeTransform {
           (keydown.enter)="sendMessage($event)"
           placeholder="Escribe tu consulta..."
           rows="1"></textarea>
-        <button class="send-btn" [disabled]="!userInput.trim() || isTyping" (click)="sendMessage()">
+        <button type="button" class="send-btn" aria-label="Enviar mensaje" [disabled]="!userInput.trim() || isTyping" (click)="sendMessage()">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
         </button>
       </div>

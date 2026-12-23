@@ -62,9 +62,9 @@ export class ProyectosService {
         {
             slug: 'alarma-en-el-movil',
             nombre: 'Nuestro panel de alarma',
-            resumen: 'La alarma de casa en una pantalla que se entiende de un vistazo: protegida, alguien entra o ha saltado.',
+            resumen: 'Azul si la casa está protegida, amarillo si alguien entra y rojo si ha saltado. Y el aviso, en tu móvil.',
             lugar: 'vivienda',
-            sector: 'Vivienda',
+            sector: 'Nuestro panel',
             usos: ['seguridad'],
             tecnologias: ['Home Assistant'],
             problema: 'En muchas casas ya hay sensores de puerta, detectores de movimiento o una sirena, pero cada uno va por su lado y ninguno hace de alarma. Y el panel que viene de serie cuesta entenderlo.',
@@ -232,6 +232,11 @@ export class ProyectosService {
     ];
 
     getProyectos(): Proyecto[] { return this.proyectos; }
+
+    /** «Netatmo, Matter y Home Assistant» */
+    enLlano(t: string[]): string {
+        return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' y ' + t[t.length - 1];
+    }
 
     getFichas(): Proyecto[] { return this.proyectos.filter(p => p.ficha); }
 

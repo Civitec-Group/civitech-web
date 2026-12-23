@@ -47,6 +47,8 @@ export class ProyectoDetalleComponent implements OnInit, OnDestroy {
     this.seoService.removeStructuredData('schema-proyecto');
   }
 
+  enLlano(t: string[]): string { return this.proyectosService.enLlano(t); }
+
   private parecido(a: Proyecto, b: Proyecto): number {
     return a.usos.filter(u => b.usos.includes(u)).length + (a.lugar === b.lugar ? 0.5 : 0);
   }

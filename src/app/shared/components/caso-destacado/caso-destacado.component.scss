@@ -19,11 +19,11 @@
 // Alto fijo para que las dos fichas queden a la par; las pantallas asoman por abajo.
 .caso__medios {
   height: clamp(280px, 34vw, 420px);
-  padding: $spacing-8 $spacing-5 0;
+  padding: $spacing-8 $spacing-5;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 230px));
   justify-content: center;
-  align-items: start;
+  align-items: safe center;
   gap: $spacing-5;
   overflow: hidden;
 }
