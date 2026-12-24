@@ -16,16 +16,16 @@ export class EmpresasComponent implements OnInit {
     packs = [
         {
             icon: 'fa-video',
-            nombre: 'Cámaras y alarma',
+            nombre: 'Cámaras de seguridad y sensores',
             descripcion: 'Un sistema propio que graba en tu local y te avisa a ti, sin contrato de permanencia.',
             incluye: [
                 'Cámaras con grabador dentro del negocio',
-                'Sensores de puerta y de movimiento',
+                'Sensores de puerta, movimiento, agua y temperatura',
                 'Aviso al móvil, con foto si hay cámara en la zona',
                 'No está conectada a una central receptora'
             ],
             ruta: '/empresas/alarmas-camaras',
-            enlace: 'Ver cámaras y alarma'
+            enlace: 'Ver cámaras y sensores'
         },
         {
             icon: 'fa-key',

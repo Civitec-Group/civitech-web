@@ -200,7 +200,8 @@ export class UseCasesService {
             ],
             caso: { titulo: 'Una alarma que se entiende de un vistazo', slug: 'alarma-en-el-movil' },
             relacionados: [
-                { texto: '¿Es para un negocio? Cámaras y alarma para locales', ruta: '/empresas/alarmas-camaras' },
+                { texto: '¿Es para un negocio? Cámaras de seguridad y CCTV para locales', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Alarmas para negocios y tiendas', ruta: '/empresas/comercio' },
                 { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
                 { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' },
                 { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }

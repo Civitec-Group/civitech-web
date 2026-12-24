@@ -152,7 +152,7 @@ export class EmpresaSegmentosService {
             ],
             caso: { titulo: 'Una lavandería sin personal que se maneja a distancia', ancla: 'lavanderia-autoservicio' },
             relacionados: [
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
                 { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' }
             ],
@@ -223,7 +223,7 @@ export class EmpresaSegmentosService {
             relacionados: [
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
                 { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' }
             ],
             waTexto: 'el control de acceso para trasteros',
             ofertaSchema: 'Presupuesto gratuito después de ver el centro.'
@@ -305,7 +305,7 @@ export class EmpresaSegmentosService {
             ],
             caso: { titulo: 'Las cámaras de un garaje, a nombre de la comunidad', ancla: 'garaje-comunitario' },
             relacionados: [
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
                 { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }
             ],
@@ -314,12 +314,12 @@ export class EmpresaSegmentosService {
         },
         {
             slug: 'alarmas-camaras',
-            nombre: 'Cámaras y alarma',
-            seoTitle: 'Cámaras y alarma para tu negocio en Zaragoza, sin permanencia',
+            nombre: 'Cámaras y sensores',
+            seoTitle: 'Cámaras de seguridad y videovigilancia para negocios en Zaragoza',
             icon: 'fa-video',
             colorClass: 'rojo',
-            heroSubtitulo: 'Instalamos las cámaras, los sensores y el grabador en tu local. Si pasa algo, te llega el aviso al móvil. El equipo es tuyo.',
-            introParrafo: 'Hay dos formas de proteger un local: una alarma que avisa a una central, con su contrato, o un sistema propio que te avisa a ti. Nosotros instalamos lo segundo, y te decimos cuándo te conviene lo primero.',
+            heroSubtitulo: 'Instalamos las cámaras, el grabador y los sensores en tu local. Lo ves desde el móvil y, si pasa algo, te llega el aviso. El equipo es tuyo, sin permanencia.',
+            introParrafo: 'Las cámaras te enseñan lo que ha pasado. Los sensores te avisan mientras pasa. Instalamos las dos cosas en un sistema que es tuyo, y si lo que necesitas es una alarma con central, te lo decimos.',
             painPoints: [
                 { icon: 'fa-file-contract', titulo: 'Quiero cambiar de alarma y me queda permanencia', desc: 'El equipo no es tuyo y el contrato te ata. Cambiar de proveedor significa empezar de cero.' },
                 { icon: 'fa-moon', titulo: 'Cierro y no sé qué pasa en el local', desc: 'Hasta que vuelves por la mañana no sabes si ha entrado alguien.' },
@@ -329,6 +329,7 @@ export class EmpresaSegmentosService {
             dispositivos: [
                 { icon: 'fa-video', nombre: 'Cámaras con grabador en tu local', desc: 'Las imágenes se guardan en un grabador dentro del negocio. Las ves desde el móvil.' },
                 { icon: 'fa-door-open', nombre: 'Sensores de puerta y de movimiento', desc: 'Detectan una apertura o un movimiento con la alarma armada.' },
+                { icon: 'fa-droplet', nombre: 'Sensores de agua y de temperatura', desc: 'Te avisan de una fuga en el suelo o si una sala pasa de la temperatura que tú marques.' },
                 { icon: 'fa-bell', nombre: 'Aviso al móvil', desc: 'Te llega a ti y a quien tú digas, con foto si hay una cámara en esa zona.' },
                 { icon: 'fa-bullhorn', nombre: 'Sirena y luces', desc: 'Al saltar la alarma suena la sirena y se encienden las luces.' },
                 { icon: 'fa-mobile-screen', nombre: 'Una app para todo', desc: 'Armas, desarmas y miras las cámaras desde el mismo sitio.' }
@@ -340,7 +341,7 @@ export class EmpresaSegmentosService {
                 { paso: 4, titulo: 'Te quedas con las claves y el manual', desc: 'El sistema es tuyo desde el primer día.' }
             ],
             beneficios: [
-                { numero: 'Sin permanencia', label: 'No firmas un contrato que te ate' },
+                { numero: 'Libre', label: 'Sin permanencia que te ate' },
                 { numero: 'En tu local', label: 'Ahí se graba' },
                 { numero: 'A tu móvil', label: 'Ahí llega el aviso' },
                 { numero: 'Tuyo', label: 'El equipo' }
@@ -358,6 +359,21 @@ export class EmpresaSegmentosService {
             },
             apartados: [
                 {
+                    titulo: 'Dónde poner las cámaras en un local',
+                    parrafos: [
+                        'Lo primero es la entrada, a una altura que permita ver las caras. Después, la caja o el mostrador, y la puerta de atrás o el almacén si los hay.',
+                        'Más cámaras no siempre es mejor. Con el plano o unas fotos te decimos cuántas hacen falta y qué se verá en cada una.'
+                    ]
+                },
+                {
+                    titulo: 'Qué sensores puede llevar un negocio',
+                    parrafos: [
+                        'De puerta y persiana: avisan si se abren fuera de horario. De movimiento: avisan si hay alguien dentro con el local cerrado.',
+                        'De agua: van en el suelo del baño, del almacén o junto a las máquinas. De temperatura: avisan si una sala se sale de lo que tú marques.',
+                        'Todos avisan en la misma app donde ves las cámaras. Puedes empezar por dos o tres y añadir más adelante.'
+                    ]
+                },
+                {
                     titulo: 'Cámaras en un negocio: lo que pide la ley',
                     parrafos: [
                         CAMARAS_NEGOCIO,
@@ -367,9 +383,9 @@ export class EmpresaSegmentosService {
                 }
             ],
             seo: {
-                title: 'Cámaras y alarma para negocios en Zaragoza | Civitec Domótica',
-                description: 'Cámaras que graban en tu local y alarma que te avisa al móvil. Sin permanencia y el equipo es tuyo. Instalación en Zaragoza. Presupuesto gratis.',
-                keywords: 'alarmas para negocios zaragoza, cámaras de seguridad para negocios, cctv zaragoza, instalación cámaras de seguridad zaragoza, alarma sin permanencia negocio, videovigilancia local comercial'
+                title: 'Cámaras de seguridad para negocios en Zaragoza | Civitec Domótica',
+                description: 'Instalación de cámaras de videovigilancia (CCTV) y sensores para tiendas, naves y locales en Zaragoza. Graban en tu local y te avisan al móvil. Sin permanencia.',
+                keywords: 'cctv zaragoza, cámaras de videovigilancia en zaragoza, instalación cámaras de seguridad zaragoza, cámaras de seguridad para negocios, sensores para negocios, videovigilancia local comercial'
             },
             faqs: [
                 { pregunta: '¿Tiene permanencia?', respuesta: 'No. El equipo es tuyo desde que se instala. El mantenimiento es aparte y opcional.' },
@@ -377,16 +393,19 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿Puedo poner cámaras en mi negocio?', respuesta: CAMARAS_NEGOCIO },
                 { pregunta: '¿Las cámaras graban el sonido?', respuesta: 'Por norma, no. La ley solo admite grabar sonido cuando hay un riesgo relevante para la seguridad y de forma proporcionada.' },
                 { pregunta: '¿Podéis aprovechar las cámaras o los sensores que ya tengo?', respuesta: 'A veces. Mándanos fotos de los equipos y de sus etiquetas y te decimos cuáles sirven.' },
-                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local y del número de cámaras y sensores. El presupuesto es gratuito y cerrado.' }
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local y del número de cámaras y sensores. Como referencia, la persiana, las cámaras con grabador y todo junto en una app van de 2.000 a 3.000 € con IVA. El presupuesto de tu local es gratuito y por escrito.' },
+                { pregunta: '¿Qué es un sistema de CCTV?', respuesta: 'Son las siglas en inglés de circuito cerrado de televisión: cámaras que graban en un equipo propio y que solo ve quien tú autorices. Es lo que instalamos.' }
             ],
             relacionados: [
-                { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' },
+                { texto: 'Alarmas para negocios, tiendas y comercios', ruta: '/empresas/comercio' },
+                { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
+                { texto: 'Cuánto cuesta', ruta: '/precios-domotica' },
                 { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },
                 { texto: 'Trasteros', ruta: '/empresas/trasteros' },
                 { texto: 'Comunidades y garajes', ruta: '/empresas/comunidades' },
                 { texto: '¿Es para tu casa? Cámaras y alarma en la vivienda', ruta: '/domotica/seguridad-inteligente' }
             ],
-            waTexto: 'cámaras y alarma para mi negocio'
+            waTexto: 'cámaras y sensores para mi negocio'
         },
         {
             slug: 'control-acceso',
@@ -464,7 +483,7 @@ export class EmpresaSegmentosService {
         {
             slug: 'comercio',
             nombre: 'Tiendas y locales',
-            seoTitle: 'Alarmas para tiendas y comercios en Zaragoza',
+            seoTitle: 'Alarmas para negocios, tiendas y comercios en Zaragoza',
             icon: 'fa-store',
             colorClass: 'rojo',
             heroSubtitulo: 'Si alguien entra con la tienda cerrada, suena la sirena y te llega la foto al móvil. El equipo es tuyo, sin permanencia. Y en la misma app, la persiana y las luces.',
@@ -479,6 +498,7 @@ export class EmpresaSegmentosService {
                 { icon: 'fa-shop-lock', nombre: 'Persiana por horario y desde el móvil', desc: 'Si la persiana ya tiene motor, se le añade el control. Sube y baja a su hora, o cuando tú lo mandes.' },
                 { icon: 'fa-lightbulb', nombre: 'Luces, escaparate y rótulo', desc: 'Se encienden y se apagan por horario.' },
                 { icon: 'fa-video', nombre: 'Cámaras que graban en tu local', desc: 'Con un grabador dentro de la tienda. Las ves desde el móvil.' },
+                { icon: 'fa-door-open', nombre: 'Sensores de puerta y de movimiento', desc: 'Con la alarma puesta, detectan si se abre una puerta o si alguien se mueve dentro.' },
                 { icon: 'fa-bell', nombre: 'Aviso fuera de horario', desc: 'Si alguien entra con el local cerrado, te llega el aviso con foto y suena la sirena.' }
             ],
             comoFunciona: [
@@ -494,9 +514,9 @@ export class EmpresaSegmentosService {
                 { numero: 'Por horario', label: 'Luces, rótulo y persiana' }
             ],
             seo: {
-                title: 'Alarmas para tiendas y comercios en Zaragoza | Civitec Domótica',
-                description: 'Alarma para tu tienda que te avisa al móvil con foto, cámaras que graban en tu local y persiana por horario. Sin permanencia y el equipo es tuyo.',
-                keywords: 'alarmas tiendas zaragoza, alarmas comercios zaragoza, alarma para tienda, cámaras para tienda, persiana local comercial con móvil, automatizar local comercial, domótica comercio'
+                title: 'Alarmas para negocios y tiendas en Zaragoza | Civitec Domótica',
+                description: 'Alarma para tu comercio o negocio que te avisa al móvil con foto, cámaras que graban en tu local y persiana por horario. Sin permanencia y el equipo es tuyo.',
+                keywords: 'alarmas para negocios zaragoza, alarmas tiendas zaragoza, alarmas comercios zaragoza, alarma para tienda, cámaras para tienda, persiana local comercial con móvil, automatizar local comercial, domótica comercio'
             },
             faqs: [
                 { pregunta: '¿Puedo subir y bajar la persiana del local con el móvil?', respuesta: 'Sí, si la persiana ya tiene motor. Se le añade el control y queda por horario y en el móvil.' },
@@ -520,6 +540,13 @@ export class EmpresaSegmentosService {
             },
             apartados: [
                 {
+                    titulo: 'Qué lleva la alarma de un negocio',
+                    parrafos: [
+                        'Un sensor en cada puerta por la que se pueda entrar, uno de movimiento en la zona de venta o en el almacén, una sirena y al menos una cámara que mire a la entrada. Con eso, el aviso te llega con foto y sabes si es alguien o un susto.',
+                        'Se pone y se quita desde el móvil o por horario. Cada empleado puede tener su propio acceso.'
+                    ]
+                },
+                {
                     titulo: 'Cámaras en una tienda: lo que pide la ley',
                     parrafos: [CAMARAS_NEGOCIO],
                     fuentes: [BOE_LOPD]
@@ -527,7 +554,7 @@ export class EmpresaSegmentosService {
             ],
             relacionados: [
                 { texto: 'Cuánto cuesta', ruta: '/precios-domotica' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
                 { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },
                 { texto: 'Persianas automáticas en casa', ruta: '/domotica/persianas-automaticas' }
@@ -580,7 +607,7 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿Hay que cerrar para instalarlo?', respuesta: 'Lo organizamos según tu horario y tu día de descanso.' }
             ],
             relacionados: [
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Tiendas y locales comerciales', ruta: '/empresas/comercio' },
                 { texto: 'Hoteles y hostales', ruta: '/empresas/hoteles' }
             ],
@@ -695,7 +722,7 @@ export class EmpresaSegmentosService {
             relacionados: [
                 { texto: 'Apartamentos turísticos', ruta: '/empresas/apartamentos' },
                 { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' }
             ],
             waTexto: 'la domótica para un hotel o un hostal',
             ofertaSchema: 'Presupuesto gratuito cuando hemos visto el hotel.'
@@ -763,7 +790,7 @@ export class EmpresaSegmentosService {
             relacionados: [
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
                 { texto: 'Trasteros', ruta: '/empresas/trasteros' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' }
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' }
             ],
             caso: { titulo: 'Trasteros de alquiler sin repartir llaves', ancla: 'trasteros-con-codigo' },
             waTexto: 'el control de acceso para un gimnasio'
@@ -823,7 +850,7 @@ export class EmpresaSegmentosService {
             ],
             relacionados: [
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Naves, talleres y oficinas', ruta: '/empresas/oficinas' }
             ],
             waTexto: 'la domótica para una clínica'
@@ -884,7 +911,7 @@ export class EmpresaSegmentosService {
             caso: { titulo: 'Accesos, cámaras y alarma en un taller industrial', ancla: 'taller-ia-carga-zaragoza' },
             relacionados: [
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
-                { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
+                { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Instalación KNX para edificios', ruta: '/knx-zaragoza' }
             ],
             waTexto: 'la domótica para una nave, un taller o una oficina'
