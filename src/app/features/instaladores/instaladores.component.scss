@@ -129,7 +129,7 @@ $color-success-dark: #059669;
 
             .brand-name {
                 font-family: $font-primary;
-                font-size: 3rem;
+                font-size: 1.25rem;
                 font-weight: $font-extrabold;
                 color: $color-dark;
                 margin: 0;
@@ -1210,3 +1210,4 @@ $color-success-dark: #059669;
         }
     }
 }
+.hero-otro { margin: 20px 0 0; a { color: #0068F8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } }

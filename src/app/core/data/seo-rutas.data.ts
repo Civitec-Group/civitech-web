@@ -44,6 +44,20 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
         url: `${BASE}/civitec-home`,
         image: `${BASE}/assets/casos/civitec-home-compartir.jpg`
     },
+    '/precios-domotica': {
+        title: 'Cuánto cuesta domotizar una casa: precios | Civitec Domótica',
+        description: 'Presupuestos reales de domótica, con IVA: de 190 € por la calefacción en el móvil a 3.926 € por un piso entero. Y el precio de cada cosa por separado.',
+        keywords: 'cuánto cuesta domotizar una casa, precio domótica, presupuesto domótica vivienda, precio persianas domótica, coste casa inteligente',
+        url: `${BASE}/precios-domotica`,
+        image: `${BASE}/assets/casos/civitec-home-compartir.jpg`
+    },
+    '/arquitectos-interioristas': {
+        title: 'Domótica para arquitectos e interioristas | Civitec Domótica',
+        description: 'Partner de domótica para estudios de arquitectura e interiorismo: qué prever en el proyecto, KNX u otro sistema, programación y entrega probada. Zaragoza.',
+        keywords: 'partner domótico para arquitectos, domótica para arquitectos, domótica para interioristas, knx arquitectos zaragoza, domótica en proyecto de vivienda',
+        url: `${BASE}/arquitectos-interioristas`,
+        image: `${BASE}/assets/casos/civitec-home-compartir.jpg`
+    },
     '/proyectos': {
         title: 'Casos reales: viviendas, lavanderías, trasteros y garajes | Civitec Domótica',
         description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con Civitec Home, KNX, Yubii Home, Delta Dore y Hikvision. Con fotos y paneles.',
@@ -59,9 +73,9 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
         image: `${BASE}/assets/images/contacto.jpg`
     },
     '/instaladores': {
-        title: 'Partner de domótica para instaladores, reformistas y arquitectos | Civitec Domótica',
+        title: 'Partner de domótica para instaladores | Civitec Domótica',
         description: 'Tú haces la obra o la instalación eléctrica y nosotros la domótica: propuesta, material, programación y puesta en marcha. Programa de partners de Civitec Domótica en Zaragoza.',
-        keywords: 'partner domótica, partner domótico para arquitectos, domótica para instaladores, domótica para reformistas, colaborador domótica zaragoza',
+        keywords: 'partner domótica, domótica para instaladores, domótica para reformistas, colaborador domótica zaragoza',
         url: `${BASE}/instaladores`,
         image: `${BASE}/assets/images/partnership_collaboration.png`
     },

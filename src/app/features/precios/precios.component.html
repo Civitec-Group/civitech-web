@@ -1,0 +1,94 @@
+<!-- Fuente de cada cifra: src/app/core/data/precios.data.ts -->
+<article class="knx pr">
+    <section class="knx-hero">
+        <div class="container knx-wrap">
+            <h1>Cuánto cuesta domotizar una casa</h1>
+            <p class="knx-lead">Desde 190 € por llevar la calefacción de un piso al móvil hasta 3.926 € por un piso
+                entero. Son presupuestos nuestros de {{ fecha }}, con el IVA incluido.</p>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Pregunta por tu casa
+                </a>
+                <a class="knx-link-claro" routerLink="/contactanos">o pide presupuesto</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap">
+            <h2>Cuatro presupuestos reales</h2>
+            <p class="knx-intro">De menos a más, con lo que incluía cada uno.</p>
+            <ul class="pr-lista">
+                <li *ngFor="let p of presupuestos">
+                    <p class="pr-precio">{{ p.precio }} €<span>{{ p.estado }}</span></p>
+                    <div>
+                        <h3>{{ p.titulo }}</h3>
+                        <p>{{ p.incluye }}</p>
+                        <p class="pr-nota" *ngIf="p.nota">{{ p.nota }}</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="knx-nota">IVA incluido y redondeado al euro. «Aceptado» es que el cliente dijo que sí;
+                «presupuestado», que se lo ofrecimos a ese precio.</p>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <h2>Cuánto cuesta cada cosa</h2>
+            <p class="knx-intro">Partidas sueltas de esos meses, con IVA, para que hagas tu cuenta.</p>
+            <dl class="pr-partidas">
+                <div *ngFor="let p of partidas">
+                    <dt>{{ p.que }}</dt>
+                    <dd class="pr-partidas__precio">{{ p.precio }}</dd>
+                    <dd>{{ p.detalle }}</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap">
+            <h2>Qué hace que suba o baje</h2>
+            <div class="pr-dos">
+                <div>
+                    <h3>Baja si…</h3>
+                    <ul>
+                        <li>Tus persianas ya tienen motor.</li>
+                        <li>Ya tienes válvulas, sensores o cámaras que sirven.</li>
+                        <li>Empiezas por una cosa y dejas el resto para después.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Sube si…</h3>
+                    <ul>
+                        <li>Hay que llevar cable nuevo o poner motores.</li>
+                        <li>Quieres muchos puntos de luz o luces regulables.</li>
+                        <li>Hay que juntar aparatos de muchas marcas.</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="knx-link" routerLink="/proyectos">Mira casos reales <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>Preguntas sobre el precio</h2>
+            <div class="knx-faq">
+                <details *ngFor="let f of faqs"><summary>{{ f.pregunta }}</summary><p>{{ f.respuesta }}</p></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-cta">
+        <div class="container knx-wrap">
+            <h2>¿Y la tuya?</h2>
+            <p>Mándanos unas fotos y dinos qué quieres controlar. Te contestamos con un presupuesto por partidas.</p>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Manda las fotos por WhatsApp</a>
+                <a class="knx-link-claro" href="tel:+34624074920">o llámanos al 624 074 920</a>
+            </div>
+        </div>
+    </section>
+</article>

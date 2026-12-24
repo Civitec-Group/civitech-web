@@ -1,0 +1,86 @@
+<!-- Fuentes: src/app/core/data/arquitectos.data.ts -->
+<article class="knx ar">
+    <section class="knx-hero">
+        <div class="container knx-wrap ar-hero">
+            <div>
+                <h1>Tu partner de domótica para arquitectura e interiorismo</h1>
+                <p class="knx-lead">Tú diseñas la casa. Nosotros te decimos qué hay que prever, lo instalamos o lo
+                    programamos con tu electricista, y lo dejamos funcionando.</p>
+                <div class="knx-acciones">
+                    <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Cuéntanos el proyecto
+                    </a>
+                    <a class="knx-link-claro" routerLink="/contactanos">o escríbenos</a>
+                </div>
+            </div>
+            <app-medio-caso class="ar-hero__foto" [medio]="pantalla"></app-medio-caso>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap">
+            <h2>Lo que hay que decidir, y cuándo</h2>
+            <p class="knx-intro">La domótica da problemas cuando llega tarde a la obra. Por eso conviene hablarlo pronto.</p>
+            <ol class="knx-pasos">
+                <li><h3>En el anteproyecto: qué sistema</h3><p>KNX, Civitec Home, Delta Dore o Yubii Home, según la obra y el presupuesto del cliente.</p></li>
+                <li><h3>En el proyecto: qué hay que dejar previsto</h3><p>El cable del bus, los puntos de red, el sitio en el cuadro y las cajas de las pantallas.</p></li>
+                <li><h3>En la obra: un mapa de cada circuito</h3><p>Una sola hoja con cada salida y lo que controla, compartida con el electricista. Lo que falta por decidir va con nuestra propuesta.</p></li>
+                <li><h3>En la entrega: probado y explicado</h3><p>Luces, persianas, clima y pantallas, comprobados estancia por estancia, y tu cliente sabiendo usarlo.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap ar-caso">
+            <img src="assets/casos/knx-cuadro.webp" width="800" height="825" loading="lazy"
+                alt="Cuadro con los aparatos KNX de Gira montados, cableados y encendidos">
+            <div>
+                <h2>Un chalet entero con KNX</h2>
+                <p>Diez persianas, la iluminación, el clima y el portero en un solo sistema, con una pantalla Gira por
+                    planta y cuatro escenas. El cuadro lo montó el electricista de la obra; la programación y la puesta
+                    en marcha son nuestras.</p>
+                <a class="knx-link" routerLink="/proyectos/chalet-con-knx">Ver el caso completo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <div class="ar-partner">
+                    <img src="/assets/images/knx-partner-logo.jpg" width="140" height="87" alt="KNX Partner" loading="lazy">
+                    <p>{{ partner }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap ar-pared">
+            <div>
+                <h2>En la pared, lo que tú elijas</h2>
+                <p>Una escena mueve varias cosas a la vez: «Buenas noches» apaga las luces y baja las persianas con un toque.</p>
+                <p>Nos dices la serie de mecanismos y el acabado, y comprobamos si es compatible antes de pedir nada. Si la
+                    casa ya está hecha, los módulos van detrás del interruptor y no se ven.</p>
+            </div>
+            <figure>
+                <img src="assets/partners/gira-salon.webp" width="1100" height="734" loading="lazy"
+                    alt="Salón de noche con luz cálida y una pantalla Gira en la pared">
+                <figcaption>Imagen: Gira. Es del fabricante, no de una obra nuestra.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>Preguntas de estudios</h2>
+            <div class="knx-faq">
+                <details *ngFor="let f of faqs"><summary>{{ f.pregunta }}</summary><p>{{ f.respuesta }}</p></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-cta">
+        <div class="container knx-wrap">
+            <h2>¿Tienes un proyecto sobre la mesa?</h2>
+            <p>Mándanos los planos. Te decimos qué sistema encaja y qué hay que dejar previsto.</p>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+                <a class="knx-link-claro" href="tel:+34624074920">o llámanos al 624 074 920</a>
+            </div>
+        </div>
+    </section>
+</article>

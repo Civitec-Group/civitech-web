@@ -14,6 +14,7 @@ export const MEDIO_POR_EMPRESA: { [slug: string]: MedioCaso } = {
     'lavanderias': demo(PANELES[2], 'para lavanderías'),
     'comunidades': GARAJE_3D,
     'alarmas-camaras': ALARMA_3D,
+    'comercio': { ...ALARMA_3D, pie: 'Recreación en 3D de una entrada. Lo que se ve en el móvil sí es nuestro panel: protegida, entrada detectada y ha saltado.' },
     'control-acceso': demo(PANELES[0], 'de una casa'),
     'apartamentos': demo(PANELES[3], 'para pisos turísticos'),
     'oficinas': demo(PANELES[5], 'para oficinas')

@@ -12,3 +12,5 @@
   p { margin: 12px 0 0; font-weight: 600; }
 }
 @media (min-width: 768px) { .knx-gira__fotos { grid-template-columns: minmax(0, 1.499fr) minmax(0, 1.480fr) minmax(0, 1.319fr); } }
+
+.knx-instaladores + .knx-instaladores { margin-top: 16px; }

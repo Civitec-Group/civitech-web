@@ -1,0 +1,27 @@
+@import '../knx/knx-base';
+
+.ar-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: center; }
+.ar-hero__foto { --pie: rgba(255, 255, 255, .72); }
+
+.ar-caso {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center;
+  > img { width: 100%; height: auto; border-radius: 12px; }
+  p { color: $text-secondary; }
+}
+.ar-partner {
+  display: flex; align-items: center; gap: 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid $knx-borde;
+  img { width: 120px; height: auto; background: #fff; }
+  p { margin: 0; font-size: .95rem; }
+}
+.ar-pared {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center;
+  p { color: $text-secondary; }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 10px; font-size: .88rem; color: $text-muted; }
+}
+
+@media (max-width: 860px) {
+  .ar-hero, .ar-caso, .ar-pared { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .ar-hero__foto { max-width: 260px; margin: 0 auto; }
+}

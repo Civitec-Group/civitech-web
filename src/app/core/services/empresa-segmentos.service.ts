@@ -464,10 +464,10 @@ export class EmpresaSegmentosService {
         {
             slug: 'comercio',
             nombre: 'Tiendas y locales',
-            seoTitle: 'Domótica para tiendas y locales comerciales en Zaragoza',
+            seoTitle: 'Alarmas para tiendas y comercios en Zaragoza',
             icon: 'fa-store',
             colorClass: 'rojo',
-            heroSubtitulo: 'Persiana, luces, cámaras y alarma en una sola app. Cierras y te vas tranquilo.',
+            heroSubtitulo: 'Si alguien entra con la tienda cerrada, suena la sirena y te llega la foto al móvil. El equipo es tuyo, sin permanencia. Y en la misma app, la persiana y las luces.',
             introParrafo: 'Cerrar un local son cinco cosas a la vez: persiana, luces, rótulo, aire y alarma. Lo juntamos para que se haga por horario o desde el móvil. Y si de noche entra alguien, te llega el aviso con la foto.',
             painPoints: [
                 { icon: 'fa-circle-question', titulo: '«¿He bajado la persiana?»', desc: 'Ya en casa, no hay forma de comprobarlo sin volver.' },
@@ -494,9 +494,9 @@ export class EmpresaSegmentosService {
                 { numero: 'Por horario', label: 'Luces, rótulo y persiana' }
             ],
             seo: {
-                title: 'Alarma, cámaras y persiana para tu tienda en Zaragoza | Civitec Domótica',
-                description: 'Cierra tu tienda en un gesto: persiana, luces y alarma por horario o desde el móvil. Cámaras que graban en tu local, sin central. Visita en Zaragoza.',
-                keywords: 'domótica tiendas zaragoza, alarma para tienda, cámaras para tienda, persiana local comercial con móvil, automatizar local comercial, domótica comercio'
+                title: 'Alarmas para tiendas y comercios en Zaragoza | Civitec Domótica',
+                description: 'Alarma para tu tienda que te avisa al móvil con foto, cámaras que graban en tu local y persiana por horario. Sin permanencia y el equipo es tuyo.',
+                keywords: 'alarmas tiendas zaragoza, alarmas comercios zaragoza, alarma para tienda, cámaras para tienda, persiana local comercial con móvil, automatizar local comercial, domótica comercio'
             },
             faqs: [
                 { pregunta: '¿Puedo subir y bajar la persiana del local con el móvil?', respuesta: 'Sí, si la persiana ya tiene motor. Se le añade el control y queda por horario y en el móvil.' },
@@ -504,8 +504,20 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿La alarma avisa a la policía?', respuesta: 'No. Te avisa a ti y a quien tú digas, y tú decides si llamas.' },
                 { pregunta: '¿Puedo poner cámaras en la tienda?', respuesta: CAMARAS_NEGOCIO },
                 { pregunta: '¿Dónde se guardan las grabaciones?', respuesta: 'En un grabador dentro de tu local.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local. Como referencia, en otro local la persiana, tres cámaras 4K con grabador y el equipo que lo une todo salieron por 2.420 € con IVA, instalado. El presupuesto de tu tienda es gratuito y por escrito.' },
                 { pregunta: '¿Hay que cerrar la tienda para instalarlo?', respuesta: 'Lo hablamos en la visita y buscamos el día que menos te afecte.' }
             ],
+            caso: { titulo: 'Una lavandería sin personal que su dueño maneja a distancia', ancla: 'lavanderia-autoservicio' },
+            comparativa: {
+                titulo: 'Qué pasa si alguien entra de noche',
+                columnas: ['Con nuestra alarma', 'Con una central receptora'],
+                filas: [
+                    { concepto: 'En la tienda', a: 'Suena la sirena y se encienden las luces', b: 'Depende de la empresa y del contrato' },
+                    { concepto: 'Quién se entera', a: 'Tú y quien tú digas, con foto', b: 'Los operadores de la central' },
+                    { concepto: 'Quién llama a la policía', a: 'Tú, si ves que hace falta', b: 'La central, tras verificar el salto' }
+                ],
+                cierre: 'Si tu seguro te exige una alarma conectada a central, esta no te sirve, y te lo diremos.'
+            },
             apartados: [
                 {
                     titulo: 'Cámaras en una tienda: lo que pide la ley',
@@ -514,12 +526,13 @@ export class EmpresaSegmentosService {
                 }
             ],
             relacionados: [
+                { texto: 'Cuánto cuesta: presupuestos reales', ruta: '/precios-domotica' },
                 { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
                 { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },
                 { texto: 'Persianas automáticas en casa', ruta: '/domotica/persianas-automaticas' }
             ],
-            waTexto: 'la domótica para mi tienda'
+            waTexto: 'la alarma para mi tienda'
         },
         {
             slug: 'hosteleria',

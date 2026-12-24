@@ -16,6 +16,8 @@ import { AvisoLegalComponent } from './features/legal/aviso-legal.component';
 import { PoliticaCookiesComponent } from './features/legal/politica-cookies.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 import { CivitecHomeComponent } from './features/civitec-home/civitec-home.component';
+import { PreciosComponent } from './features/precios/precios.component';
+import { ArquitectosComponent } from './features/arquitectos/arquitectos.component';
 import { KnxComponent } from './features/knx/knx.component';
 
 const routes: Routes = [
@@ -29,6 +31,8 @@ const routes: Routes = [
   { path: 'empresas', component: EmpresasComponent },
   { path: 'empresas/:slug', component: EmpresaDetalleComponent },
   { path: 'civitec-home', component: CivitecHomeComponent },
+  { path: 'precios-domotica', component: PreciosComponent },
+  { path: 'arquitectos-interioristas', component: ArquitectosComponent },
   { path: 'knx-zaragoza', component: KnxComponent },
   { path: 'contactanos', component: ContactanosComponent },
   { path: 'gracias', component: GraciasComponent },
