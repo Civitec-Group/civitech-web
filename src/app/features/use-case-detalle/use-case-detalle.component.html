@@ -28,6 +28,26 @@
         </div>
     </div>
 
+    <!-- Partner del fabricante, con su logo y sus fotos de catálogo -->
+    <section class="partner" *ngIf="useCase.partner as p">
+        <div class="container">
+            <div class="partner__cab">
+                <img class="partner__logo" [src]="p.logo" [attr.width]="p.ancho" [attr.height]="p.alto" [alt]="p.marca" loading="lazy">
+                <div>
+                    <h2>{{ p.titulo }}</h2>
+                    <p *ngFor="let t of p.parrafos">{{ t }}</p>
+                </div>
+            </div>
+            <ul class="partner__fotos">
+                <li *ngFor="let f of p.fotos">
+                    <img [src]="f.src" [attr.width]="f.ancho" [attr.height]="f.alto" [alt]="f.alt" loading="lazy">
+                    <p>{{ f.pie }}</p>
+                </li>
+            </ul>
+            <p class="partner__credito">{{ p.credito }}</p>
+        </div>
+    </section>
+
     <!-- Qué hace -->
     <div class="container section-beneficios" data-aos="fade-up" *ngIf="useCase.beneficios?.length">
         <h2 class="section-title">Qué hace</h2>

@@ -428,13 +428,30 @@ export class UseCasesService {
             h1: 'Instalación de Delta Dore Tydom en Zaragoza',
             subtitulo: 'Persianas, luces, calefacción y alarma por radio, desde la app Tydom. Lo instalamos, y si ya lo tienes y falla, lo miramos.',
             seoTitle: 'Delta Dore Tydom: instalación y averías | Civitec Domótica',
-            metaDescription: 'Instalamos Delta Dore en Zaragoza: persianas, luces, calefacción y alarma desde la app Tydom. Y si los horarios no saltan o no conecta, buscamos la causa.',
+            metaDescription: 'Instalador Partner de Delta Dore en Zaragoza: persianas, luces, calefacción y alarma desde la app Tydom. Y si no conecta o falla, buscamos la causa.',
             seoKeywords: 'delta dore zaragoza, instalador delta dore, delta dore tydom, delta dore servicio técnico, termostato delta dore, tydom no conecta, tydom horarios no funcionan, pasarela tydom',
             descripcion: 'Persianas, luces, calefacción y alarma por radio, desde la app Tydom.',
             descripcionDetallada: 'Delta Dore es un sistema de marca que funciona por radio: una pasarela Tydom conectada a tu router habla con las persianas, las luces y la calefacción, y tú lo manejas todo desde su app. No necesita cable de bus ni un ordenador en casa.',
             imagen: '/assets/casos/casa-dia.webp',
             icono: 'fa-tower-broadcast',
             categoria: 'Sistema',
+            // Prueba: Acuerdo de colaboración «Instalador Partner de Delta Dore» 2026, firmado por Civitec el 27-mar-2026,
+            // y correo de Delta Dore del 31-mar-2026 (formación y atención técnica preferentes). El anexo 2 autoriza logo
+            // y fotos de producto en nuestra web si se cita su titularidad y se dice que somos independientes.
+            partner: {
+                logo: 'assets/partners/deltadore-logo.webp', ancho: 480, alto: 128, marca: 'Delta Dore',
+                titulo: 'Somos Instalador Partner de Delta Dore',
+                parrafos: [
+                    'Formamos parte de su programa de instaladores: recibimos su formación de producto y tenemos atención preferente en su servicio técnico. Si algo se complica en tu casa, sabemos a quién llamar.',
+                    'Civitec es una empresa independiente de Delta Dore. El presupuesto, la instalación y el mantenimiento los hacemos nosotros, y respondemos nosotros.'
+                ],
+                fotos: [
+                    { src: 'assets/partners/deltadore-app.webp', ancho: 1000, alto: 526, alt: 'Móvil con la app de Delta Dore abierta y sus botones de luces, persianas, alarma y calefacción', pie: 'La casa entera desde su app' },
+                    { src: 'assets/partners/deltadore-termostato.webp', ancho: 1000, alto: 526, alt: 'Termostato inalámbrico Tybox de Delta Dore sobre una mesa de madera', pie: 'Termostato por radio, sin rozas' },
+                    { src: 'assets/partners/deltadore-alarma.webp', ancho: 1000, alto: 526, alt: 'Central de alarma Tyxal+ de Delta Dore en la pared de un salón', pie: 'Central de alarma Tyxal+' }
+                ],
+                credito: 'Fotos y logotipo: Delta Dore. Son imágenes de su catálogo, no de una instalación nuestra.'
+            },
             apartados: [
                 {
                     titulo: 'Cuándo encaja Delta Dore',
@@ -458,6 +475,7 @@ export class UseCasesService {
             ],
             faqs: [
                 { pregunta: '¿Instaláis Delta Dore en Zaragoza?', respuesta: 'Sí. Lo instalamos y lo ponemos en marcha, y también miramos instalaciones que ya existen y han dejado de funcionar.' },
+                { pregunta: '¿Sois instaladores oficiales de Delta Dore?', respuesta: 'Somos Instalador Partner de Delta Dore, dentro de su programa de instaladores. Somos una empresa independiente: te instalamos y te atendemos nosotros.' },
                 { pregunta: '¿Qué se puede manejar con la app Tydom?', respuesta: 'Persianas, luces, calefacción y alarma de Delta Dore. El modelo exacto de cada receptor depende de tu instalación eléctrica y de tu calefacción.' },
                 { pregunta: '¿Hace falta obra o cable?', respuesta: 'Los aparatos se hablan por radio, así que no hay que tender un cable de bus. Lo que sí miramos antes es la distancia y las paredes, porque el hormigón resta alcance.' },
                 { pregunta: '¿Por qué no saltan los horarios de mi Tydom?', respuesta: 'En el caso que diagnosticamos, porque la pasarela tenía mal la fecha y la conexión de la casa no le dejaba corregirla. No es la única causa posible.' },

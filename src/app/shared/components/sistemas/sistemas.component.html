@@ -14,7 +14,7 @@
             </a>
             <ul class="otros">
                 <li *ngFor="let s of otros">
-                    <h3>{{ s.nombre }}</h3>
+                    <div class="otros__cab"><h3>{{ s.nombre }}</h3><span class="otros__sello" *ngIf="s.sello">{{ s.sello }}</span></div>
                     <p class="otros__para">{{ s.para }}</p>
                     <p>{{ s.texto }}</p>
                     <a [routerLink]="s.ruta">{{ s.enlace }}</a>

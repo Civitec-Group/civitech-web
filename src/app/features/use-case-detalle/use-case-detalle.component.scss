@@ -875,3 +875,26 @@ a.btn-volver, a.btn-cta-primary, a.btn-cta-secondary { text-decoration: none; di
         i { font-size: .75rem; color: #0068F8; }
     }
 }
+
+// ==========================================
+// PARTNER DEL FABRICANTE
+// ==========================================
+.partner { background: #fff; padding: 72px 0; margin-bottom: 72px; }
+.partner__cab {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; margin-bottom: 40px;
+    h2 { font-family: $font-primary; font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.18; color: $dark-bg; margin: 0 0 16px; }
+    p { color: $text-secondary; line-height: 1.65; max-width: 680px; margin: 0 0 12px; }
+}
+.partner__logo { display: block; width: 100%; height: auto; }
+.partner__fotos {
+    list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+    img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    p { margin: 12px 0 0; font-weight: 600; color: $text-primary; }
+}
+.partner__credito { margin: 24px 0 0; font-size: 0.88rem; color: $text-secondary; }
+@media (max-width: 860px) {
+    .partner { padding: 56px 0; margin-bottom: 56px; }
+    .partner__cab { grid-template-columns: 1fr; gap: 24px; }
+    .partner__logo { width: 180px; }
+    .partner__fotos { grid-template-columns: 1fr; }
+}
