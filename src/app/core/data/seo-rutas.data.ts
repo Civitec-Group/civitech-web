@@ -46,7 +46,7 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
     },
     '/precios-domotica': {
         title: 'Cuánto cuesta domotizar una casa: precios | Civitec Domótica',
-        description: 'Presupuestos reales de domótica, con IVA: de 190 € por la calefacción en el móvil a 3.926 € por un piso entero. Y el precio de cada cosa por separado.',
+        description: 'Precios de domótica con IVA: desde 200 € por la calefacción o las persianas en el móvil, y de 3.000 a 5.000 € un piso entero. Qué incluye y qué lo hace subir.',
         keywords: 'cuánto cuesta domotizar una casa, precio domótica, presupuesto domótica vivienda, precio persianas domótica, coste casa inteligente',
         url: `${BASE}/precios-domotica`,
         image: `${BASE}/assets/casos/civitec-home-compartir.jpg`

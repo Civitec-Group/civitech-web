@@ -504,7 +504,7 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿La alarma avisa a la policía?', respuesta: 'No. Te avisa a ti y a quien tú digas, y tú decides si llamas.' },
                 { pregunta: '¿Puedo poner cámaras en la tienda?', respuesta: CAMARAS_NEGOCIO },
                 { pregunta: '¿Dónde se guardan las grabaciones?', respuesta: 'En un grabador dentro de tu local.' },
-                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local. Como referencia, en otro local la persiana, tres cámaras 4K con grabador y el equipo que lo une todo salieron por 2.420 € con IVA, instalado. El presupuesto de tu tienda es gratuito y por escrito.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local. Como referencia, la persiana, las cámaras con grabador y todo junto en una app van de 2.000 a 3.000 € con IVA. El presupuesto de tu tienda es gratuito y por escrito.' },
                 { pregunta: '¿Hay que cerrar la tienda para instalarlo?', respuesta: 'Lo hablamos en la visita y buscamos el día que menos te afecte.' }
             ],
             caso: { titulo: 'Una lavandería sin personal que su dueño maneja a distancia', ancla: 'lavanderia-autoservicio' },
@@ -526,7 +526,7 @@ export class EmpresaSegmentosService {
                 }
             ],
             relacionados: [
-                { texto: 'Cuánto cuesta: presupuestos reales', ruta: '/precios-domotica' },
+                { texto: 'Cuánto cuesta', ruta: '/precios-domotica' },
                 { texto: 'Cámaras y alarma para negocios', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Bares y restaurantes', ruta: '/empresas/hosteleria' },
                 { texto: 'Lavanderías autoservicio', ruta: '/empresas/lavanderias' },

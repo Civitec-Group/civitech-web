@@ -2,24 +2,14 @@
 
 .pr-lista {
   list-style: none; margin: 0; padding: 0; border-bottom: 1px solid $knx-borde;
-  li { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 8px 48px; padding: 28px 0; border-top: 1px solid $knx-borde; }
+  li { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 8px 48px; padding: 28px 0; border-top: 1px solid $knx-borde; }
   h3 { font-size: 1.25rem; }
   p { margin: 0; color: $text-secondary; max-width: 620px; }
   p.pr-nota { margin-top: 6px; font-size: .95rem; color: $text-muted; }
   p.pr-precio {
-    font-family: $font-primary; font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -0.02em;
+    font-family: $font-primary; font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -0.02em;
     color: $dark-bg;
-    span { display: block; margin-top: 10px; font-size: .88rem; font-weight: 600; letter-spacing: 0; color: $text-muted; }
   }
-}
-
-.pr-partidas {
-  margin: 0; background: #fff; border: 1px solid $knx-borde; border-radius: 12px; overflow: hidden;
-  div { display: grid; grid-template-columns: minmax(0, 5fr) 150px minmax(0, 6fr); gap: 4px 32px; align-items: baseline; padding: 18px 24px; border-top: 1px solid $knx-borde; }
-  div:first-child { border-top: 0; }
-  dt { font-family: $font-primary; font-weight: 700; color: $dark-bg; }
-  dd { margin: 0; color: $text-secondary; line-height: 1.5; }
-  .pr-partidas__precio { font-family: $font-primary; font-weight: 800; color: $dark-bg; white-space: nowrap; }
 }
 
 .pr-dos {
@@ -32,10 +22,7 @@
 @media (max-width: 760px) {
   .pr-lista {
     li { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
-    p.pr-precio { font-size: 2.1rem; }
-    p.pr-precio span { display: inline; margin: 0 0 0 12px; }
+    p.pr-precio { font-size: 1.75rem; }
   }
-  .pr-partidas div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 18px; }
-  .pr-partidas dd:last-child { grid-column: 1 / -1; }
   .pr-dos { grid-template-columns: 1fr; }
 }

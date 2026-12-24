@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { SEO_RUTAS } from '../../core/data/seo-rutas.data';
-import { PARTIDAS, PRECIOS_FAQS, PRECIOS_FECHA, PRECIOS_WHATSAPP, PRESUPUESTOS } from '../../core/data/precios.data';
+import { HORQUILLAS, PRECIOS_FAQS, PRECIOS_WHATSAPP } from '../../core/data/precios.data';
 
 @Component({
     selector: 'app-precios',
@@ -9,10 +9,8 @@ import { PARTIDAS, PRECIOS_FAQS, PRECIOS_FECHA, PRECIOS_WHATSAPP, PRESUPUESTOS }
     styleUrls: ['./precios.component.scss']
 })
 export class PreciosComponent implements OnInit, OnDestroy {
-    readonly presupuestos = PRESUPUESTOS;
-    readonly partidas = PARTIDAS;
+    readonly horquillas = HORQUILLAS;
     readonly faqs = PRECIOS_FAQS;
-    readonly fecha = PRECIOS_FECHA;
     readonly whatsapp = PRECIOS_WHATSAPP;
 
     constructor(private seo: SeoService) { }

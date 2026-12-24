@@ -1,48 +1,32 @@
 /**
- * Página de precios (/precios-domotica/), 24-dic-2026.
- *
- * FUENTE de cada cifra: presupuestos de Odoo de octubre a diciembre de 2026, leídos el 24-dic-2026.
- *   7 radiadores → S00046 (190 con IVA incluido, dicho por Xim el 9-dic) · 4 persianas → S00048 (320 + IVA) · lavandería → S00043 (2.000 + IVA)
- *   piso → S00038 (3.245 + IVA) · S00031 NO se usa: lo sustituyó S00037
- *   Partidas: persiana 80 (S00048) y 90 (S00038: 540/6) · termostato 250 (S00042, S00047) · cerradura 380 (S00038)
- *   y 580 (S00042) · sensor 50 (S00038) · 3 cámaras 600 + grabador 400 (S00043) · equipo central 310 (S00038, S00047)
- *   y 450 (S00043).
- * Todo con el 21 % de IVA y redondeado al euro. «Aceptado» = el cliente dijo que sí (Ganado en Odoo); no dice que esté
- * terminado. Sin nombres, calles ni barrios. No añadir una cifra sin su presupuesto detrás, ni publicar la tarifa interna.
+ * Página de precios (/precios-domotica/). Horquillas aprobadas por Xim el 24-dic-2026.
+ * Regla suya: ni precio por pieza ni cifras exactas de un cliente; solo horquillas por proyecto, con IVA.
+ * Parten de presupuestos de Odoo de otoño de 2026: S00046 y S00048 (calefacción, persianas), S00043 (local), S00038 (piso).
+ * KNX y casas grandes van sin cifra. Cambiar una horquilla necesita su OK.
  */
-export interface PresupuestoReal { titulo: string; precio: string; estado: 'Aceptado' | 'Presupuestado'; incluye: string; nota?: string; }
+export interface Horquilla { titulo: string; precio: string; incluye: string; sube: string; }
 
-export const PRECIOS_FECHA = 'otoño de 2026';
-
-export const PRESUPUESTOS: PresupuestoReal[] = [
+export const HORQUILLAS: Horquilla[] = [
     {
-        titulo: 'La calefacción de un piso, en el móvil', precio: '190', estado: 'Aceptado',
-        incluye: 'Siete radiadores con su temperatura y sus horarios, desde casa o desde fuera.',
-        nota: 'Las siete válvulas ya las tenía. El precio es la pasarela y la puesta en marcha.'
+        titulo: 'La calefacción o las persianas, en el móvil', precio: 'Desde 200 €',
+        incluye: 'Una sola cosa de la casa, con horarios y desde fuera. Aprovechando las válvulas o los motores que ya tienes.',
+        sube: 'Sube si hay que poner válvulas o motores, o si son muchas persianas.'
     },
     {
-        titulo: 'Cuatro persianas en el móvil', precio: '387', estado: 'Presupuestado',
-        incluye: 'Subir, bajar y dejarlas a media altura, una a una o todas a la vez, y con horarios.',
-        nota: 'Las persianas ya tenían motor.'
+        titulo: 'Un local o una tienda', precio: '2.000 a 3.000 €',
+        incluye: 'La persiana, cámaras con grabador en el local y todo junto en una app.',
+        sube: 'Sube con más cámaras, con sensores de alarma o si el cable tiene mucho recorrido.'
     },
     {
-        titulo: 'Un local que se maneja a distancia', precio: '2.420', estado: 'Aceptado',
-        incluye: 'La persiana, tres cámaras 4K con grabador en el local, el armario técnico y el equipo que lo une todo.'
+        titulo: 'Un piso entero', precio: '3.000 a 5.000 €',
+        incluye: 'Persianas, luces, alarma y cerradura en la misma app.',
+        sube: 'Sube con más puntos de luz, si faltan motores o si hay que llevar cable nuevo.'
     },
     {
-        titulo: 'Un piso entero', precio: '3.926', estado: 'Aceptado',
-        incluye: 'Seis persianas, luces que se encienden al pasar, alarma con sirena, cerradura en el móvil, y el portero, la voz y la música en la misma app.',
-        nota: 'Aprovechamos aparatos que ya tenía.'
+        titulo: 'Una casa grande o una obra con KNX', precio: 'A medida',
+        incluye: 'Luces, persianas, clima y pantallas, pensados con la obra.',
+        sube: 'Lo presupuestamos con los planos.'
     }
-];
-
-export const PARTIDAS: { que: string; precio: string; detalle: string }[] = [
-    { que: 'Una persiana en el móvil', precio: '97 a 109 €', detalle: 'Si ya tiene motor. Módulo, montaje y ajuste.' },
-    { que: 'Un termostato inteligente', precio: '303 €', detalle: 'Montado y conectado a tu calefacción.' },
-    { que: 'Una cerradura en el móvil', precio: '460 a 702 €', detalle: 'Sobre la que ya tienes. Cambia según el modelo.' },
-    { que: 'Un sensor de puerta o ventana', precio: '61 €', detalle: 'Para la alarma o para saber qué te dejas abierto.' },
-    { que: 'Tres cámaras 4K con grabador', precio: '1.210 €', detalle: 'Los equipos y el disco. La instalación va aparte.' },
-    { que: 'El equipo central de Civitec Home', precio: '375 a 545 €', detalle: 'El que junta todo en una app. Solo hace falta uno.' }
 ];
 
 export const PRECIOS_FAQS = [
