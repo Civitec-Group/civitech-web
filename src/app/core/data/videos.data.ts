@@ -51,7 +51,7 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
     voz: {
         id: 'ynjSllNMKZo',
         titulo: 'Tu casa puede hacer mucho más que encender las luces | Civitec Domótica Zaragoza',
-        descripcion: 'Demostración de control por voz de una vivienda con Home Assistant: encender las luces, consultar el estado de la casa, encender la televisión y el aire acondicionado y fijar la temperatura, todo hablando con el asistente de voz.',
+        descripcion: 'Demostración de control por voz de una vivienda con Civitec Home: encender las luces, consultar el estado de la casa, encender la televisión y el aire acondicionado y fijar la temperatura, todo hablando con el asistente de voz.',
         duracionISO: 'PT55S',
         duracionSeg: 55,
         subidoISO: '2026-10-15T14:01:50Z',
@@ -109,7 +109,7 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
     navidad: {
         id: 'CWPOMngM-BU',
         titulo: 'Luces de Navidad que se encienden solas con un enchufe inteligente | Civitec Domótica Zaragoza',
-        descripcion: 'Con un enchufe inteligente y Home Assistant, las luces del árbol se encienden solas cuando se pone el sol y se apagan a la hora de dormir.',
+        descripcion: 'Con un enchufe inteligente y Civitec Home, las luces del árbol se encienden solas cuando se pone el sol y se apagan a la hora de dormir.',
         duracionISO: 'PT29S',
         duracionSeg: 29,
         subidoISO: '2026-12-13T20:34:44Z',
@@ -135,7 +135,7 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
     alarma: {
         id: 'XqYQIy9b-CA',
         titulo: 'Alarma sin permanencia que te avisa al móvil | Domótica en Zaragoza',
-        descripcion: 'La alarma de una vivienda, hecha con Home Assistant: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.',
+        descripcion: 'La alarma de una vivienda, hecha con Civitec Home: sensores en puertas y ventanas, modos para cuando sales o duermes y cámaras en la misma aplicación. Si salta, el aviso llega al móvil del dueño. No es una alarma conectada a una central receptora.',
         duracionISO: 'PT29S',
         duracionSeg: 29,
         subidoISO: '2026-12-21T11:55:03Z',

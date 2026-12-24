@@ -1,0 +1,104 @@
+<article class="knx ch">
+    <section class="knx-hero ch-hero">
+        <div class="container knx-wrap ch-hero__rejilla">
+            <div>
+                <img class="ch-logo" src="assets/logos/civitec-home-oscuro.svg" width="1090" height="240" alt="Civitec Home">
+                <h1>Tu casa entera en una sola app</h1>
+                <p class="knx-lead">Civitec Home es nuestro sistema de domótica: luces, persianas, calefacción, alarma,
+                    cámaras y placas en el mismo sitio, aunque cada cosa sea de una marca. Te lo dejamos instalado,
+                    probado y a tu medida.</p>
+                <div class="knx-acciones">
+                    <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero verlo en mi casa
+                    </a>
+                    <a class="knx-link-claro" routerLink="/contactanos">o pide presupuesto</a>
+                </div>
+            </div>
+            <app-medio-caso class="ch-hero__movil" [medio]="casa"></app-medio-caso>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap">
+            <h2>Una app, y deja de haber seis</h2>
+            <p class="knx-intro">La de las bombillas, la del termostato, la de las cámaras, la de las placas… Con Civitec
+                Home abres una, y cada pantalla enseña lo que necesitas en ese momento.</p>
+            <div class="ch-pantallas">
+                <div *ngFor="let p of pantallas">
+                    <app-medio-caso [medio]="p.medio" [conPie]="false"></app-medio-caso>
+                    <h3>{{ p.titulo }}</h3>
+                    <p>{{ p.texto }}</p>
+                </div>
+            </div>
+            <p class="knx-nota">Son paneles nuestros. Los de cámaras y energía llevan datos simulados.</p>
+        </div>
+    </section>
+
+    <section class="knx-sec oscuro">
+        <div class="container knx-wrap ch-dos">
+            <app-medio-caso class="ch-alarma" [medio]="alarma"></app-medio-caso>
+            <div>
+                <h2>La casa se ocupa, y a ti te avisa</h2>
+                <p>Te vas y se apagan las luces. Anochece y bajan las persianas. Se abre una puerta con la alarma puesta y
+                    te llega al móvil, estés donde estés.</p>
+                <p>Tú decides qué hace sola y qué espera a que lo toques. Y si un día cambias de rutina, se cambia.</p>
+                <a class="knx-link-claro" routerLink="/domotica/seguridad-inteligente">Cómo funciona la alarma</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <h2>Lo que te llevas con Civitec Home</h2>
+            <dl class="ch-razones">
+                <div><dt>Vive en tu casa</dt><dd>El equipo está dentro, no en un servidor ajeno. Si se cae internet, los interruptores y las automatizaciones locales siguen.</dd></div>
+                <div><dt>Respeta lo que ya tienes</dt><dd>Los módulos van en las cajas de siempre, y tus interruptores siguen funcionando igual.</dd></div>
+                <div><dt>Crece contigo</dt><dd>Empieza por las persianas o por la calefacción y añade el resto cuando quieras.</dd></div>
+                <div><dt>Es tuyo</dt><dd>Se paga una vez y las claves son tuyas. El mantenimiento es opcional.</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap ch-video">
+            <h2>Háblale a tu casa</h2>
+            <p class="knx-intro">Enciende, consulta o pon la temperatura sin buscar el móvil. Míralo funcionando.</p>
+            <app-video-youtube [claves]="['voz']" pagina="https://civitech.es/civitec-home"></app-video-youtube>
+        </div>
+    </section>
+
+    <section class="knx-sec gris">
+        <div class="container knx-wrap">
+            <h2>De la primera foto a tenerlo funcionando</h2>
+            <ol class="knx-pasos">
+                <li><h3>Vemos tu casa</h3><p>Nos cuentas qué quieres y nos mandas unas fotos. Te decimos qué sirve de lo que tienes y cuánto cuesta.</p></li>
+                <li><h3>Lo instalamos y lo probamos</h3><p>Módulos, equipo y panel, comprobando cada luz y cada persiana en su sitio.</p></li>
+                <li><h3>Te lo dejamos en la mano</h3><p>La app en tu móvil y un manual hecho con las pantallas de tu propia casa.</p></li>
+            </ol>
+            <a class="knx-link" routerLink="/proyectos">Casos reales ya funcionando <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <app-sistemas class="ch-otros" [conHome]="false" titulo="¿Tu proyecto pide KNX, Delta Dore o Yubii Home?"
+        intro="También los instalamos. Si alguno encaja mejor que Civitec Home, te lo decimos."></app-sistemas>
+
+    <section class="knx-sec">
+        <div class="container knx-wrap knx-estrecho">
+            <h2>Preguntas sobre Civitec Home</h2>
+            <div class="knx-faq">
+                <details *ngFor="let f of faqs"><summary>{{ f.pregunta }}</summary><p>{{ f.respuesta }}</p></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="knx-cta">
+        <div class="container knx-wrap">
+            <h2>Pruébalo antes de decidir</h2>
+            <p>Te damos acceso a una casa de demostración para que la manejes desde tu móvil.</p>
+            <div class="knx-acciones">
+                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pide la demo por WhatsApp</a>
+                <a class="knx-link-claro" href="tel:+34624074920">o llámanos al 624 074 920</a>
+            </div>
+        </div>
+    </section>
+</article>

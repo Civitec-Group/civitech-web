@@ -355,3 +355,5 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
     .knx-pasos li::before { width: 36px; height: 36px; }
     .knx-pasos h3 { margin-top: 6px; }
 }
+
+.knx-nota a { color: $p-500; text-decoration: underline; text-underline-offset: 3px; }

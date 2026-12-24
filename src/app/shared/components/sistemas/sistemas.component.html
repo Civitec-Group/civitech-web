@@ -1,0 +1,25 @@
+<section class="sistemas" id="sistemas">
+    <div class="sistemas__ancho">
+        <h2>{{ titulo }}</h2>
+        <p class="sistemas__intro">{{ intro }}</p>
+        <div class="sistemas__rejilla" [class.solo]="!conHome">
+            <a *ngIf="conHome" class="home" routerLink="/civitec-home">
+                <div class="home__texto">
+                    <img class="home__logo" src="assets/logos/civitec-home-oscuro.svg" width="1090" height="240" alt="Civitec Home" loading="lazy">
+                    <p class="home__lema">Tu casa entera en una sola app, aunque cada cosa sea de una marca.</p>
+                    <span class="home__ver">Conoce Civitec Home</span>
+                </div>
+                <img class="home__foto" src="assets/casos/casa3d-tableta.webp" width="1600" height="1112" loading="lazy"
+                    alt="Casa de demostración en 3D con las luces encendidas y sus mandos al lado">
+            </a>
+            <ul class="otros">
+                <li *ngFor="let s of otros">
+                    <h3>{{ s.nombre }}</h3>
+                    <p class="otros__para">{{ s.para }}</p>
+                    <p>{{ s.texto }}</p>
+                    <a [routerLink]="s.ruta">{{ s.enlace }}</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>

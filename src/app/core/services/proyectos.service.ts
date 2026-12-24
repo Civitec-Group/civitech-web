@@ -16,9 +16,9 @@ export const USOS: { id: UsoCaso; nombre: string }[] = [
 ];
 
 export const SISTEMAS: { id: SistemaCaso; nombre: string }[] = [
-    { id: 'ha', nombre: 'Home Assistant' },
+    { id: 'ha', nombre: 'Civitec Home' },
     { id: 'knx', nombre: 'KNX' },
-    { id: 'yubii', nombre: 'Yubii' },
+    { id: 'yubii', nombre: 'Yubii Home' },
     { id: 'deltadore', nombre: 'Delta Dore' },
     { id: 'hikvision', nombre: 'Hikvision' }
 ];
@@ -108,7 +108,7 @@ export class ProyectosService {
             sector: 'Vivienda con radiadores',
             usos: ['clima'],
             sistemas: ['ha'],
-            tecnologias: ['Netatmo', 'Matter', 'Home Assistant'],
+            tecnologias: ['Netatmo', 'Matter', 'Civitec Home'],
             problema: 'La caldera calentaba toda la casa a la vez. No había forma de tener el salón a gusto sin calentar también las habitaciones vacías.',
             instalado: [
                 'Un termostato que enciende y apaga la caldera.',
@@ -147,7 +147,7 @@ export class ProyectosService {
             sector: 'Nuestro panel',
             usos: ['seguridad'],
             sistemas: ['ha'],
-            tecnologias: ['Home Assistant'],
+            tecnologias: ['Civitec Home'],
             problema: 'En muchas casas ya hay sensores de puerta, detectores de movimiento o una sirena, pero cada uno va por su lado y ninguno hace de alarma. Y el panel que viene de serie cuesta entenderlo.',
             instalado: [
                 'Sensores de puertas, ventanas y movimiento. Si ya los tienes y son compatibles, usamos los tuyos.',
@@ -185,7 +185,7 @@ export class ProyectosService {
             sector: 'Lavandería autoservicio',
             usos: ['seguridad', 'accesos', 'luces'],
             sistemas: ['ha'],
-            tecnologias: ['Home Assistant'],
+            tecnologias: ['Civitec Home'],
             problema: 'El local está abierto sin nadie detrás del mostrador. Encender las luces o mirar qué pasa de noche obligaba a acercarse.',
             instalado: [
                 'Las luces se encienden al atardecer y se apagan al amanecer.',
@@ -245,7 +245,7 @@ export class ProyectosService {
             usos: ['accesos', 'seguridad'],
             sistemas: ['ha'],
             medios: [{ ...PANELES[0], pie: 'Nuestro panel de demostración de una casa, con datos simulados: no es el del taller. La imagen de cámara es una vista de nuestra casa en 3D.' }],
-            tecnologias: ['Reolink', 'Frigate', 'Home Assistant'],
+            tecnologias: ['Reolink', 'Frigate', 'Civitec Home'],
             problema: 'Hacía falta saber quién entra al taller y cuándo, y que la alarma no dependiera de que el último se acordara de ponerla.',
             instalado: [
                 'Un lector en la entrada, con una tarjeta para cada persona.',
@@ -340,7 +340,7 @@ export class ProyectosService {
             sector: 'Vivienda con placas solares',
             usos: ['energia', 'clima', 'luces'],
             sistemas: ['ha'],
-            tecnologias: ['Home Assistant'],
+            tecnologias: ['Civitec Home'],
             problema: 'Las placas producían de más a mediodía y esa energía se iba a la red mientras la casa se calentaba.',
             instalado: [
                 'Una regla que mira cuánta energía sobra y qué temperatura hace antes de encender el clima.',
@@ -394,7 +394,7 @@ export class ProyectosService {
 
     getProyectos(): Proyecto[] { return this.proyectos; }
 
-    /** «Netatmo, Matter y Home Assistant» */
+    /** «Netatmo, Matter y Civitec Home» */
     enLlano(t: string[]): string {
         return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' y ' + t[t.length - 1];
     }

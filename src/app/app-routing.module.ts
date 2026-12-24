@@ -15,6 +15,7 @@ import { PoliticaPrivacidadComponent } from './features/legal/politica-privacida
 import { AvisoLegalComponent } from './features/legal/aviso-legal.component';
 import { PoliticaCookiesComponent } from './features/legal/politica-cookies.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
+import { CivitecHomeComponent } from './features/civitec-home/civitec-home.component';
 import { KnxComponent } from './features/knx/knx.component';
 
 const routes: Routes = [
@@ -27,6 +28,7 @@ const routes: Routes = [
   { path: 'instaladores', component: InstalladoresComponent },
   { path: 'empresas', component: EmpresasComponent },
   { path: 'empresas/:slug', component: EmpresaDetalleComponent },
+  { path: 'civitec-home', component: CivitecHomeComponent },
   { path: 'knx-zaragoza', component: KnxComponent },
   { path: 'contactanos', component: ContactanosComponent },
   { path: 'gracias', component: GraciasComponent },

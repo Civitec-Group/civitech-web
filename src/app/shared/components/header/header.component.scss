@@ -126,7 +126,7 @@ header {
   cursor: pointer;
 }
 
-@include responsive(1080px) {  // colapsa a hamburguesa antes: el nav completo solo cuando cabe holgado
+@include responsive(1260px) {  // colapsa a hamburguesa antes: el nav completo solo cuando cabe holgado
   nav {
     display: none; // Hide nav container by default to fix space-between alignment
 

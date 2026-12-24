@@ -86,6 +86,14 @@
         </li>
 
         <li>
+          <a href="#" (click)="navigateTo('/civitec-home'); $event.preventDefault();" routerLink="/civitec-home"
+            routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
+            class="text-decoration-none text-shadow">
+            Civitec Home
+          </a>
+        </li>
+
+        <li>
           <a href="#" (click)="navigateTo('/empresas'); $event.preventDefault();" routerLink="/empresas"
             routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
             class="text-decoration-none text-shadow">

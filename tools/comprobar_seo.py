@@ -9,7 +9,8 @@ Qué mira (sale con 1 si algo falla):
      ni el sitemap nombran una ruta que no existe o que redirige.
   4. «domótica Zaragoza» a secas solo abre el título de la portada.
   5. Ningún texto de las páginas lleva raya «—».
-  6. Avisos (no fallan): títulos de más de 65 caracteres y descripciones de más de 160.
+  6. La web no nombra Home Assistant: el producto es Civitec Home (Xim, 24-dic-2026).
+  7. Avisos (no fallan): títulos de más de 65 caracteres y descripciones de más de 160.
 
 No comprueba el HTML que sale del prerender: eso solo se ve construyendo.
 """
@@ -44,6 +45,12 @@ def bloques_por_slug(texto):
 
 
 fallos, avisos = [], []
+for f in SRC.rglob('*'):
+    if not f.is_file() or f.suffix not in ('.ts', '.html', '.scss', '.xml', '.json', '.svg'):
+        continue
+    for n, linea in enumerate(f.read_text(encoding='utf-8', errors='ignore').splitlines(), 1):
+        if re.search(r'home[ _-]?assistant', linea, re.I) and not re.match(r'\s*(//|/?\*|<!--)', linea):
+            fallos.append(f'nombra Home Assistant: {f.relative_to(RAIZ)}:{n}')
 paginas = {}   # ruta -> (título, descripción)
 
 # --- rutas fijas -----------------------------------------------------------------------------

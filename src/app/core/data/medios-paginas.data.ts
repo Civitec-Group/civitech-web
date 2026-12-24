@@ -23,8 +23,12 @@ export const MEDIO_POR_USECASE: { [slug: string]: MedioCaso } = {
     'persianas-automaticas': PERSIANAS_3D,
     'abrir-garaje-movil': GARAJE_MOVIL_3D,
     'yubii-home': PERSIANAS_3D,
+    'delta-dore-tydom': {
+        ...PERSIANAS_3D, src: 'assets/casos/casa-dia.webp', video: 'assets/casos/casa-dia.mp4', ancho: 1280, alto: 960,
+        alt: 'Casa en 3D de noche, con las luces de cada estancia y el climatizador encendidos',
+        pie: 'Recreación en 3D de una vivienda inventada: luces, persianas y clima según el momento del día.'
+    },
     'climatizacion-inteligente': PANEL_CALEFACCION,
     'seguridad-inteligente': ALARMA_3D,
-    'optimizacion-solar': demo(PANELES[1], 'de una casa con placas'),
-    'instalador-home-assistant': CASA_3D
+    'optimizacion-solar': demo(PANELES[1], 'de una casa con placas')
 };

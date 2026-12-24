@@ -1,0 +1,28 @@
+@import '../knx/knx-base';
+
+.ch-hero { padding-bottom: 72px; }
+.ch-hero__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 72px; align-items: center; }
+.ch-hero__movil { --pie: rgba(255, 255, 255, .72); }
+.ch-logo { display: block; width: min(100%, 380px); height: auto; margin: 0 0 40px; }
+
+.ch-pantallas {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px;
+  app-medio-caso { max-width: 240px; margin: 0 auto 28px; }
+  p { margin: 0; color: $text-secondary; }
+}
+.ch-dos { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.ch-alarma { --pie: rgba(255, 255, 255, .72); }
+.ch-razones {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin: 32px 0 0;
+  div { border-top: 2px solid $dark-bg; padding-top: 16px; }
+  dt { font-family: $font-primary; font-size: 1.2rem; font-weight: 700; color: $dark-bg; margin-bottom: 6px; }
+  dd { margin: 0; color: $text-secondary; line-height: 1.6; }
+}
+
+@media (max-width: 860px) {
+  .ch-hero__rejilla, .ch-dos { grid-template-columns: 1fr; gap: 48px; }
+  .ch-hero__movil { max-width: 250px; margin: 0 auto; }
+  .ch-logo { width: 260px; margin-bottom: 28px; }
+  .ch-pantallas { grid-template-columns: 1fr; gap: 48px; }
+  .ch-razones { grid-template-columns: 1fr; gap: 24px; }
+}

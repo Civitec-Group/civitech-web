@@ -251,7 +251,7 @@ export class UseCasesService {
             relacionados: [
                 { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' },
                 { texto: 'Calefacción desde el móvil', ruta: '/domotica/climatizacion-inteligente' },
-                { texto: 'Home Assistant instalado y mantenido', ruta: '/domotica/instalador-home-assistant' }
+                { texto: 'Civitec Home, toda la casa en una app', ruta: '/civitec-home' }
             ],
             waTexto: 'las luces y las escenas de mi casa'
         },
@@ -374,73 +374,11 @@ export class UseCasesService {
             waTexto: 'medir el consumo de mi casa'
         },
         {
-            id: '13',
-            slug: 'instalador-home-assistant',
-            titulo: 'Home Assistant instalado y mantenido',
-            h1: 'Instalador de Home Assistant en Zaragoza',
-            subtitulo: 'Home Assistant funcionando en tu casa, con un panel hecho para usarse y un manual con tus pantallas.',
-            seoTitle: 'Instalador de Home Assistant en Zaragoza | Civitec Domótica',
-            metaDescription: 'Te dejamos Home Assistant funcionando en un mini PC preparado, con su panel, acceso desde fuera de casa y un manual con capturas de tu instalación.',
-            seoKeywords: 'instalador home assistant, home assistant zaragoza, instalación home assistant, empresa home assistant, home assistant llave en mano, soporte home assistant',
-            descripcion: 'Home Assistant funcionando en un mini PC preparado, con su panel, acceso desde fuera y manual.',
-            descripcionDetallada: 'Home Assistant junta en una sola pantalla aparatos de marcas distintas, y se instala en un equipo dentro de tu casa. Montarlo bien lleva muchas horas. Nosotros lo entregamos funcionando: el equipo, el panel, el acceso desde fuera y un manual hecho con capturas de tu propia instalación.',
-            imagen: '/assets/images/home_assistant_dashboard.png',
-            icono: 'fa-house-signal',
-            categoria: 'Sistema',
-            beneficios: [
-                { texto: 'Un mini PC en tu casa con Home Assistant ya configurado', icono: 'fa-server' },
-                { texto: 'Un panel hecho para usarse, no para programar', icono: 'fa-table-columns' },
-                { texto: 'Acceso desde fuera de casa', icono: 'fa-mobile-screen' },
-                { texto: 'Manual con capturas de tu propia instalación', icono: 'fa-book-open' }
-            ],
-            apartados: [
-                {
-                    titulo: 'Para quién es',
-                    parrafos: [
-                        'Para quien quiere lo que hace Home Assistant sin dedicarle sus fines de semana. Y para quien lo empezó a montar, vio lo que daba de sí y prefiere que alguien lo deje terminado.'
-                    ]
-                },
-                {
-                    titulo: 'Si ya tienes un Home Assistant montado por ti',
-                    parrafos: [
-                        'Lo miramos. No prometemos arreglar cualquier instalación a ciegas: primero revisamos qué hay y te decimos si conviene seguir sobre ella o empezar de limpio.'
-                    ]
-                },
-                {
-                    titulo: 'Qué necesita internet y qué no',
-                    parrafos: [
-                        'El sistema está dentro de tu casa, no en un servidor ajeno. Lo que necesita internet es entrar desde fuera y el control por voz.'
-                    ]
-                },
-                {
-                    titulo: 'Mantenimiento',
-                    parrafos: [
-                        'La instalación se paga una vez y es tuya, con sus claves. El mantenimiento, con el que vigilamos que siga funcionando, es aparte y opcional.'
-                    ]
-                }
-            ],
-            faqs: [
-                { pregunta: '¿Qué es Home Assistant?', respuesta: 'Un programa que junta en una sola pantalla aparatos de marcas distintas: luces, persianas, calefacción, cámaras o placas. Se instala en un equipo dentro de tu casa.' },
-                { pregunta: '¿Lo instaláis en mi ordenador o en mi Raspberry?', respuesta: 'Lo entregamos en un mini PC nuestro ya preparado. Así sabemos qué hay dentro y podemos mantenerlo.' },
-                { pregunta: '¿Puedo tocarlo yo después?', respuesta: 'Sí. Es tu instalación y tienes las claves.' },
-                { pregunta: '¿Dais soporte a un Home Assistant que ya tengo?', respuesta: 'Depende de cómo esté montado. Lo revisamos y te decimos si seguimos sobre él o conviene rehacerlo.' },
-                { pregunta: '¿Hay que pagar una cuota?', respuesta: 'La instalación se paga una vez. El mantenimiento es opcional.' }
-            ],
-            relacionados: [
-                { texto: 'Instalación KNX', ruta: '/knx-zaragoza' },
-                { texto: 'Yubii Home', ruta: '/domotica/yubii-home' },
-                { texto: 'Delta Dore Tydom', ruta: '/domotica/delta-dore-tydom' },
-                { texto: 'Luces, escenas y voz', ruta: '/domotica/confort' },
-                { texto: 'Casos reales', ruta: '/proyectos' }
-            ],
-            waTexto: 'una instalación de Home Assistant'
-        },
-        {
             id: '14',
             slug: 'yubii-home',
             titulo: 'Yubii Home',
             h1: 'Instalación de Yubii Home en Zaragoza',
-            subtitulo: 'La central de Nice para persianas, clima y más. Te decimos cuándo encaja y cuándo no.',
+            subtitulo: 'La central de Nice para persianas, clima y más, instalada y puesta en marcha por nosotros.',
             seoTitle: 'Yubii Home de Nice: instalación en Zaragoza | Civitec Domótica',
             metaDescription: 'Hemos puesto en marcha una vivienda con Yubii Home: seis persianas y suelo radiante en cinco zonas desde una sola central. Te decimos cuándo encaja.',
             seoKeywords: 'yubii home, yubii home instalador, nice yubii home, yubii home zaragoza, central yubii home, domótica nice',
@@ -463,9 +401,9 @@ export class UseCasesService {
                     ]
                 },
                 {
-                    titulo: '¿Yubii o Home Assistant?',
+                    titulo: '¿Yubii Home o Civitec Home?',
                     parrafos: [
-                        'Yubii es el sistema de un fabricante, con su central y su app. Home Assistant es abierto y junta más marcas, pero pide más puesta a punto. Trabajamos con los dos y te decimos cuál encaja según lo que ya tengas en casa.'
+                        'Yubii Home es el sistema de un fabricante, con su central y su app. Civitec Home es el nuestro: junta más marcas y el panel se hace a la medida de tu casa. Instalamos los dos y te decimos cuál encaja según lo que ya tengas.'
                     ]
                 }
             ],
@@ -477,7 +415,7 @@ export class UseCasesService {
             ],
             caso: { titulo: 'Persianas y suelo radiante en una sola central Yubii', slug: 'persianas-y-suelo-radiante' },
             relacionados: [
-                { texto: 'Home Assistant instalado y mantenido', ruta: '/domotica/instalador-home-assistant' },
+                { texto: 'Civitec Home, toda la casa en una app', ruta: '/civitec-home' },
                 { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' },
                 { texto: 'Instalación KNX', ruta: '/knx-zaragoza' }
             ],
@@ -487,46 +425,48 @@ export class UseCasesService {
             id: '15',
             slug: 'delta-dore-tydom',
             titulo: 'Delta Dore Tydom',
-            h1: 'Delta Dore Tydom: los horarios no saltan',
-            subtitulo: 'Diagnosticamos una pasarela Tydom que no ejecutaba los horarios. Era la hora.',
-            seoTitle: 'Delta Dore Tydom: los horarios no saltan | Civitec Domótica',
-            metaDescription: 'Si los horarios de tu Tydom no saltan, puede ser la fecha de la pasarela. Diagnosticamos una instalación así en una casa con conexión 4G. Qué mirar primero.',
-            seoKeywords: 'delta dore tydom, tydom no funciona, tydom horarios no funcionan, tydom home problemas, delta dore tydom zaragoza, pasarela tydom',
-            descripcion: 'Una pasarela Tydom que no ejecutaba los horarios: qué era y qué mirar primero.',
-            descripcionDetallada: 'Los horarios de la calefacción estaban bien programados y no saltaban. La pasarela Tydom tenía la fecha mal: creía estar en 2014, porque la conexión 4G de la casa no le dejaba ponerse en hora.',
-            imagen: '/assets/images/clima-zones.png',
-            icono: 'fa-clock',
+            h1: 'Instalación de Delta Dore Tydom en Zaragoza',
+            subtitulo: 'Persianas, luces, calefacción y alarma por radio, desde la app Tydom. Lo instalamos, y si ya lo tienes y falla, lo miramos.',
+            seoTitle: 'Delta Dore Tydom: instalación y averías | Civitec Domótica',
+            metaDescription: 'Instalamos Delta Dore en Zaragoza: persianas, luces, calefacción y alarma desde la app Tydom. Y si los horarios no saltan o no conecta, buscamos la causa.',
+            seoKeywords: 'delta dore zaragoza, instalador delta dore, delta dore tydom, delta dore servicio técnico, termostato delta dore, tydom no conecta, tydom horarios no funcionan, pasarela tydom',
+            descripcion: 'Persianas, luces, calefacción y alarma por radio, desde la app Tydom.',
+            descripcionDetallada: 'Delta Dore es un sistema de marca que funciona por radio: una pasarela Tydom conectada a tu router habla con las persianas, las luces y la calefacción, y tú lo manejas todo desde su app. No necesita cable de bus ni un ordenador en casa.',
+            imagen: '/assets/casos/casa-dia.webp',
+            icono: 'fa-tower-broadcast',
             categoria: 'Sistema',
             apartados: [
                 {
-                    titulo: 'Qué mirar primero si te pasa a ti',
+                    titulo: 'Cuándo encaja Delta Dore',
                     parrafos: [
-                        'La fecha y la hora que tiene la pasarela, y cómo sale a internet la casa. Con una conexión 4G o con un router que filtra, puede que la pasarela no consiga ponerse en hora, y entonces los horarios no coinciden con el reloj de verdad.'
+                        'Cuando quieres un sistema de un solo fabricante para persianas, luces, clima o alarma, sin más aparatos que la pasarela. Si además quieres juntar cámaras, música o placas solares de otras marcas, lo normal es que te convenga Civitec Home. Te lo decimos antes de presupuestar.'
                     ]
                 },
                 {
-                    titulo: 'Lo que hicimos',
+                    titulo: 'Los horarios de tu Tydom no saltan: qué mirar primero',
                     parrafos: [
-                        'Encontrar la causa y dejar la pasarela con la hora correcta. Está contado en el caso enlazado más abajo.'
+                        'La fecha y la hora que tiene la pasarela, y cómo sale a internet la casa. Con una conexión 4G o con un router que filtra, puede que la pasarela no consiga ponerse en hora, y entonces los horarios no coinciden con el reloj de verdad.',
+                        'Nos pasó en una casa: los horarios estaban bien puestos, pero la pasarela creía estar en 2014. Encontramos la causa y la dejamos con la hora correcta. Está contado en el caso enlazado más abajo.'
                     ]
                 },
                 {
-                    titulo: 'Lo que no te vamos a decir',
+                    titulo: 'La app Tydom no conecta',
                     parrafos: [
-                        'Que todas las averías de Tydom sean esta. Tenemos un caso diagnosticado, no un catálogo. Si tu avería es otra, la miramos y te decimos si sabemos arreglarla.'
+                        'Comprueba que la app está actualizada, que la pasarela tiene corriente y conexión con el router, y que el móvil está en la misma wifi si la estás dando de alta por primera vez. Si has cambiado de router hace poco, empieza por ahí. Y si no sale, nos mandas una foto de la pasarela y lo miramos.'
                     ]
                 }
             ],
             faqs: [
+                { pregunta: '¿Instaláis Delta Dore en Zaragoza?', respuesta: 'Sí. Lo instalamos y lo ponemos en marcha, y también miramos instalaciones que ya existen y han dejado de funcionar.' },
+                { pregunta: '¿Qué se puede manejar con la app Tydom?', respuesta: 'Persianas, luces, calefacción y alarma de Delta Dore. El modelo exacto de cada receptor depende de tu instalación eléctrica y de tu calefacción.' },
+                { pregunta: '¿Hace falta obra o cable?', respuesta: 'Los aparatos se hablan por radio, así que no hay que tender un cable de bus. Lo que sí miramos antes es la distancia y las paredes, porque el hormigón resta alcance.' },
                 { pregunta: '¿Por qué no saltan los horarios de mi Tydom?', respuesta: 'En el caso que diagnosticamos, porque la pasarela tenía mal la fecha y la conexión de la casa no le dejaba corregirla. No es la única causa posible.' },
-                { pregunta: '¿Trabajáis con Delta Dore?', respuesta: 'Hemos diagnosticado una instalación con pasarela Tydom y la dejamos en hora.' },
-                { pregunta: '¿Se puede juntar Tydom con otra domótica?', respuesta: 'Depende del modelo de pasarela y de lo que quieras juntar. Lo miramos con tu instalación delante.' },
-                { pregunta: '¿Podéis mirarlo sin venir a casa?', respuesta: 'Empezamos por lo que se puede ver a distancia: fotos, la app y cómo está conectada la pasarela. Si hace falta ir, te lo decimos.' }
+                { pregunta: '¿Se puede juntar Tydom con otra domótica?', respuesta: 'Depende del modelo de pasarela y de lo que quieras juntar. Lo miramos con tu instalación delante.' }
             ],
             caso: { titulo: 'Los horarios de la calefacción no saltaban, y era el reloj', slug: 'calefaccion-que-no-saltaba' },
             relacionados: [
                 { texto: 'Calefacción desde el móvil', ruta: '/domotica/climatizacion-inteligente' },
-                { texto: 'Home Assistant instalado y mantenido', ruta: '/domotica/instalador-home-assistant' },
+                { texto: 'Civitec Home, toda la casa en una app', ruta: '/civitec-home' },
                 { texto: 'La red de casa, antes de la domótica', ruta: '/domotica/gestion-red-wifi' }
             ],
             waTexto: 'una instalación Delta Dore Tydom'
@@ -583,7 +523,7 @@ export class UseCasesService {
             subtitulo: 'No instalamos el punto de recarga. Damos soporte a cargadores y miramos cómo encajarlo con la casa.',
             seoTitle: 'Cargador de coche eléctrico y domótica: qué hacemos | Civitec Domótica',
             metaDescription: 'No instalamos el punto de recarga: eso lo hace un electricista autorizado. Damos soporte en remoto a cargadores Circutor y vemos si el tuyo se integra en casa.',
-            seoKeywords: 'cargador coche eléctrico domótica, integrar cargador coche eléctrico, cargar coche con excedentes solares, soporte cargador circutor, cargador coche eléctrico home assistant',
+            seoKeywords: 'cargador coche eléctrico domótica, integrar cargador coche eléctrico, cargar coche con excedentes solares, soporte cargador circutor',
             descripcion: 'No instalamos el punto de recarga. Damos soporte a cargadores y miramos cómo encajarlo con la casa.',
             descripcionDetallada: 'Preferimos decirlo al principio: la instalación del punto de recarga la hace un electricista autorizado, no nosotros. Lo que sí hacemos es dar soporte en remoto a cargadores Circutor y estudiar si tu cargador se puede leer y manejar desde el sistema de la casa.',
             imagen: '/assets/images/usecase-ev-charging.png',
@@ -661,7 +601,7 @@ export class UseCasesService {
                 { pregunta: '¿Qué pasa si se va internet?', respuesta: 'Los interruptores y pulsadores de la pared siguen funcionando. Lo que no puedes hacer hasta que vuelva es manejar la casa desde fuera.' }
             ],
             relacionados: [
-                { texto: 'Home Assistant instalado y mantenido', ruta: '/domotica/instalador-home-assistant' },
+                { texto: 'Civitec Home, toda la casa en una app', ruta: '/civitec-home' },
                 { texto: 'Caso: una pasarela que no se ponía en hora por la conexión 4G', ruta: '/proyectos/calefaccion-que-no-saltaba' }
             ],
             waTexto: 'la red de mi casa para la domótica'

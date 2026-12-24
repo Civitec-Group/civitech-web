@@ -16,6 +16,7 @@ import { InstalladoresComponent } from './instaladores/instaladores.component';
 import { EmpresasComponent } from './empresas/empresas.component';
 import { EmpresaDetalleComponent } from './empresa-detalle/empresa-detalle.component';
 import { NotFoundComponent } from './not-found/not-found.component';
+import { CivitecHomeComponent } from './civitec-home/civitec-home.component';
 import { KnxComponent } from './knx/knx.component';
 
 
@@ -35,7 +36,8 @@ import { KnxComponent } from './knx/knx.component';
     EmpresasComponent,
     EmpresaDetalleComponent,
     NotFoundComponent,
-    KnxComponent
+    KnxComponent,
+    CivitecHomeComponent
   ],
   imports: [
     CommonModule,

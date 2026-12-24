@@ -25,7 +25,7 @@ const BASE = 'https://civitech.es';
 export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
     '/': {
         title: 'Domótica en Zaragoza para casas y negocios | Civitec Domótica',
-        description: 'Instaladores de domótica en Zaragoza: luces, persianas, calefacción, alarma y cámaras desde el móvil, en viviendas y negocios. Home Assistant, KNX y Yubii. Pide presupuesto.',
+        description: 'Instaladores de domótica en Zaragoza: luces, persianas, calefacción y alarma desde el móvil. Civitec Home, KNX, Delta Dore y Yubii Home. Pide presupuesto.',
         keywords: 'domótica zaragoza, instalador domótica zaragoza, empresa domótica zaragoza, casa inteligente zaragoza',
         url: BASE,
         image: `${BASE}/assets/images/home.jpg`
@@ -37,9 +37,16 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
         url: `${BASE}/domotica-informacion`,
         image: `${BASE}/assets/images/smart_home_control.png`
     },
+    '/civitec-home': {
+        title: 'Civitec Home: toda tu casa en una sola app | Civitec Domótica',
+        description: 'Luces, persianas, calefacción, alarma, cámaras y placas solares en la misma app, aunque sean de marcas distintas. Instalado, probado y con tu manual.',
+        keywords: 'civitec home, app para controlar la casa, sistema de domótica para casa, casa inteligente, domótica sin obra, control de casa desde el móvil',
+        url: `${BASE}/civitec-home`,
+        image: `${BASE}/assets/casos/civitec-home-compartir.jpg`
+    },
     '/proyectos': {
         title: 'Casos reales: viviendas, lavanderías, trasteros y garajes | Civitec Domótica',
-        description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con KNX, Home Assistant, Yubii, Delta Dore y Hikvision. Con fotos y paneles.',
+        description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con Civitec Home, KNX, Yubii Home, Delta Dore y Hikvision. Con fotos y paneles.',
         keywords: 'casos de domótica, instalaciones de domótica, domótica en viviendas, domótica en negocios, knx',
         url: `${BASE}/proyectos`,
         image: `${BASE}/assets/casos/knx-cuadro.webp`
