@@ -157,7 +157,8 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
 
 /** ruta /domotica/:slug -> claves de VIDEOS (LISTA, solo publicos). Varios por pagina. */
 export const VIDEO_POR_USECASE: { [slug: string]: string[] } = {
-    'seguridad-inteligente': ['alarma', 'cerradura'],
+    'seguridad-inteligente': ['alarma'],
+    'cerradura-inteligente': ['cerradura'],
     'confort': ['modulo', 'voz', 'navidad', 'tvninos', 'regalo'],
     'climatizacion-inteligente': ['calefaccion'],
     'optimizacion-solar': ['placas'],

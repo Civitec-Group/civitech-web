@@ -31,5 +31,6 @@ export const MEDIO_POR_USECASE: { [slug: string]: MedioCaso } = {
     },
     'climatizacion-inteligente': PANEL_CALEFACCION,
     'seguridad-inteligente': ALARMA_3D,
+    'cerradura-inteligente': demo(PANELES[0], 'de una casa'),
     'optimizacion-solar': demo(PANELES[1], 'de una casa con placas')
 };

@@ -15,6 +15,10 @@
       <video:requires_subscription>no</video:requires_subscription>
       <video:live>no</video:live>
     </video:video>
+  </url>
+
+  <url>
+    <loc>https://civitech.es/domotica/cerradura-inteligente/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/PGCBKFYYqSw/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Alquila tu piso sin entregar llaves: cerradura inteligente | Civitec Domótica Zaragoza</video:title>

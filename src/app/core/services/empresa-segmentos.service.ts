@@ -475,6 +475,7 @@ export class EmpresaSegmentosService {
                 { texto: 'Trasteros', ruta: '/empresas/trasteros' },
                 { texto: 'Gimnasios', ruta: '/empresas/gimnasios' },
                 { texto: 'Apartamentos turísticos', ruta: '/empresas/apartamentos' },
+                { texto: 'Cerradura inteligente para casa', ruta: '/domotica/cerradura-inteligente' },
                 { texto: 'Naves, talleres y oficinas', ruta: '/empresas/oficinas' }
             ],
             waTexto: 'un control de acceso',
@@ -671,6 +672,7 @@ export class EmpresaSegmentosService {
             ],
             relacionados: [
                 { texto: 'Hoteles y hostales', ruta: '/empresas/hoteles' },
+                { texto: 'Cerradura inteligente para casa', ruta: '/domotica/cerradura-inteligente' },
                 { texto: 'Control de acceso con código o tarjeta', ruta: '/empresas/control-acceso' },
                 { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' }
             ],

@@ -7,6 +7,7 @@ import { UseCase } from '../models/use-case.model';
  * se dice que no lo hemos hecho. Sin cifras de ahorro, sin plazos y sin garantías sin respaldo.
  */
 const BOE_LOPD = { texto: 'Ley Orgánica 3/2018 de Protección de Datos, artículo 22 (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673' };
+const NUKI_COMPAT = { texto: 'Guía de compatibilidad de una cerradura motorizada (Nuki, fabricante)', url: 'https://nuki.io/es-es/productos/detalles-del-producto/smart-lock-pro-guia-de-compatibilidad' };
 const AEPD_VIDEO = { texto: 'Guía sobre el uso de videocámaras para seguridad (Agencia Española de Protección de Datos)', url: 'https://www.aepd.es/guias/guia-videovigilancia.pdf' };
 
 @Injectable({
@@ -19,11 +20,11 @@ export class UseCasesService {
             id: '6',
             slug: 'persianas-automaticas',
             titulo: 'Persianas automáticas',
-            h1: 'Automatizar las persianas que ya tienes',
+            h1: 'Persianas motorizadas y automáticas, desde el móvil',
             subtitulo: 'Si tus persianas ya tienen motor, les añadimos el control: por horario, desde el móvil o todas a la vez.',
-            seoTitle: 'Automatizar persianas eléctricas en Zaragoza | Civitec Domótica',
-            metaDescription: 'Si tus persianas ya tienen motor, les añadimos el control: suben y bajan por horario, desde el móvil o todas a la vez. Lo miramos antes de darte precio.',
-            seoKeywords: 'automatizar persianas, persianas automáticas zaragoza, domotizar persianas eléctricas, persianas con el móvil, módulo para persianas, persianas inteligentes',
+            seoTitle: 'Persianas motorizadas y automáticas en Zaragoza | Civitec Domótica',
+            metaDescription: 'Automatizamos persianas con motor en Zaragoza: por horario, desde el móvil o todas a la vez. ¿Aún son de cinta? Te decimos qué motor pedir para no pagar dos veces.',
+            seoKeywords: 'motorizar persianas, motor persiana, persianas motorizadas zaragoza, automatizar persianas, persianas automáticas zaragoza, domotizar persianas eléctricas, persianas con el móvil, módulo para persianas, persianas inteligentes',
             descripcion: 'Las persianas que ya tienen motor suben y bajan por horario, desde el móvil o todas a la vez.',
             descripcionDetallada: 'Una persiana eléctrica se maneja con su pulsador y nada más. Con un módulo en la caja de ese pulsador, la misma persiana pasa a obedecer también a un horario, al móvil y a un botón que las baja todas. El pulsador de la pared sigue funcionando igual.',
             imagen: '/assets/images/usecase-blinds.png',
@@ -45,7 +46,15 @@ export class UseCasesService {
                 {
                     titulo: 'Si tu persiana es de cinta o de manivela',
                     parrafos: [
-                        'Primero hay que ponerle motor, y ese es un trabajo de persianista que nosotros no hacemos. Una vez motorizada, le añadimos el control.'
+                        'Primero hay que ponerle motor, y ese es un trabajo de persianista que nosotros no hacemos. Una vez motorizada, le añadimos el control.',
+                        'Si nos escribes antes de encargar el motor, te decimos qué pedir para que después se pueda automatizar sin volver a abrir la pared.'
+                    ]
+                },
+                {
+                    titulo: 'Qué motor de persiana pedir si luego la quieres automatizar',
+                    parrafos: [
+                        'Para nuestro módulo, el caso sencillo es un motor con cable y pulsador en la pared, con un hilo para subir y otro para bajar. Pide también que llegue el neutro a la caja del pulsador y que la caja sea honda, para que quepa el módulo.',
+                        'Un motor que solo va con su mando, o con el wifi de su propia marca, depende de lo que esa marca deje conectar. Antes de comprarlo, mándanos el modelo.'
                     ]
                 },
                 {
@@ -64,6 +73,8 @@ export class UseCasesService {
             faqs: [
                 { pregunta: '¿Se puede automatizar una persiana que ya es eléctrica?', respuesta: 'Sí. Se le añade un módulo en la caja del pulsador y queda por horario y en el móvil.' },
                 { pregunta: '¿Y una persiana manual, de cinta?', respuesta: 'Primero hay que motorizarla, y eso lo hace un persianista. Después le añadimos el control.' },
+                { pregunta: '¿Ponéis vosotros el motor?', respuesta: 'No, el motor lo pone un persianista. Nosotros te decimos qué motor pedir y después ponemos el control.' },
+                { pregunta: '¿Se pueden mover con la voz o con Alexa?', respuesta: 'Sí, una vez que la persiana tiene motor y control. Dinos qué altavoz tienes y lo miramos.' },
                 { pregunta: '¿Hay que hacer obra?', respuesta: 'El módulo va dentro de la caja del pulsador. Depende del hueco que haya: lo vemos en una foto.' },
                 { pregunta: '¿Puedo bajarlas todas a la vez?', respuesta: 'Sí, con un botón en el móvil o en la pared, o a una hora fija.' },
                 { pregunta: '¿Siguen funcionando si se va internet?', respuesta: 'El pulsador de la pared sigue subiendo y bajando la persiana. Lo que no puedes hacer hasta que vuelva es moverlas desde fuera de casa.' },
@@ -82,11 +93,11 @@ export class UseCasesService {
             id: '5',
             slug: 'climatizacion-inteligente',
             titulo: 'Calefacción desde el móvil',
-            h1: 'Controla la calefacción de tu casa desde el móvil',
+            h1: 'Termostato wifi: controla la calefacción desde el móvil',
             subtitulo: 'Un termostato conectado y un cabezal en cada radiador: cada habitación con su temperatura.',
-            seoTitle: 'Calefacción desde el móvil en Zaragoza | Civitec Domótica',
-            metaDescription: 'Controla la caldera y los radiadores desde el móvil, con una temperatura en cada habitación. Miramos tu caldera y tus radiadores antes de darte precio. Zaragoza.',
-            seoKeywords: 'controlar calefacción desde el móvil, termostato inteligente zaragoza, calefacción por zonas, cabezales termostáticos inteligentes, encender calefacción a distancia, domótica calefacción',
+            seoTitle: 'Termostato wifi en Zaragoza: calefacción desde el móvil | Civitec',
+            metaDescription: 'Instalamos tu termostato wifi en Zaragoza: controla la caldera desde el móvil y pon una temperatura en cada habitación. Antes comprobamos que sirve para tu caldera.',
+            seoKeywords: 'termostato wifi, termostato wifi caldera, termostato inteligente zaragoza, controlar calefacción desde el móvil, calefacción por zonas, cabezales termostáticos inteligentes, encender calefacción a distancia, domótica calefacción',
             descripcion: 'La caldera y los radiadores se manejan desde el móvil, con una temperatura en cada habitación.',
             descripcionDetallada: 'Si en tu casa la calefacción es todo o nada, estás calentando habitaciones que no usas. Con un termostato conectado y un cabezal en cada radiador, cada habitación tiene su temperatura.',
             imagen: '/assets/images/usecase-climate.png',
@@ -99,6 +110,19 @@ export class UseCasesService {
                 { texto: 'El termostato de la pared sigue mandando a mano', icono: 'fa-hand-pointer' }
             ],
             apartados: [
+                {
+                    titulo: 'Qué termostato wifi sirve para tu caldera',
+                    parrafos: [
+                        'No todos sirven para todas. Depende de cómo le pide calor el termostato a la caldera: por cable, sin cables con un receptor, o con el sistema propio de la marca.',
+                        'Haz una foto del termostato que tienes, otra de los cables que lleva detrás si ya está suelto, y otra de la placa de la caldera. Con eso te decimos cuál va antes de que compres nada. No hace falta que abras la caldera.'
+                    ]
+                },
+                {
+                    titulo: '¿Basta con el termostato o hacen falta cabezales?',
+                    parrafos: [
+                        'Con solo el termostato enciendes, apagas y pones horarios desde el móvil, pero toda la casa va a la vez. Si quieres los dormitorios a una temperatura y el salón a otra, hace falta además un cabezal en cada radiador. Se puede empezar por el termostato y añadir los cabezales después, si eliges un sistema que los tenga.'
+                    ]
+                },
                 {
                     titulo: 'Enciende la calefacción antes de llegar',
                     parrafos: [
@@ -131,6 +155,7 @@ export class UseCasesService {
                 }
             ],
             faqs: [
+                { pregunta: '¿Y si mi calefacción es central o comunitaria?', respuesta: 'Ahí no mandas sobre la caldera, así que un termostato de caldera no sirve. Según la instalación se puede actuar en los radiadores de tu piso. Mándanos una foto de uno.' },
                 { pregunta: '¿Sirve con una caldera de gasóleo o de gas?', respuesta: 'Lo hemos montado con una de gasóleo. Para decirte si sirve la tuya necesitamos marca, modelo y una foto del termostato que tienes.' },
                 { pregunta: '¿Sirven mis radiadores?', respuesta: 'Depende de la llave. Si es termostática, el cabezal se cambia sin más. Si es manual, un fontanero tiene que cambiar la llave antes.' },
                 { pregunta: '¿Qué pasa si se va internet?', respuesta: 'La casa sigue calentando con el programa que tenía. Lo que no puedes hacer hasta que vuelva es cambiarlo desde fuera.' },
@@ -203,10 +228,76 @@ export class UseCasesService {
                 { texto: '¿Es para un negocio? Cámaras de seguridad y CCTV para locales', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Alarmas para negocios y tiendas', ruta: '/empresas/comercio' },
                 { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
+                { texto: 'Cerradura inteligente para tu puerta', ruta: '/domotica/cerradura-inteligente' },
                 { texto: 'Aviso de fugas de agua', ruta: '/domotica/control-fugas' },
                 { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }
             ],
             waTexto: 'una alarma o cámaras para mi casa'
+        },
+        {
+            id: '16',
+            slug: 'cerradura-inteligente',
+            titulo: 'Cerradura inteligente',
+            h1: 'Cerradura inteligente para abrir tu puerta sin llaves',
+            subtitulo: 'Abres con el móvil o con un código. Primero miramos tu puerta, porque no todas sirven.',
+            seoTitle: 'Cerradura inteligente en Zaragoza: instalación | Civitec Domótica',
+            metaDescription: 'Cerradura inteligente en Zaragoza para abrir con el móvil o con código. Con unas fotos de tu puerta y del bombín te decimos si sirve, antes de darte precio.',
+            seoKeywords: 'cerradura inteligente zaragoza, cerradura inteligente, cerradura electrónica puerta, cerradura con código, cerradura con móvil, cerradura inteligente puerta blindada',
+            descripcion: 'Abres la puerta de casa con el móvil o con un código, y sabes si está cerrada.',
+            descripcionDetallada: 'Muchas cerraduras inteligentes son un motor que se coloca por dentro de la puerta y gira la llave por ti. Por fuera la puerta se queda igual. Lo que decide si se puede poner es tu bombín, así que empezamos por ahí.',
+            imagen: '/assets/images/usecase_security_chalet.png',
+            imagenCard: '/assets/images/usecase-lock.webp',
+            icono: 'fa-key',
+            categoria: 'Seguridad',
+            beneficios: [
+                { texto: 'Abres y cierras desde el móvil', icono: 'fa-mobile-screen' },
+                { texto: 'Un código para quien tú digas, si pones teclado', icono: 'fa-keyboard' },
+                { texto: 'Ves si la puerta está cerrada sin volver a casa', icono: 'fa-lock' },
+                { texto: 'En la misma app que la alarma y las cámaras', icono: 'fa-layer-group' }
+            ],
+            apartados: [
+                {
+                    titulo: '¿Sirve para mi puerta?',
+                    parrafos: [
+                        'Depende del bombín, de la llave y del espacio que haya hasta el marco y la manilla. En algunos modelos el bombín tiene que poder abrirse desde fuera aunque haya una llave puesta por dentro. Si el tuyo no lo permite, se busca otro modelo o se cambia el bombín.',
+                        'Mándanos una foto de la puerta por dentro, otra del bombín de lado y otra de la llave. Con eso te decimos si sirve.'
+                    ],
+                    fuentes: [NUKI_COMPAT]
+                },
+                {
+                    titulo: 'Puertas blindadas, acorazadas y de varios puntos',
+                    parrafos: [
+                        'Hay modelos con fuerza para mover cerraduras de varios puntos, pero no lo damos por hecho en ninguna puerta blindada o acorazada. Lo confirmamos con la puerta delante antes de que compres nada.'
+                    ]
+                },
+                {
+                    titulo: 'Si se acaba la pila o se va internet',
+                    parrafos: [
+                        'Cada modelo se comporta de una forma, y te lo explicamos antes de elegir. Nuestra norma es que siempre quede otra manera de entrar, y la más sencilla es una llave.'
+                    ]
+                },
+                {
+                    titulo: 'La puerta del portal es otra cosa',
+                    parrafos: [
+                        'La cerradura abre la puerta de tu casa. La del portal depende del telefonillo del edificio: algunos se pueden abrir desde el móvil y otros no.'
+                    ]
+                }
+            ],
+            faqs: [
+                { pregunta: '¿Hay que cambiar la cerradura que tengo?', respuesta: 'Muchas veces no: el motor se coloca por dentro, sobre el bombín. En algunos casos hay que cambiar el bombín antes. Lo vemos en las fotos.' },
+                { pregunta: '¿Puedo seguir usando la llave?', respuesta: 'Depende del modelo y del bombín. Elegimos uno que te deje abrir también con llave.' },
+                { pregunta: '¿Puedo dar un código a la persona que limpia o a un familiar?', respuesta: 'Sí, con un modelo que lleve teclado. Cuando ya no haga falta, ese código se quita y deja de abrir.' },
+                { pregunta: '¿Se puede abrir con la huella?', respuesta: 'Hay modelos con lector de huella para casa. Para un negocio no lo recomendamos: la huella es un dato biométrico y hay alternativas con menos riesgo.' },
+                { pregunta: '¿Sirve para un piso turístico?', respuesta: 'Sí, y ahí conviene mirar también el telefonillo y el clima. Lo contamos en la página de apartamentos turísticos.' },
+                { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del modelo, de si llevas teclado y de si hay que cambiar el bombín. Te damos un presupuesto cerrado después de ver las fotos.' }
+            ],
+            relacionados: [
+                { texto: 'Cerraduras para apartamentos turísticos', ruta: '/empresas/apartamentos' },
+                { texto: 'Control de acceso para negocios', ruta: '/empresas/control-acceso' },
+                { texto: 'Alarmas para casa', ruta: '/domotica/seguridad-inteligente' },
+                { texto: 'Abrir el garaje con el móvil', ruta: '/domotica/abrir-garaje-movil' }
+            ],
+            waTexto: 'una cerradura inteligente'
         },
         {
             id: '3',
