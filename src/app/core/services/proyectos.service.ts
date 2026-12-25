@@ -29,7 +29,7 @@ const movil = { tipo: 'movil' as const, ancho: 780, alto: 1688 };
 export const PANELES: MedioCaso[] = [
     { ...movil, demo: true, src: 'assets/casos/panel-camaras.webp', alt: 'Panel en el móvil con la cámara de la entrada, la cerradura, la alarma y la cámara del salón', pie: 'Cámaras, cerradura y alarma' },
     { ...movil, demo: true, src: 'assets/casos/panel-energia.webp', alt: 'Panel en el móvil con la energía que va del sol, la red y la batería a la casa y al coche', pie: 'Placas, batería y coche' },
-    { ...movil, demo: true, src: 'assets/casos/panel-lavanderia.webp', alt: 'Panel en el móvil de una lavandería: luces, presencia, puerta, y si cada lavadora y secadora está en marcha', pie: 'Lavandería' },
+    { ...movil, demo: true, src: 'assets/casos/panel-lavanderia.webp', alt: 'Panel en el móvil de una lavandería: la cámara de la entrada y la de las máquinas, sin nadie, con las luces y la puerta', pie: 'Lavandería' },
     { ...movil, demo: true, src: 'assets/casos/panel-turistico.webp', alt: 'Panel en el móvil de un piso turístico con la reserva, el código del huésped, la cerradura y el clima', pie: 'Piso turístico' },
     { ...movil, demo: true, src: 'assets/casos/panel-comunidad.webp', alt: 'Panel en el móvil con el consumo del ascensor, la piscina, el garaje y el alumbrado de una comunidad', pie: 'Comunidad de vecinos' },
     { ...movil, demo: true, src: 'assets/casos/panel-oficina.webp', alt: 'Panel en el móvil con el consumo del clima, los servidores y los puestos de una oficina', pie: 'Oficina' }
@@ -197,7 +197,7 @@ export class ProyectosService {
                 'Las luces y la puerta se manejan sin ir al local.'
             ],
             enlace: { texto: 'Domótica para lavanderías', ruta: '/empresas/lavanderias' },
-            medios: [{ ...PANELES[2], pie: 'Nuestro panel de demostración para lavanderías, con datos simulados. Enseña más cosas de las que lleva este local.' }],
+            medios: [{ ...PANELES[2], pie: 'Nuestro panel de demostración para lavanderías, con datos simulados. Las cámaras son públicas y de otros locales, no de este.' }],
             ficha: {
                 titulo: 'Una lavandería sin personal que se maneja a distancia',
                 seoTitle: 'Domótica en una lavandería autoservicio: caso real | Civitec Domótica',
