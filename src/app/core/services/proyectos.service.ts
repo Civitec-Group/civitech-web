@@ -142,7 +142,7 @@ export class ProyectosService {
         {
             slug: 'alarma-en-el-movil',
             nombre: 'Nuestro panel de alarma',
-            resumen: 'Azul si la casa está protegida, amarillo si alguien entra y rojo si ha saltado. Y el aviso, en tu móvil.',
+            resumen: 'Azul si la casa está protegida, ámbar si alguien entra y rojo si ha saltado. Y el aviso, en tu móvil.',
             lugar: 'vivienda',
             sector: 'Nuestro panel',
             usos: ['seguridad'],
@@ -156,7 +156,7 @@ export class ProyectosService {
                 'Un panel propio en el móvil, en claro y en oscuro.'
             ],
             resultado: [
-                'Un color para cada estado: azul si está protegida, amarillo mientras hay tiempo de desarmar y rojo si ha saltado.',
+                'Un color para cada estado: azul si está protegida, ámbar mientras hay tiempo de desarmar y rojo si ha saltado.',
                 'Si te dejas una ventana abierta, lo ves antes de armar.',
                 'La alarma avisa en tu móvil. Sin permanencia y el equipo es tuyo.'
             ],

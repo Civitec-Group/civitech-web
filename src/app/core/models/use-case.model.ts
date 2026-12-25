@@ -32,7 +32,7 @@ export interface UseCase {
         fotos: { src: string; ancho: number; alto: number; alt: string; pie: string }[]; credito: string;
     };
     /** Caso real de /proyectos que lo enseña funcionando. */
-    caso?: { titulo: string; slug: string };
+    caso?: { titulo: string; slug: string; etiqueta?: string };
     /** Enlaces a páginas vecinas: otra intención de búsqueda, no la misma. */
     relacionados?: { texto: string; ruta: string }[];
     /** Final del mensaje de WhatsApp: «Hola, os escribo desde la web: me interesa <waTexto>.» */

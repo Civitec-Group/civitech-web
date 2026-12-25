@@ -121,7 +121,7 @@
     <!-- Caso real -->
     <div class="container section-caso" *ngIf="useCase.caso as caso">
         <a class="caso-real__link" [routerLink]="['/proyectos', caso.slug]">
-            <span class="caso-real__label">Caso real</span>
+            <span class="caso-real__label">{{ caso.etiqueta || 'Caso real' }}</span>
             <span class="caso-real__titulo">{{ caso.titulo }}</span>
             <span class="caso-real__ver">Ver el caso <i class="fas fa-arrow-right"></i></span>
         </a>

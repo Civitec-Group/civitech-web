@@ -45,7 +45,7 @@ export interface EmpresaSegmento {
     /** Preguntas frecuentes: se pintan antes del CTA y salen como FAQPage en el JSON-LD. */
     faqs?: PreguntaFrecuente[];
     /** Caso real de /proyectos (ancla = slug de su página), enlazado desde la página. */
-    caso?: { titulo: string; ancla: string };
+    caso?: { titulo: string; ancla: string; etiqueta?: string };
     /** Texto de la oferta en el JSON-LD Service. Por defecto, «Presupuesto gratuito en 24 horas desde que tenemos todos los datos.» (plazo confirmado por Xim el 30-nov-2026) */
     ofertaSchema?: string;
     /** Apartados de texto propios de la página (lo que la gente pregunta y no cabe en una tarjeta). */
@@ -530,7 +530,7 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿Cuánto se tarda en instalar la alarma de una tienda?', respuesta: 'Normalmente, un día para instalarla y otro para configurarla y dejarla probada. La fecha la acordamos contigo.' },
                 { pregunta: '¿Hay que cerrar la tienda para instalarlo?', respuesta: 'Lo hablamos en la visita y buscamos el día que menos te afecte.' }
             ],
-            caso: { titulo: 'Una lavandería sin personal que su dueño maneja a distancia', ancla: 'lavanderia-autoservicio' },
+            caso: { titulo: 'Una lavandería sin personal que se maneja a distancia', ancla: 'lavanderia-autoservicio' },
             comparativa: {
                 titulo: 'Qué pasa si alguien entra de noche',
                 columnas: ['Con nuestra alarma', 'Con una central receptora'],
@@ -796,7 +796,7 @@ export class EmpresaSegmentosService {
                 { texto: 'Trasteros', ruta: '/empresas/trasteros' },
                 { texto: 'Cámaras de seguridad para negocios', ruta: '/empresas/alarmas-camaras' }
             ],
-            caso: { titulo: 'Trasteros de alquiler sin repartir llaves', ancla: 'trasteros-con-codigo' },
+            caso: { titulo: 'Trasteros de alquiler sin repartir llaves', ancla: 'trasteros-con-codigo', etiqueta: 'Caso parecido' },
             waTexto: 'el control de acceso para un gimnasio'
         },
         {
@@ -872,12 +872,12 @@ export class EmpresaSegmentosService {
                 { icon: 'fa-bell-slash', titulo: 'La alarma que nadie conecta', desc: 'Si armarla depende de que el último se acuerde, hay noches que se queda sin poner.' },
                 { icon: 'fa-warehouse', titulo: 'Una nave grande y rincones sin ver', desc: 'Con cámaras fijas siempre queda una zona fuera de la imagen.' }
             ],
-            solucionIntro: 'Vemos la nave, las puertas y el cuadro. Lo que hemos montado en un taller industrial es esto.',
+            solucionIntro: 'Vemos la nave, las puertas y el cuadro. La entrada con tarjeta, las cámaras y la alarma ya las tenemos montadas en un taller industrial.',
             dispositivos: [
                 { icon: 'fa-id-card', nombre: 'Tarjeta para entrar', desc: 'Una por persona. Si se pierde o alguien se va, se da de baja y deja de abrir.' },
                 { icon: 'fa-video', nombre: 'Cámaras motorizadas', desc: 'Se mueven desde el móvil para mirar donde haga falta.' },
                 { icon: 'fa-shield-halved', nombre: 'Alarma que se arma sola', desc: 'Se conecta por horario, sin depender de que alguien se acuerde. El aviso te llega al móvil; no va a una central.' },
-                { icon: 'fa-clock', nombre: 'Luces y clima por horario', desc: 'Se apagan solos al terminar la jornada.' }
+                { icon: 'fa-clock', nombre: 'Luces y clima por horario', desc: 'Si los quieres, también se añaden: se apagan solos al terminar la jornada.' }
             ],
             comoFunciona: [
                 { paso: 1, titulo: 'Vemos la nave', desc: 'Puertas, cuadro eléctrico y zonas que quieres ver.' },

@@ -28,7 +28,7 @@ export class FaqCivitechComponent {
     },
     {
       question: '¿Cuánto tiempo tarda la instalación?',
-      answer: 'Para un piso estándar en Zaragoza, la instalación suele completarse en un solo día. Configuramos todo y te enseñamos a usarlo antes de irnos.'
+      answer: 'Depende de lo que lleve tu casa. Te lo decimos por escrito con el presupuesto. Lo configuramos todo y te enseñamos a usarlo antes de irnos.'
     },
     {
       question: '¿Tenéis soporte post-venta?',

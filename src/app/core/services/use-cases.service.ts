@@ -223,7 +223,7 @@ export class UseCasesService {
                 { pregunta: '¿Puedo poner una cámara que enfoque a la calle?', respuesta: 'De la calle solo se puede captar lo imprescindible para vigilar tu entrada. Lo tenemos en cuenta al decidir dónde va cada cámara.' },
                 { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende de la casa y del número de sensores y cámaras. El presupuesto es gratuito y cerrado.' }
             ],
-            caso: { titulo: 'Una alarma que se entiende de un vistazo', slug: 'alarma-en-el-movil' },
+            caso: { titulo: 'Una alarma que se entiende de un vistazo', slug: 'alarma-en-el-movil', etiqueta: 'Nuestro panel' },
             relacionados: [
                 { texto: '¿Es para un negocio? Cámaras de seguridad y CCTV para locales', ruta: '/empresas/alarmas-camaras' },
                 { texto: 'Alarmas para negocios y tiendas', ruta: '/empresas/comercio' },
