@@ -265,6 +265,13 @@ export class UseCasesService {
                     fuentes: [NUKI_COMPAT]
                 },
                 {
+                    titulo: 'Qué hacemos nosotros: instalar, configurar e integrar',
+                    parrafos: [
+                        'Instalamos la cerradura, la dejamos configurada con tus usuarios y tus códigos, y la conectamos con el resto de la casa.',
+                        'Si ya tienes otra plataforma o una cerradura puesta, dinos marca y modelo. Miramos si se puede integrar antes de darte precio.'
+                    ]
+                },
+                {
                     titulo: 'Puertas blindadas, acorazadas y de varios puntos',
                     parrafos: [
                         'Hay modelos con fuerza para mover cerraduras de varios puntos, pero no lo damos por hecho en ninguna puerta blindada o acorazada. Lo confirmamos con la puerta delante antes de que compres nada.'
