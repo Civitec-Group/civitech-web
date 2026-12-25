@@ -46,7 +46,7 @@ export class UseCasesService {
                 {
                     titulo: 'Si tu persiana es de cinta o de manivela',
                     parrafos: [
-                        'Primero hay que ponerle motor, y ese es un trabajo de persianista que nosotros no hacemos. Una vez motorizada, le añadimos el control.',
+                        'Primero hay que ponerle motor. Eso lo hace un persianista de confianza con el que trabajamos, y después nosotros le añadimos el control.',
                         'Si nos escribes antes de encargar el motor, te decimos qué pedir para que después se pueda automatizar sin volver a abrir la pared.'
                     ]
                 },
@@ -72,8 +72,8 @@ export class UseCasesService {
             ],
             faqs: [
                 { pregunta: '¿Se puede automatizar una persiana que ya es eléctrica?', respuesta: 'Sí. Se le añade un módulo en la caja del pulsador y queda por horario y en el móvil.' },
-                { pregunta: '¿Y una persiana manual, de cinta?', respuesta: 'Primero hay que motorizarla, y eso lo hace un persianista. Después le añadimos el control.' },
-                { pregunta: '¿Ponéis vosotros el motor?', respuesta: 'No, el motor lo pone un persianista. Nosotros te decimos qué motor pedir y después ponemos el control.' },
+                { pregunta: '¿Y una persiana manual, de cinta?', respuesta: 'Primero hay que motorizarla, y eso lo hace un persianista de confianza con el que trabajamos. Después le añadimos el control.' },
+                { pregunta: '¿Ponéis vosotros el motor?', respuesta: 'Lo pone un persianista de confianza con el que trabajamos. Si ya tienes el tuyo, te decimos qué motor pedir. Después ponemos nosotros el control.' },
                 { pregunta: '¿Se pueden mover con la voz o con Alexa?', respuesta: 'Sí, una vez que la persiana tiene motor y control. Dinos qué altavoz tienes y lo miramos.' },
                 { pregunta: '¿Hay que hacer obra?', respuesta: 'El módulo va dentro de la caja del pulsador. Depende del hueco que haya: lo vemos en una foto.' },
                 { pregunta: '¿Puedo bajarlas todas a la vez?', respuesta: 'Sí, con un botón en el móvil o en la pared, o a una hora fija.' },

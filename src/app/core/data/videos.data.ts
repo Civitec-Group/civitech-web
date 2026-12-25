@@ -26,11 +26,15 @@ export interface VideoDato {
     subidoISO: string;
     /** transcripcion visible, un parrafo/linea por entrada */
     transcripcion: string[];
+    /** caratula propia (ruta en /assets), si la de YouTube no convence */
+    caratula?: string;
 }
 
 export const VIDEOS: { [clave: string]: VideoDato } = {
     cerradura: {
         id: 'PGCBKFYYqSw',
+        // Fotograma del propio video (seg. 23), sin personas: lo pidio Xim el 25-dic.
+        caratula: '/assets/images/video-cerradura-codigo.jpg',
         titulo: 'Alquila tu piso sin entregar llaves: cerradura inteligente | Civitec Domótica Zaragoza',
         descripcion: 'Cómo alquilar un piso sin entregar llaves con una cerradura inteligente: generar un código de acceso y enviárselo al huésped, que el código deje de funcionar tras la estancia y recibir un aviso con cada acceso a la vivienda.',
         duracionISO: 'PT47S',

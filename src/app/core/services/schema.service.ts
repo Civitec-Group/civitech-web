@@ -159,7 +159,8 @@ export class SchemaService {
         duracionISO: string,
         subidoISO: string,
         paginaUrl: string,
-        transcripcion?: string[]
+        transcripcion?: string[],
+        caratula?: string
     }): SchemaOrgService {
         return {
             ...(video.transcripcion?.length ? { 'transcript': video.transcripcion.join(' ') } : {}),
@@ -168,7 +169,7 @@ export class SchemaService {
             'name': video.titulo,
             'description': video.descripcion,
             'thumbnailUrl': [
-                `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`
+                video.caratula ? `https://civitech.es${video.caratula}` : `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`
             ],
             'uploadDate': video.subidoISO,
             'duration': video.duracionISO,

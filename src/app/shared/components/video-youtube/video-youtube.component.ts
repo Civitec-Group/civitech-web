@@ -46,7 +46,7 @@ export class VideoYoutubeComponent implements OnChanges, OnDestroy {
       .map(dato => ({
         dato,
         titular: dato.titulo.split(' | ')[0],
-        caratula: `https://i.ytimg.com/vi/${dato.id}/oar2.jpg`,
+        caratula: dato.caratula || `https://i.ytimg.com/vi/${dato.id}/oar2.jpg`,
         embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${dato.id}?autoplay=1&rel=0`),
         abierto: false
       }));
@@ -59,7 +59,8 @@ export class VideoYoutubeComponent implements OnChanges, OnDestroy {
         duracionISO: v.dato.duracionISO,
         subidoISO: v.dato.subidoISO,
         paginaUrl: `${this.pagina}/`,
-        transcripcion: v.dato.transcripcion
+        transcripcion: v.dato.transcripcion,
+        caratula: v.dato.caratula
       }), id);
       this.esquemas.push(id);
     });

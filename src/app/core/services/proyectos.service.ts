@@ -382,7 +382,7 @@ export class ProyectosService {
                 'Cada zona del suelo radiante tiene su termostato, en la misma central que las persianas.'
             ],
             saber: [
-                'La persiana tiene que tener ya motor. Si es de cinta, antes hay que ponérselo, y eso lo hace un persianista.'
+                'La persiana tiene que tener ya motor. Si es de cinta, antes hay que ponérselo, y eso lo hace un persianista de confianza con el que trabajamos.'
             ],
             enlace: { texto: 'Persianas motorizadas y automáticas', ruta: '/domotica/persianas-automaticas' },
             ficha: {
