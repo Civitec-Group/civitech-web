@@ -38,7 +38,7 @@ export class UseCasesService {
             ],
             apartados: [
                 {
-                    titulo: 'Si tu persiana ya tiene motor',
+                    titulo: 'Domotizar persianas que ya tienen motor',
                     parrafos: [
                         'Es el caso sencillo y el que tenemos hecho en varias viviendas. Se coloca un módulo en la caja del pulsador y la persiana queda conectada. Que quepa depende del hueco de la caja: lo vemos en una foto antes de darte precio.'
                     ]

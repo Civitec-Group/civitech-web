@@ -130,7 +130,7 @@ export class ProyectosService {
                 { tipo: 'foto', src: 'assets/casos/calefaccion-cabezal.webp', alt: 'Cabezal termostático en la válvula de un radiador, marcando 23 grados', pie: 'Uno de los cinco cabezales, ya puesto en su radiador.', ancho: 788, alto: 1400 },
                 PANEL_CALEFACCION
             ],
-            enlace: { texto: 'Calefacción desde el móvil, por habitaciones', ruta: '/domotica/climatizacion-inteligente' },
+            enlace: { texto: 'Termostato wifi y calefacción por habitaciones', ruta: '/domotica/climatizacion-inteligente' },
             ficha: {
                 titulo: 'Calefacción por habitaciones en una casa con radiadores',
                 seoTitle: 'Calefacción por habitaciones en Zaragoza: caso real | Civitec Domótica',
@@ -381,7 +381,10 @@ export class ProyectosService {
                 'Las seis persianas se mueven desde el móvil.',
                 'Cada zona del suelo radiante tiene su termostato, en la misma central que las persianas.'
             ],
-            enlace: { texto: 'Persianas automáticas', ruta: '/domotica/persianas-automaticas' },
+            saber: [
+                'La persiana tiene que tener ya motor. Si es de cinta, antes hay que ponérselo, y eso lo hace un persianista.'
+            ],
+            enlace: { texto: 'Persianas motorizadas y automáticas', ruta: '/domotica/persianas-automaticas' },
             ficha: {
                 titulo: 'Persianas y suelo radiante en una sola central Yubii',
                 seoTitle: 'Yubii Home en una vivienda: persianas y suelo radiante | Civitec Domótica',
