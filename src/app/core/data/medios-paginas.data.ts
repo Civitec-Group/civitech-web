@@ -32,5 +32,10 @@ export const MEDIO_POR_USECASE: { [slug: string]: MedioCaso } = {
     'climatizacion-inteligente': PANEL_CALEFACCION,
     'seguridad-inteligente': ALARMA_3D,
     'cerradura-inteligente': demo(PANELES[0], 'de una casa'),
+    'energia-inteligente': {
+        tipo: 'movil', demo: true, src: 'assets/casos/panel-consumo.webp', ancho: 780, alto: 1688,
+        alt: 'Panel en el móvil con lo que gasta cada aparato en este momento y una gráfica del consumo por horas',
+        pie: 'Nuestro panel de demostración de una casa, con datos simulados.'
+    },
     'optimizacion-solar': demo(PANELES[1], 'de una casa con placas')
 };

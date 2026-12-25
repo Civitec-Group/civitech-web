@@ -245,8 +245,8 @@ export class UseCasesService {
             seoKeywords: 'cerradura inteligente zaragoza, cerradura inteligente, cerradura electrónica puerta, cerradura con código, cerradura con móvil, cerradura inteligente puerta blindada',
             descripcion: 'Abres la puerta de casa con el móvil o con un código, y sabes si está cerrada.',
             descripcionDetallada: 'Muchas cerraduras inteligentes son un motor que se coloca por dentro de la puerta y gira la llave por ti. Por fuera la puerta se queda igual. Lo que decide si se puede poner es tu bombín, así que empezamos por ahí.',
-            imagen: '/assets/images/usecase_security_chalet.png',
-            imagenCard: '/assets/images/usecase-lock.webp',
+            imagen: '/assets/images/video-cerradura-codigo.jpg',
+            imagenCard: '/assets/images/usecase-lock-teclado.webp',
             icono: 'fa-key',
             categoria: 'Seguridad',
             beneficios: [
@@ -427,7 +427,7 @@ export class UseCasesService {
             seoKeywords: 'medidor de consumo eléctrico casa, medir consumo eléctrico vivienda, monitor de energía hogar, saber qué gasta cada aparato, consumo eléctrico en el móvil',
             descripcion: 'Un medidor en el cuadro te enseña en el móvil cuánto gasta la casa y qué lo gasta.',
             descripcionDetallada: 'La factura dice cuánto has gastado, pero no en qué. Con un medidor en el cuadro eléctrico ves el consumo de la casa al momento y por días, y con un enchufe que mide sabes lo que gasta un aparato concreto.',
-            imagen: '/assets/images/usecase-solar.png',
+            imagen: '/assets/casos/knx-cuadro.webp',
             icono: 'fa-chart-line',
             categoria: 'Ahorro',
             beneficios: [
@@ -599,7 +599,7 @@ export class UseCasesService {
             seoKeywords: 'detector de fugas de agua, sensor de inundación wifi, aviso fuga de agua móvil, detector de agua casa, sensor fugas segunda residencia',
             descripcion: 'Sensores en el suelo que te avisan al móvil cuando detectan agua.',
             descripcionDetallada: 'Una fuga pequeña debajo del fregadero puede pasar días sin verse. Un sensor en el suelo detecta el agua y te manda un aviso al móvil, a ti y a quien tú digas.',
-            imagen: '/assets/images/usecase-leak.png',
+            imagen: '/assets/images/usecase-leak-suelo.webp',
             icono: 'fa-droplet-slash',
             categoria: 'Seguridad',
             beneficios: [

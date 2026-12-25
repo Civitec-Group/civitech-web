@@ -163,7 +163,7 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
 export const VIDEO_POR_USECASE: { [slug: string]: string[] } = {
     'seguridad-inteligente': ['alarma'],
     'cerradura-inteligente': ['cerradura'],
-    'confort': ['modulo', 'voz', 'navidad', 'tvninos', 'regalo'],
+    'confort': ['modulo', 'voz', 'tvninos'],
     'climatizacion-inteligente': ['calefaccion'],
     'optimizacion-solar': ['placas'],
     'persianas-automaticas': ['modulo']

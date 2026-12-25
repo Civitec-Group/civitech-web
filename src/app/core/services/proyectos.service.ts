@@ -29,7 +29,7 @@ const movil = { tipo: 'movil' as const, ancho: 780, alto: 1688 };
 export const PANELES: MedioCaso[] = [
     { ...movil, demo: true, src: 'assets/casos/panel-camaras.webp', alt: 'Panel en el móvil con la cámara de la entrada, la cerradura, la alarma y la cámara del salón', pie: 'Cámaras, cerradura y alarma' },
     { ...movil, demo: true, src: 'assets/casos/panel-energia.webp', alt: 'Panel en el móvil con la energía que va del sol, la red y la batería a la casa y al coche', pie: 'Placas, batería y coche' },
-    { ...movil, demo: true, src: 'assets/casos/panel-lavanderia.webp', alt: 'Panel en el móvil con el estado de las lavadoras y secadoras de una lavandería', pie: 'Lavandería' },
+    { ...movil, demo: true, src: 'assets/casos/panel-lavanderia.webp', alt: 'Panel en el móvil de una lavandería: luces, presencia, puerta, y si cada lavadora y secadora está en marcha', pie: 'Lavandería' },
     { ...movil, demo: true, src: 'assets/casos/panel-turistico.webp', alt: 'Panel en el móvil de un piso turístico con la reserva, el código del huésped, la cerradura y el clima', pie: 'Piso turístico' },
     { ...movil, demo: true, src: 'assets/casos/panel-comunidad.webp', alt: 'Panel en el móvil con el consumo del ascensor, la piscina, el garaje y el alumbrado de una comunidad', pie: 'Comunidad de vecinos' },
     { ...movil, demo: true, src: 'assets/casos/panel-oficina.webp', alt: 'Panel en el móvil con el consumo del clima, los servidores y los puestos de una oficina', pie: 'Oficina' }
@@ -244,7 +244,10 @@ export class ProyectosService {
             sector: 'Taller industrial',
             usos: ['accesos', 'seguridad'],
             sistemas: ['ha'],
-            medios: [{ ...PANELES[0], pie: 'Nuestro panel de demostración de una casa, con datos simulados: no es el del taller. La imagen de cámara es una vista de nuestra casa en 3D.' }],
+            medios: [
+                { ...movil, src: 'assets/casos/taller-alarma.webp', alt: 'Panel de alarma del taller en el móvil: protegida, todo cerrado, y debajo la cámara 1 con las furgonetas aparcadas dentro', pie: 'El panel real del taller. Hemos tapado los rótulos y las matrículas.' },
+                { ...movil, src: 'assets/casos/taller-acceso.webp', alt: 'Panel de accesos del taller en el móvil: nadie dentro, botón para abrir la puerta, alarma armada y registro del día', pie: 'El de accesos, un día festivo: nadie dentro y la alarma puesta.' }
+            ],
             tecnologias: ['Reolink', 'Frigate', 'Civitec Home'],
             problema: 'Hacía falta saber quién entra al taller y cuándo, y que la alarma no dependiera de que el último se acordara de ponerla.',
             instalado: [
