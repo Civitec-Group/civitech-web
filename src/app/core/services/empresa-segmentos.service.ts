@@ -410,7 +410,7 @@ export class EmpresaSegmentosService {
         {
             slug: 'control-acceso',
             nombre: 'Control de acceso',
-            seoTitle: 'Control de acceso en Zaragoza: código o tarjeta en la puerta',
+            seoTitle: 'Control de accesos en Zaragoza: código o tarjeta en la puerta',
             icon: 'fa-key',
             colorClass: 'verde',
             heroSubtitulo: 'Cada persona entra con su código o su tarjeta. Tú decides quién, y lo cambias desde el móvil.',
@@ -457,8 +457,8 @@ export class EmpresaSegmentosService {
                 }
             ],
             seo: {
-                title: 'Instalación de control de acceso en Zaragoza | Civitec Domótica',
-                description: 'Cada persona entra con su código o su tarjeta, y tú das y quitas accesos desde el móvil. Sin huella ni reconocimiento facial. Instalación en Zaragoza.',
+                title: 'Instalación de control de accesos en Zaragoza | Civitec Domótica',
+                description: 'Control de accesos para negocios en Zaragoza: cada persona entra con su código o su tarjeta y tú das y quitas accesos desde el móvil. Sin huella.',
                 keywords: 'instalación de control de accesos en zaragoza, control de acceso zaragoza, control de acceso con código, control de acceso con tarjeta, teclado para abrir puerta, control de acceso para empresas'
             },
             faqs: [
@@ -525,6 +525,8 @@ export class EmpresaSegmentosService {
                 { pregunta: '¿Puedo poner cámaras en la tienda?', respuesta: CAMARAS_NEGOCIO },
                 { pregunta: '¿Dónde se guardan las grabaciones?', respuesta: 'En un grabador dentro de tu local.' },
                 { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende del local. Como referencia, la persiana, las cámaras con grabador y todo junto en una app van de 2.000 a 3.000 € con IVA. El presupuesto de tu tienda es gratuito y por escrito.' },
+                { pregunta: '¿Sirve la alarma si cierro cada día a una hora distinta?', respuesta: 'Sí. No depende de un horario fijo: la pones desde el móvil al salir y la quitas al entrar.' },
+                { pregunta: '¿Cuánto se tarda en instalar la alarma de una tienda?', respuesta: 'Normalmente, un día para instalarla y otro para configurarla y dejarla probada. La fecha la acordamos contigo.' },
                 { pregunta: '¿Hay que cerrar la tienda para instalarlo?', respuesta: 'Lo hablamos en la visita y buscamos el día que menos te afecte.' }
             ],
             caso: { titulo: 'Una lavandería sin personal que su dueño maneja a distancia', ancla: 'lavanderia-autoservicio' },
