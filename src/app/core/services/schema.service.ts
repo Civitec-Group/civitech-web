@@ -15,65 +15,6 @@ export class SchemaService {
     constructor(@Inject(DOCUMENT) private document: Document) { }
 
     /**
-     * Schema de la organización Civitec Domótica
-     */
-    getOrganizationSchema(): SchemaOrgService {
-        return {
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            'name': 'Civitec Domótica',
-            'description': 'Especialistas en domótica profesional en Zaragoza. Automatización del hogar, optimización solar y control inteligente.',
-            'url': 'https://civitech.es',
-            'telephone': '+34624074920',
-            'email': 'info@civitech.es',
-            'address': {
-                '@type': 'PostalAddress',
-                'streetAddress': 'Calle de Nuestra Señora de Covadonga, 39',
-                'addressLocality': 'Zaragoza',
-                'addressRegion': 'Aragón',
-                'postalCode': '50017',
-                'addressCountry': 'ES'
-            },
-            'geo': {
-                '@type': 'GeoCoordinates',
-                'latitude': 41.6488,
-                'longitude': -0.8891
-            },
-            'areaServed': [
-                {
-                    '@type': 'City',
-                    'name': 'Zaragoza'
-                },
-                {
-                    '@type': 'AdministrativeArea',
-                    'name': 'Aragón'
-                }
-            ],
-            'priceRange': '$$',
-            'openingHoursSpecification': {
-                '@type': 'OpeningHoursSpecification',
-                'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                'opens': '00:00',
-                'closes': '23:59'
-            },
-            'sameAs': [
-                'https://www.facebook.com/profile.php?id=61567649371468',
-                'https://www.instagram.com/civitec.domotica',
-                'https://www.tiktok.com/@civitech.es',
-                'https://www.linkedin.com/company/civitech-es',
-                'https://www.youtube.com/@civitec-domotica'
-            ],
-            'aggregateRating': {
-                '@type': 'AggregateRating',
-                'ratingValue': '5.0',
-                'reviewCount': '6',
-                'bestRating': '5',
-                'worstRating': '1'
-            }
-        };
-    }
-
-    /**
      * Schema para un caso de uso / servicio de domótica
      */
     getServiceSchema(useCase: any): SchemaOrgService {

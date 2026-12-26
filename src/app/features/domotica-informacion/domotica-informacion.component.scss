@@ -85,3 +85,8 @@
     border-color: white;
   }
 }
+
+.hero-whatsapp {
+  display: block; width: fit-content; margin: 8px auto 0; padding: 12px; color: white;
+  text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+}

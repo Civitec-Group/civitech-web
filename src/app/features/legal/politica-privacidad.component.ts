@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
       <div class="container">
         <h1 class="page-title">Política de Privacidad</h1>
         <div class="legal-content">
-          <p class="last-updated">Última actualización: 15 de septiembre de 2026</p>
+          <p class="last-updated">Última actualización: 26 de diciembre de 2026</p>
 
           <section>
             <h2>1. Responsable del Tratamiento</h2>
@@ -28,6 +28,16 @@ import { Component } from '@angular/core';
               <li><strong>Datos de navegación:</strong> dirección IP, tipo de navegador, sistema operativo, páginas visitadas, tiempo de permanencia, referer. Detalle completo en nuestra <a routerLink="/politica-cookies">Política de Cookies</a>.</li>
               <li><strong>Datos de comunicaciones:</strong> registro de correos, llamadas y mensajes de WhatsApp o Telegram intercambiados con nosotros, con la finalidad exclusiva de dar continuidad al servicio.</li>
               <li><strong>Datos de terceros integrados con nuestros propios sistemas:</strong> cuando el cliente autoriza expresamente la conexión de sus perfiles de terceros (por ejemplo, su ficha de Google Business Profile, sus cuentas de LinkedIn, Instagram, Facebook o Google Analytics) usaremos únicamente los tokens de autorización necesarios para publicar contenido o leer estadísticas en su nombre, y en ningún caso accederemos a más datos de los que el propio scope OAuth otorga.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Si nos escribe desde la web</h2>
+            <p>Estos son los servicios por los que pasan sus datos cuando contacta con nosotros desde este sitio:</p>
+            <ul>
+              <li><strong>Formulario de contacto:</strong> nombre, apellidos, correo, teléfono y mensaje se envían a Web3Forms (api.web3forms.com), que nos los hace llegar por correo electrónico, y a nuestro propio sistema (n8n.civitech.es), que los registra en nuestro CRM (Odoo). Con ellos va la página desde la que escribe y cómo llegó a la web.</li>
+              <li><strong>WhatsApp:</strong> los botones de WhatsApp abren una conversación en esa aplicación, que tiene su propia política de privacidad. Tratamos los mensajes que nos envíe para atender su consulta.</li>
+              <li><strong>Medición de visitas:</strong> Google Analytics y Google Tag Manager solo se cargan si acepta las cookies de medición. Si las rechaza, no se cargan.</li>
             </ul>
           </section>
 

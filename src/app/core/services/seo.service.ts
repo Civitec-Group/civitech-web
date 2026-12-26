@@ -44,6 +44,9 @@ export class SeoService {
     }
 
     updateSeo(config: SeoConfig): void {
+        // Los que comparten el enlace piden la imagen con dirección completa
+        const imagen = config.image ? new URL(config.image, `${this.baseUrl}/`).href : this.defaultImage;
+
         // Update title
         this.titleService.setTitle(config.title);
 
@@ -58,7 +61,7 @@ export class SeoService {
         this.metaService.updateTag({ property: 'og:site_name', content: 'Civitec Domótica' });
         this.metaService.updateTag({ property: 'og:title', content: config.title });
         this.metaService.updateTag({ property: 'og:description', content: config.description });
-        this.metaService.updateTag({ property: 'og:image', content: config.image || this.defaultImage });
+        this.metaService.updateTag({ property: 'og:image', content: imagen });
         this.metaService.updateTag({ property: 'og:url', content: config.url || this.baseUrl });
         this.metaService.updateTag({ property: 'og:locale', content: 'es_ES' });
 
@@ -66,7 +69,7 @@ export class SeoService {
         this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
         this.metaService.updateTag({ name: 'twitter:title', content: config.title });
         this.metaService.updateTag({ name: 'twitter:description', content: config.description });
-        this.metaService.updateTag({ name: 'twitter:image', content: config.image || this.defaultImage });
+        this.metaService.updateTag({ name: 'twitter:image', content: imagen });
 
         // Geo tags for local SEO
         this.metaService.updateTag({ name: 'geo.region', content: 'ES-Z' });

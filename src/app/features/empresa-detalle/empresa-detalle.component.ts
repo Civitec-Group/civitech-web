@@ -47,6 +47,7 @@ export class EmpresaDetalleComponent implements OnInit, OnDestroy {
                 title: s.seo.title,
                 description: s.seo.description,
                 keywords: s.seo.keywords,
+                image: MEDIO_POR_EMPRESA[slug]?.src,
                 url: `https://civitech.es/empresas/${slug}`
             });
 

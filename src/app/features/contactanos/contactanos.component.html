@@ -1,16 +1,14 @@
-<banner-civitech imageUrl='/../../../assets/images/contact2.webp'
-    mensaje="Pide tu presupuesto" textoBoton="Ver Proyectos" urlBoton="/proyectos"
-    whatsappTexto="Pídeme presupuesto por WhatsApp" [isH1]="true">
-</banner-civitech>
-
-<separador-civitech title='Cuéntanos qué quieres controlar' data-aos="fade-up"></separador-civitech>
-
-<formulario-contacto-civitech data-aos="fade-up"></formulario-contacto-civitech>
-
-<p class="ver-precios">¿Quieres hacerte una idea antes? <a routerLink="/precios-domotica">Mira cuánto cuesta</a></p>
-
-<ng-container *ngIf="opiniones.length">
-<separador-civitech title='Lo que opinan de nosotros' data-aos="fade-up"></separador-civitech>
-
-<carrousel-opiniones-civitech [opiniones]="opiniones" data-aos="fade-up"></carrousel-opiniones-civitech>
-</ng-container>
+<section class="contacto">
+    <div class="contacto__ancho">
+        <div class="contacto__texto">
+            <h1>Pide tu presupuesto</h1>
+            <p class="contacto__entrada">Cuéntanos qué quieres controlar. Presupuesto gratuito en 24 horas desde que tenemos todos los datos.</p>
+            <div class="contacto__directo">
+                <a class="principal" [href]="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+                <a href="tel:+34624074920"><i class="fas fa-phone" aria-hidden="true"></i> 624 074 920</a>
+            </div>
+            <p class="contacto__precios">¿Quieres hacerte una idea antes? <a routerLink="/precios-domotica">Mira cuánto cuesta</a></p>
+        </div>
+        <formulario-contacto-civitech></formulario-contacto-civitech>
+    </div>
+</section>

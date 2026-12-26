@@ -6,8 +6,8 @@
 
 <!-- Browser-only interactive widgets (not needed for SSR) -->
 <ng-container *ngIf="isBrowser">
-  <!-- WhatsApp Floating Button -->
-  <whatsapp-button [class.con-aviso]="consentimiento.aviso$ | async"></whatsapp-button>
+  <!-- En /contactanos no: tapa los campos en el móvil y la página ya tiene su botón de WhatsApp -->
+  <whatsapp-button *ngIf="!enContacto" [class.con-aviso]="consentimiento.aviso$ | async"></whatsapp-button>
 
   <!-- Transparency/GDPR -->
   <app-cookie-banner></app-cookie-banner>

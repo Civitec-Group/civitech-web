@@ -12,12 +12,13 @@
   <div class="hero-content justify-content-center align-items-center">
     <h1>Soluciones de domótica para tu casa</h1>
     <p>Persianas, calefacción, alarma, luces, placas y más, en un mismo sistema que manejas desde el móvil</p>
-    <button class="boton-proyectos" (click)="navigate()">Conoce más acerca de nosotros</button>
+    <a class="boton-proyectos" routerLink="/contactanos">Pide presupuesto</a>
+    <a class="hero-whatsapp" [href]="whatsapp" target="_blank" rel="noopener">o escríbenos por WhatsApp</a>
   </div>
 </div>
 <domotica-civitech data-aos="fade-up"></domotica-civitech>
 <app-sistemas></app-sistemas>
 <app-ecosystem-grid></app-ecosystem-grid>
-<tecnologia-civitech data-aos="fade-up" mensaje="Vive la experiencia de un hogar automatizado" boton="Ver Proyectos"
-  urlBoton="/proyectos"></tecnologia-civitech>
+<tecnologia-civitech data-aos="fade-up" mensaje="Dinos qué quieres controlar y te decimos qué hace falta." boton="Pide presupuesto"
+  urlBoton="/contactanos"></tecnologia-civitech>
 <mensaje-civitech data-aos="fade-up"></mensaje-civitech>

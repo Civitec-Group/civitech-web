@@ -1,27 +1,36 @@
-@import "../../../styles.scss";
+@import '../../../styles/variables';
 
-.proyectos-content
-{
-  padding: 50px ;
-  background-color: $primary-color;
-  background-image: url('/../../../assets/images/home_fondoAmarillo.png');
-  text-align: center;
-  background-size: cover;
-  flex-direction: column;
-  box-sizing: border-box;
-  display: flex;
-  place-content: center flex-start;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-family: 'Hanken Grotesk', sans-serif;
+.contacto { background: $dark-bg; padding: 112px 0 72px; color: #fff; font-family: $font-secondary; }
+
+.contacto__ancho {
+  max-width: 1112px; margin: 0 auto; padding: 0 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 64px; align-items: start;
 }
 
-.boton-proyectos
-{
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
+h1 {
+  font-family: $font-primary; font-weight: 800; color: #fff; letter-spacing: -0.015em;
+  font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; margin: 0 0 16px;
 }
 
-.ver-precios { text-align: center; margin: 24px 16px 56px; font-size: 1.05rem; a { color: #0068F8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } }
+.contacto__entrada { font-size: 1.12rem; line-height: 1.6; color: rgba(255, 255, 255, .82); margin: 0 0 28px; max-width: 460px; }
+
+.contacto__directo {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, .45); border-radius: 8px; color: #fff; font-family: $font-primary; font-weight: 700;
+    text-decoration: none; transition: background .15s ease;
+    &:hover { background: rgba(255, 255, 255, .1); }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  }
+  a.principal { background: $p-500; border-color: $p-500; &:hover { background: $p-600; } }
+}
+
+.contacto__precios { margin: 28px 0 0; color: rgba(255, 255, 255, .82); a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } }
+
+@media (max-width: 860px) {
+  .contacto { padding: 96px 0 48px; }
+  .contacto__ancho { grid-template-columns: minmax(0, 1fr); }
+  .contacto__entrada { margin-bottom: 20px; }
+  .contacto__precios { margin-top: 20px; }
+}

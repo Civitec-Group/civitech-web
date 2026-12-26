@@ -1,4 +1,4 @@
-<div class="container-fluid contacto-formulario-content d-flex justify-content-center">
+<div class="contacto-formulario-content">
   <div class="contact-form">
     <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" (submit)="onFormSubmit($event)">
       <!-- Clave de acceso de Web3Forms -->
@@ -8,41 +8,34 @@
       <!-- Origen del lead en una linea legible: viaja en el correo de Web3Forms. Lo rellena onFormSubmit. -->
       <input type="hidden" name="origen" value="" />
 
-      <div class="row" data-aos="fade-up" data-aos-delay="200">
-        <div class="col-md-6 mb-3 item-contact" data-aos="fade-up" data-aos-delay="300">
+      <div class="row">
+        <div class="col-md-6 mb-3 item-contact">
           <label for="nombre">Nombre*</label>
-          <input name="name" id="nombre" type="text" class="form-control" required />
+          <input name="name" id="nombre" type="text" autocomplete="given-name" class="form-control" required />
         </div>
-        <div class="col-md-6 mb-3 item-contact" data-aos="fade-up" data-aos-delay="400">
+        <div class="col-md-6 mb-3 item-contact">
           <label for="apellido">Apellidos</label>
-          <input name="apellido" id="apellido" type="text" class="form-control" />
+          <input name="apellido" id="apellido" type="text" autocomplete="family-name" class="form-control" />
         </div>
-        <div class="col-md-6 mb-3 item-contact" data-aos="fade-up" data-aos-delay="500">
+        <div class="col-md-6 mb-3 item-contact">
           <label for="correo">Correo electrónico*</label>
-          <input name="email" id="correo" type="email" class="form-control" required />
+          <input name="email" id="correo" type="email" autocomplete="email" class="form-control" required />
         </div>
-        <div class="col-md-6 mb-3 item-contact" data-aos="fade-up" data-aos-delay="600">
+        <div class="col-md-6 mb-3 item-contact">
           <label for="telefono">Teléfono*</label>
-          <input name="telefono" id="telefono" type="tel" class="form-control" required />
+          <input name="telefono" id="telefono" type="tel" autocomplete="tel" class="form-control" required />
         </div>
-        <div class="col-md-12 mb-3 item-contact" data-aos="fade-up" data-aos-delay="700">
-          <label for="mensaje">Mensaje</label>
+        <div class="col-md-12 mb-3 item-contact">
+          <label for="mensaje">Qué quieres controlar</label>
           <textarea name="message" id="mensaje" class="form-control" rows="4"></textarea>
         </div>
-        <div class="col-12 mb-2 d-flex align-items-center item-contact-terminos justify-content-start"
-          data-aos="fade-up" data-aos-delay="800">
-          <input type="checkbox" name="privacidad" value="sí" required />
-          <label class="ms-2">Tengo más de 14 años, he leído y acepto la <a routerLink="/politica-privacidad"
+        <div class="col-12 mb-2 d-flex align-items-center item-contact-terminos justify-content-start">
+          <input type="checkbox" id="privacidad" name="privacidad" value="sí" required />
+          <label class="ms-2" for="privacidad">He leído y acepto la <a routerLink="/politica-privacidad"
               target="_blank" class="text-decoration-underline text-dark fw-bold">Política de Privacidad</a>*</label>
         </div>
-        <div class="col-12 mb-3 d-flex align-items-center item-contact-politica justify-content-start"
-          data-aos="fade-up" data-aos-delay="900">
-          <input type="checkbox" name="terminos" value="sí" required />
-          <label class="ms-2">He leído y acepto los <a routerLink="/aviso-legal" target="_blank"
-              class="text-decoration-underline text-dark fw-bold">Términos de Servicio</a>*</label>
-        </div>
-        <div class="col-12" data-aos="zoom-in" data-aos-delay="1000">
-          <button id="btnEnviar" type="submit" class="btn-enviar">Enviar</button>
+        <div class="col-12">
+          <button id="btnEnviar" type="submit" class="btn-enviar">Pedir presupuesto</button>
         </div>
       </div>
     </form>
