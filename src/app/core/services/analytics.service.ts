@@ -12,30 +12,13 @@ export class AnalyticsService {
 
     constructor(private router: Router) { }
 
-    /**
-     * Initialize Google Analytics 4
-     * TODO: Reemplazar 'G-XXXXXXXXXX' con tu ID de Google Analytics real
-     */
-    init(trackingId: string = 'G-XXXXXXXXXX'): void {
+    /** Escucha los cambios de página. Solo se mide si hay permiso: sin él, gtag no existe (index.html). */
+    init(): void {
         if (this.initialized) {
             return;
         }
-
-        // Check if gtag is already loaded via index.html
-        if (typeof (window as any).gtag !== 'undefined') {
-            console.log('Google Analytics already initialized via index.html');
-            this.initialized = true;
-            this.listenForRouteChanges();
-            return;
-        }
-
-        // Check if gtag is available from index.html
-        if (typeof (window as any).gtag !== 'undefined') {
-            this.initialized = true;
-            this.listenForRouteChanges();
-        } else {
-            console.warn('Google Analytics not loaded');
-        }
+        this.initialized = true;
+        this.listenForRouteChanges();
     }
 
     /**

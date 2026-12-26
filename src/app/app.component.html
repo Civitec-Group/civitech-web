@@ -7,11 +7,8 @@
 <!-- Browser-only interactive widgets (not needed for SSR) -->
 <ng-container *ngIf="isBrowser">
   <!-- WhatsApp Floating Button -->
-  <whatsapp-button></whatsapp-button>
+  <whatsapp-button [class.con-aviso]="consentimiento.aviso$ | async"></whatsapp-button>
 
   <!-- Transparency/GDPR -->
   <app-cookie-banner></app-cookie-banner>
-
-  <!-- Asistente. En la portada no: allí manda el WhatsApp. -->
-  <app-chatbot *ngIf="!enPortada"></app-chatbot>
 </ng-container>

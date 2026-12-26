@@ -4,7 +4,7 @@
       <div class="col-md-7">
         <div class="row">
           <div class="col-md-4 text-start">
-            <img class="img_footer_logo" src="/../../../assets/images/logo_civitec_domotica_blanco.png" alt="Logo Civitec Domótica Blanco">
+            <img class="img_footer_logo" src="/../../../assets/images/logo_civitec_domotica_blanco.webp" alt="Logo Civitec Domótica Blanco">
             <div class="siguenos">
               <p><b class="color-white titulo">Siguenos</b></p>
               <p class="redes">
@@ -170,6 +170,8 @@
               <li><a href="#" (click)="navigateTo('/politica-privacidad'); $event.preventDefault();"
                   routerLink="/politica-privacidad" class="text-decoration-none color-gris">Política de privacidad</a>
               </li>
+              <li><a href="#" (click)="cambiarCookies(); $event.preventDefault();"
+                  class="text-decoration-none color-gris">Cambiar mis cookies</a></li>
             </ul>
           </div>
         </div>
@@ -187,37 +189,6 @@
           <span class="tech-badge"><i class="fas fa-project-diagram"></i> MQTT</span>
           <span class="tech-badge"><i class="fas fa-network-wired"></i> Matter</span>
           <span class="tech-badge"><i class="fas fa-server"></i> Local Control</span>
-        </div>
-
-        <!-- Habitissimo Widgets Section -->
-        <div class="habitissimo-container mt-5 p-4 mx-auto rounded-4 text-center"
-          style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); max-width: 900px;">
-          <p class="color-white mb-4 fw-bold"
-            style="letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem;">Perfiles y Casos de Éxito
-            Validados</p>
-
-          <div class="d-flex flex-column justify-content-center align-items-center gap-4">
-
-            <!-- Sello -->
-            <div class="habitissimo-profile-wrapper">
-              <div id="habitissimo-habitissimo_profile">
-                <!-- Se oculta el texto con font-size para que el iframe inyectado siga siendo visible en el flujo del DOM -->
-                <a href="https://www.habitissimo.es/pro/civitech" target="_blank"
-                  style="font-size: 0; color: transparent; text-decoration: none; display: block;">Civitec Domótica en
-                  Habitissimo</a>
-              </div>
-            </div>
-
-            <!-- Proyectos -->
-            <div class="habitissimo-photos-wrapper">
-              <div id="habitissimo-habitissimo_photos">
-                <a href="https://www.habitissimo.es/pro/civitech" target="_blank"
-                  style="font-size: 0; color: transparent; text-decoration: none; display: block;">Proyectos de
-                  Civitec Domótica</a>
-              </div>
-            </div>
-
-          </div>
         </div>
       </div>
     </div>

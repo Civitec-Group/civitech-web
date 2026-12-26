@@ -9,6 +9,9 @@ import { isPlatformBrowser } from '@angular/common';
  * una visita nueva llega con campana (algun utm, gclid o fbclid). Al enviar el formulario, esos
  * campos viajan al webhook de n8n `lead-civitech-web`, que los pasa al lead de Odoo.
  *
+ * Desde el 26-dic-2026 solo se guarda en el navegador si se aceptan las cookies (consentimiento.service.ts).
+ * Sin permiso vive en memoria: vale para esa visita y se pierde al cerrar o recargar.
+ *
  * Los nombres de campo son un CONTRATO con el flujo de n8n: no cambiarlos sin cambiar el flujo.
  * Nada de esto puede romper la pagina: todo va en try/catch y solo en el navegador.
  */
@@ -34,6 +37,7 @@ export interface OrigenLead {
 @Injectable({ providedIn: 'root' })
 export class OrigenService {
   private isBrowser: boolean;
+  private memoria: { [k: string]: unknown } | null = null;
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -53,10 +57,19 @@ export class OrigenService {
       o['landing_page'] = (window.location.pathname + window.location.search).slice(0, 500);
       o['first_seen'] = new Date().toISOString();
       o['expira'] = Date.now() + DIAS * 24 * 60 * 60 * 1000;
-      localStorage.setItem(CLAVE, JSON.stringify(o));
+      this.memoria = o;
+      if (localStorage.getItem('civitec_cookies') === 'si') this.persistir();
     } catch {
       // sin localStorage (modo privado, bloqueado): no se guarda origen y la web sigue igual
     }
+  }
+
+  persistir(): void {
+    try { if (this.memoria) localStorage.setItem(CLAVE, JSON.stringify(this.memoria)); } catch { /* nada */ }
+  }
+
+  olvidar(): void {
+    try { localStorage.removeItem(CLAVE); } catch { /* nada */ }
   }
 
   /** Campos que se anaden al envio del formulario. Siempre devuelve todas las claves. */
@@ -84,6 +97,7 @@ export class OrigenService {
 
   private leer(): { [k: string]: unknown } | null {
     if (!this.isBrowser) return null;
+    if (this.memoria) return this.memoria;
     try {
       const raw = localStorage.getItem(CLAVE);
       if (!raw) return null;

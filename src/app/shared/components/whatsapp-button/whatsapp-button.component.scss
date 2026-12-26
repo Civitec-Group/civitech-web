@@ -91,3 +91,6 @@
         opacity: 0;
     }
 }
+
+// Con el aviso de cookies abajo, el botón se pone encima
+:host(.con-aviso) .whatsapp-container { bottom: 92px; @media (max-width: 768px) { bottom: 136px; } }

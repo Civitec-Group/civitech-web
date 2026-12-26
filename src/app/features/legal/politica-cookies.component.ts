@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
       <div class="container">
         <h1 class="page-title">Política de Cookies</h1>
         <div class="legal-content">
-          <p class="last-updated">Última actualización: Enero 2026</p>
+          <p class="last-updated">Última actualización: diciembre de 2026</p>
 
           <section>
             <h2>1. ¿Qué son las cookies?</h2>
@@ -15,22 +15,23 @@ import { Component } from '@angular/core';
           </section>
 
           <section>
-            <h2>2. Cookies que utilizamos</h2>
-            <p>Este sitio web utiliza las siguientes cookies:</p>
+            <h2>2. Lo que usamos, y cuándo</h2>
+            <p><strong>Siempre, porque hace falta para recordar su elección:</strong></p>
             <ul>
-              <li><strong>Cookies Técnicas (Estrictamente necesarias):</strong> Necesarias para el funcionamiento básico de la web, como mantener la sesión segura o recordar sus preferencias de privacidad.</li>
-              <li><strong>Cookies Analíticas (Opcionales):</strong> Utilizamos Google Analytics y herramientas similares para entender cómo los usuarios interactúan con nuestra web de forma anónima (páginas visitadas, tiempo de estancia).</li>
+              <li><strong>civitec_cookies</strong> (almacenamiento del navegador, de esta web): guarda si aceptó o rechazó las cookies.</li>
             </ul>
+            <p><strong>Solo si pulsa «Aceptar»:</strong></p>
+            <ul>
+              <li><strong>_ga</strong> y <strong>_ga_45C2R9F4RE</strong> (Google Analytics): distinguen una visita de otra y nos dicen qué páginas se ven. Duran hasta 2 años.</li>
+              <li><strong>civitec_origen</strong> (almacenamiento del navegador, de esta web): recuerda 30 días desde dónde llegó, por ejemplo un buscador o una red social. Si nos envía el formulario, ese dato viaja con él.</li>
+            </ul>
+            <p><strong>Solo si pone en marcha un vídeo:</strong> se carga el reproductor de YouTube, de Google, que puede guardar datos en su navegador.</p>
           </section>
 
           <section>
-            <h2>3. Desactivación de cookies</h2>
-            <p>Puede usted permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador (Chrome, Firefox, Safari, Edge).</p>
-          </section>
-
-          <section>
-            <h2>4. Consentimiento</h2>
-            <p>Al utilizar este sitio web, usted acepta la instalación y uso de las cookies. Puede retirar su consentimiento en cualquier momento eliminando las cookies de su navegador.</p>
+            <h2>3. Aceptar, rechazar y cambiar de opinión</h2>
+            <p>Hasta que no pulsa «Aceptar» no se carga Google Analytics. Si pulsa «Rechazar», la web funciona igual.</p>
+            <p>Puede cambiar su elección cuando quiera con el enlace «Cambiar mis cookies», al pie de todas las páginas. También puede borrar las cookies desde la configuración de su navegador.</p>
           </section>
         </div>
       </div>

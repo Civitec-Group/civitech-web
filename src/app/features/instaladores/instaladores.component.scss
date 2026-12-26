@@ -178,7 +178,7 @@ $color-success-dark: #059669;
             width: 100%;
             height: 100%;
             border-radius: $radius-xl;
-            background: url('/assets/images/dashboard_mi_hogar.png') center/cover no-repeat;
+            background: url('/assets/images/dashboard_mi_hogar.webp') center/cover no-repeat;
         }
     }
 }
@@ -247,7 +247,7 @@ $color-success-dark: #059669;
         // box-shadow: $shadow-lg; // Removed to let image float or just clean
         box-shadow: none; // Using filter drop-shadow often better? sticky with box-shadow
         box-shadow: $shadow-xl;
-        background: url('/assets/images/luxury_smart_home.png') center/cover no-repeat;
+        background: url('/assets/images/luxury_smart_home.webp') center/cover no-repeat;
     }
 }
 
@@ -508,7 +508,7 @@ $color-success-dark: #059669;
         min-height: 600px;
         border-radius: $radius-2xl;
         box-shadow: $shadow-xl;
-        background: url('/assets/images/partnership_collaboration.png') center/cover no-repeat;
+        background: url('/assets/images/partnership_collaboration.webp') center/cover no-repeat;
     }
 }
 

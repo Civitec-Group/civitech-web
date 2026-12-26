@@ -24,12 +24,12 @@ export class DomoticaInformacionComponent {
       resenia: 'Nos especializamos en Domotica con enfoque en estilo, funcionalidad y soluciones tecnológicas. '
     },
     {
-      src: '../../../../assets/images/cliente3.jpg',
+      src: '../../../../assets/images/cliente3.webp',
       nombre: 'Monitorización de Consumo Chalet en Montecanal (Zaragoza)',
       resenia: 'Nos especializamos en Domotica con enfoque en estilo, funcionalidad y soluciones tecnológicas. '
     },
     {
-      src: '../../../../assets/images/cliente2.jpg',
+      src: '../../../../assets/images/cliente2.webp',
       nombre: 'Domotización Ático en Centro Zaragoza',
       resenia: 'Nos especializamos en Domotica con enfoque en estilo, funcionalidad y soluciones tecnológicas. '
     }

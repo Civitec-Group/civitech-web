@@ -27,7 +27,7 @@ export class UseCasesService {
             seoKeywords: 'motorizar persianas, motor persiana, persianas motorizadas zaragoza, automatizar persianas, persianas automáticas zaragoza, domotizar persianas eléctricas, persianas con el móvil, módulo para persianas, persianas inteligentes',
             descripcion: 'Las persianas que ya tienen motor suben y bajan por horario, desde el móvil o todas a la vez.',
             descripcionDetallada: 'Una persiana eléctrica se maneja con su pulsador y nada más. Con un módulo en la caja de ese pulsador, la misma persiana pasa a obedecer también a un horario, al móvil y a un botón que las baja todas. El pulsador de la pared sigue funcionando igual.',
-            imagen: '/assets/images/usecase-blinds.png',
+            imagen: '/assets/images/usecase-blinds.webp',
             icono: 'fa-window-maximize',
             categoria: 'Confort',
             beneficios: [
@@ -100,7 +100,7 @@ export class UseCasesService {
             seoKeywords: 'termostato wifi, termostato wifi caldera, termostato inteligente zaragoza, controlar calefacción desde el móvil, calefacción por zonas, cabezales termostáticos inteligentes, encender calefacción a distancia, domótica calefacción',
             descripcion: 'La caldera y los radiadores se manejan desde el móvil, con una temperatura en cada habitación.',
             descripcionDetallada: 'Si en tu casa la calefacción es todo o nada, estás calentando habitaciones que no usas. Con un termostato conectado y un cabezal en cada radiador, cada habitación tiene su temperatura.',
-            imagen: '/assets/images/usecase-climate.png',
+            imagen: '/assets/images/usecase-climate.webp',
             icono: 'fa-temperature-high',
             categoria: 'Ahorro',
             beneficios: [
@@ -317,7 +317,7 @@ export class UseCasesService {
             seoKeywords: 'luces inteligentes casa, domotizar luces sin cambiar interruptores, apagar todas las luces con un botón, control por voz casa, escenas de iluminación, interruptores inteligentes',
             descripcion: 'Las luces de siempre, también desde el móvil, por horario o con la voz. Y un botón que lo apaga todo al salir.',
             descripcionDetallada: 'No hace falta cambiar las lámparas ni los interruptores. Con un módulo detrás del interruptor, la luz se sigue encendiendo como siempre y además responde al móvil, a un horario, a la voz y a un botón que apaga toda la casa.',
-            imagen: '/assets/images/usecase-lighting.png',
+            imagen: '/assets/images/usecase-lighting.webp',
             icono: 'fa-couch',
             categoria: 'Bienestar',
             beneficios: [
@@ -365,7 +365,7 @@ export class UseCasesService {
             seoKeywords: 'aprovechar excedentes placas solares, gestor de excedentes solares, domótica placas solares, encender termo con excedentes, autoconsumo domótica, excedentes fotovoltaicos',
             descripcion: 'Cuando a las placas les sobra sol, el termo o el aire se encienden solos.',
             descripcionDetallada: 'Con placas en el tejado, a mediodía sobra energía y por la noche se compra. Leemos el inversor y, cuando sobra, la casa enciende lo que más gasta: el termo eléctrico o el aire acondicionado.',
-            imagen: '/assets/images/solar-dashboard.png',
+            imagen: '/assets/images/solar-dashboard.webp',
             video: 'assets/videos/excedente-solar.mp4',
             icono: 'fa-solar-panel',
             categoria: 'Ahorro',
@@ -483,7 +483,7 @@ export class UseCasesService {
             seoKeywords: 'yubii home, yubii home instalador, nice yubii home, yubii home zaragoza, central yubii home, domótica nice',
             descripcion: 'La central de Nice. La tenemos funcionando en una vivienda con persianas y suelo radiante.',
             descripcionDetallada: 'Yubii Home es la central de domótica de Nice. La tenemos funcionando en una vivienda con seis persianas y suelo radiante en cinco zonas, todo desde la misma central y la misma app.',
-            imagen: '/assets/images/persianas-control.png',
+            imagen: '/assets/images/persianas-control.webp',
             icono: 'fa-house-signal',
             categoria: 'Sistema',
             apartados: [
@@ -643,7 +643,7 @@ export class UseCasesService {
             seoKeywords: 'cargador coche eléctrico domótica, integrar cargador coche eléctrico, cargar coche con excedentes solares, soporte cargador circutor',
             descripcion: 'No instalamos el punto de recarga. Damos soporte a cargadores y miramos cómo encajarlo con la casa.',
             descripcionDetallada: 'Preferimos decirlo al principio: la instalación del punto de recarga la hace un electricista autorizado, no nosotros. Lo que sí hacemos es dar soporte en remoto a cargadores Circutor y estudiar si tu cargador se puede leer y manejar desde el sistema de la casa.',
-            imagen: '/assets/images/usecase-ev-charging.png',
+            imagen: '/assets/images/usecase-ev-charging.webp',
             icono: 'fa-charging-station',
             categoria: 'Ahorro',
             apartados: [
@@ -689,7 +689,7 @@ export class UseCasesService {
             seoKeywords: 'wifi para domótica, red para casa domótica, domótica wifi o cable, router para domótica, cobertura wifi casa domótica',
             descripcion: 'El paso cero: qué router hay, qué hay conectado y dónde no llega la wifi.',
             descripcionDetallada: 'Muchos fallos que parecen de la domótica son de la red: un aparato que se desconecta, una cámara que se corta, un mando que tarda. Por eso, antes de instalar nada, hacemos inventario de la red de la casa.',
-            imagen: '/assets/images/usecase-wifi.png',
+            imagen: '/assets/images/usecase-wifi.webp',
             icono: 'fa-wifi',
             categoria: 'Infraestructura',
             apartados: [

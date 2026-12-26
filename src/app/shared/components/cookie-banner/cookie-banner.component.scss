@@ -1,152 +1,25 @@
-@import '../../../../styles/variables';
+.aviso {
+  position: fixed; inset: auto 0 0 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center; gap: 12px 24px;
+  padding: 12px 24px; background: #fff; color: #1f2937;
+  border-top: 1px solid #d1d5db; box-shadow: 0 -4px 16px rgba(0, 0, 0, .12);
 
-.cookie-banner {
-    position: fixed;
-    bottom: 2rem;
-    left: 2rem;
-    right: 2rem;
-    max-width: 700px;
-    margin: 0 auto;
-    background: rgba(20, 20, 20, 0.95); // Dark premium bg
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: $spacing-6;
-    border-radius: $radius-xl;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 99999;
-    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-
-    @include responsive($breakpoint-md) {
-        bottom: 0;
-        left: 0;
-        right: 0;
-        max-width: 100%;
-        border-radius: $radius-xl $radius-xl 0 0;
-        padding: $spacing-4;
-    }
+  p { margin: 0; font-size: 15px; line-height: 1.4; }
+  a { color: #003DD6; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 }
 
-@keyframes slideUp {
-    from {
-        transform: translateY(100px);
-        opacity: 0;
-    }
+.aviso__botones { display: flex; gap: 8px; flex: none; }
 
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
+// Los dos iguales a propósito: rechazar tiene que ser tan fácil como aceptar
+button {
+  min-height: 44px; padding: 0 20px; border: 1px solid #003DD6; border-radius: 8px;
+  background: #fff; color: #003DD6; font-size: 15px; font-weight: 600; cursor: pointer;
+
+  &:hover { background: #003DD6; color: #fff; }
+  &:focus-visible { outline: 3px solid #1f2937; outline-offset: 2px; }
 }
 
-.cookie-content {
-    display: flex;
-    align-items: center;
-    gap: $spacing-5;
-
-    @include responsive($breakpoint-sm) {
-        flex-direction: column;
-        text-align: center;
-        gap: $spacing-3;
-    }
-}
-
-.cookie-icon {
-    font-size: 2rem;
-    color: #fff;
-    background: linear-gradient(135deg, #003DD6, #800000);
-    width: 56px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0, 61, 214, 0.3);
-}
-
-.cookie-text {
-    flex-grow: 1;
-
-    h4 {
-        margin-bottom: 4px;
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: #fff;
-        letter-spacing: -0.01em;
-    }
-
-    p {
-        font-size: 0.9rem;
-        color: #b0b0b0;
-        margin: 0;
-        line-height: 1.5;
-
-        a {
-            color: #fff;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 2px;
-            transition: color 0.2s;
-
-            &:hover {
-                color: #ffcccc;
-            }
-        }
-    }
-}
-
-.cookie-actions {
-    display: flex;
-    gap: $spacing-3;
-    min-width: 260px;
-
-    @include responsive($breakpoint-sm) {
-        width: 100%;
-        gap: $spacing-2;
-
-        button {
-            flex: 1;
-        }
-    }
-}
-
-.btn-accept {
-    @extend %btn-modern;
-    background: #fff !important;
-    color: #000 !important;
-    border: none;
-    padding: 10px 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-
-    &:hover {
-        background: #f0f0f0 !important;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
-    }
-}
-
-.btn-decline {
-    @extend %btn-modern;
-    background: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    color: #fff !important;
-    padding: 10px 20px;
-    font-weight: 500;
-    font-size: 0.9rem;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.05) !important;
-        border-color: rgba(255, 255, 255, 0.4) !important;
-        color: #fff !important;
-    }
+@media (max-width: 768px) {
+  .aviso { flex-direction: column; align-items: stretch; padding: 12px 16px; }
+  .aviso__botones button { flex: 1; }
 }

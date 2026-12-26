@@ -47,7 +47,7 @@ export class VideoYoutubeComponent implements OnChanges, OnDestroy {
         dato,
         titular: dato.titulo.split(' | ')[0],
         caratula: dato.caratula || `https://i.ytimg.com/vi/${dato.id}/oar2.jpg`,
-        embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${dato.id}?autoplay=1&rel=0`),
+        embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube-nocookie.com/embed/${dato.id}?autoplay=1&rel=0`),
         abierto: false
       }));
     this.videos.forEach(v => {

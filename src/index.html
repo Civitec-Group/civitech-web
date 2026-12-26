@@ -103,35 +103,33 @@
   }
   </script>
 
-  <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-45C2R9F4RE"></script>
+  <!-- Medición (GA4 y Tag Manager): SOLO con permiso. La llama consentimiento.service.ts al aceptar,
+       y aquí mismo si ya se aceptó en otra visita. Sin permiso no existe gtag ni se pide nada a Google. -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-45C2R9F4RE', { 'send_page_view': false });
+    window.cargarMedicion = function () {
+      if (window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-45C2R9F4RE', { 'send_page_view': false });
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      ['gtag/js?id=G-45C2R9F4RE', 'gtm.js?id=GTM-PTG7SW83'].forEach(function (r) {
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/' + r;
+        document.head.appendChild(s);
+      });
+    };
+    try { if (localStorage.getItem('civitec_cookies') === 'si') window.cargarMedicion(); } catch (e) { }
   </script>
 
   <!-- Conversiones: clic en WhatsApp / teléfono -> evento GA4 (marcar como evento clave en GA4) -->
   <script>
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a'); if (!a || typeof gtag !== 'function') return;
+      var a = e.target.closest && e.target.closest('a'); if (!a || typeof window.gtag !== 'function') return;
       var h = a.getAttribute('href') || '';
       if (h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp') > -1) { gtag('event', 'whatsapp_click', { event_category: 'lead', event_label: location.pathname }); }
       else if (h.indexOf('tel:') === 0) { gtag('event', 'call_click', { event_category: 'lead', event_label: location.pathname }); }
     });
   </script>
-
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PTG7SW83');</script>
-  <!-- End Google Tag Manager -->
 
   <!-- Mobile & PWA -->
   <meta name="theme-color" content="#003DD6">
@@ -179,10 +177,6 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTG7SW83" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <app-root></app-root>
 
   <!-- Lightbox galería: tocar una foto la abre grande -->

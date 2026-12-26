@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Router } from '@angular/router';
 import { SeoService } from './core/services/seo.service';
 import { AnalyticsService } from './core/services/analytics.service';
+import { ConsentimientoService } from './core/services/consentimiento.service';
 import { OrigenService } from './core/services/origen.service';
 
 @Component({
@@ -14,19 +14,17 @@ export class AppComponent implements OnInit {
   title = 'Civitech.Web';
   isBrowser: boolean;
 
-  urlPrincipal: string = '/../../../../assets/images/contact_3.jpg';
+  urlPrincipal: string = '/../../../../assets/images/contact_3.webp';
 
   constructor(
-    private router: Router,
     private seoService: SeoService,
     private analyticsService: AnalyticsService,
     private origenService: OrigenService,
+    public consentimiento: ConsentimientoService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
-
-  get enPortada(): boolean { return this.router.url.split(/[?#]/)[0] === '/'; }
 
   ngOnInit(): void {
     // La ficha de empresa (LocalBusiness) va estática en index.html: no se inyecta otra.
@@ -37,7 +35,7 @@ export class AppComponent implements OnInit {
       this.origenService.capturar();
 
       // Initialize Google Analytics
-      this.analyticsService.init('G-45C2R9F4RE');
+      this.analyticsService.init();
 
       // Initialize Animate on Scroll
       import('aos').then(AOS => {
