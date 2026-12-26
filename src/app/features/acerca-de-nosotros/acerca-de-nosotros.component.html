@@ -1,44 +1,26 @@
-<banner-civitech imageUrl='/../../../assets/images/contact_3.jpg'
-  videoUrl="https://videos.pexels.com/video-files/7578546/7578546-hd_1920_1080_30fps.mp4"
-  mensaje="Domótica en Zaragoza para casas y negocios" textoBoton="Pide presupuesto"
-  urlBoton="/contactanos" [isH1]="true">
-</banner-civitech>
-
-<app-casa-dia titulo="Un día en una casa con domótica"
-  intro="Llegas, te acuestas, amanece y te vas. La casa hace lo suyo en cada momento, y tú solo intervienes cuando quieres.">
+<!-- Primera vista: nuestra casa en 3D. Antes era un vídeo de banco con un recuadro encima. -->
+<app-casa-dia [esH1]="true" [portada]="true" titulo="Domótica en Zaragoza para casas y negocios"
+  intro="Luces, persianas, calefacción, alarma y cámaras en una sola app. Lo instalamos, lo dejamos probado y te damos soporte.">
+  <div class="acciones">
+    <a routerLink="/contactanos" class="boton">Pide presupuesto</a>
+    <a routerLink="/proyectos" class="boton boton--linea">Ver casos reales</a>
+  </div>
 </app-casa-dia>
 
-<!-- Cómo funciona: 3 pasos + móvil real -->
-<section data-aos="fade-up" style="padding:64px 20px;background:#fff">
-  <div style="max-width:1060px;margin:0 auto;background:#f5f7fa;border:1px solid #eaeef3;border-radius:24px;padding:clamp(30px,5vw,60px)">
-    <div style="text-align:center;margin:0 auto 46px;max-width:640px">
-      <p style="text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;color:#003DD6;margin:0 0 10px">Civitec Home</p>
-      <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 12px;color:#0f131c">Tu casa entera, en tu bolsillo</h2>
-      <p style="color:#5a6472;line-height:1.6;margin:0">Así funciona Civitec Home, nuestro sistema: luces, persianas, clima y energía desde una sola app, o con la voz.</p>
-    </div>
-    <div class="como-grid" style="display:grid;grid-template-columns:1fr minmax(250px,440px);gap:56px;align-items:center">
-      <div>
-        <div style="display:flex;gap:18px;margin-bottom:24px;text-align:left">
-          <div style="flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,61,214,.09);display:flex;align-items:center;justify-content:center;color:#003DD6;font-size:1.25rem"><i class="fas fa-microchip"></i></div>
-          <div><p style="margin:0 0 4px;font-weight:700;color:#0f131c"><span style="color:#003DD6">1.</span> Instalamos el hub</p><p style="margin:0;color:#5a6472;font-size:.95rem;line-height:1.5">Un mini-PC en tu cuadro eléctrico. Sin obras y sin depender de la nube.</p></div>
-        </div>
-        <div style="display:flex;gap:18px;margin-bottom:24px;text-align:left">
-          <div style="flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,61,214,.09);display:flex;align-items:center;justify-content:center;color:#003DD6;font-size:1.25rem"><i class="fas fa-diagram-project"></i></div>
-          <div><p style="margin:0 0 4px;font-weight:700;color:#0f131c"><span style="color:#003DD6">2.</span> Conectamos tus dispositivos</p><p style="margin:0;color:#5a6472;font-size:.95rem;line-height:1.5">Luces, persianas, clima, cámaras, energía… lo que ya tienes o lo que instalamos nuevo.</p></div>
-        </div>
-        <div style="display:flex;gap:18px;margin-bottom:30px;text-align:left">
-          <div style="flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,61,214,.09);display:flex;align-items:center;justify-content:center;color:#003DD6;font-size:1.25rem"><i class="fas fa-mobile-screen-button"></i></div>
-          <div><p style="margin:0 0 4px;font-weight:700;color:#0f131c"><span style="color:#003DD6">3.</span> Lo controlas todo</p><p style="margin:0;color:#5a6472;font-size:.95rem;line-height:1.5">Desde el móvil o con la voz. Automatiza escenas y olvídate: la casa reacciona sola.</p></div>
-        </div>
-        <a href="https://wa.me/34624074920?text=Hola,%20quiero%20probar%20una%20demo%20gratis%20de%20Civitec%20Dom%C3%B3tica" target="_blank" rel="noopener" style="display:inline-block;background:#003DD6;color:#fff;font-weight:700;padding:.85rem 1.8rem;border-radius:6px;text-decoration:none">Solicita demo gratis</a>
-      </div>
-      <div style="text-align:center">
-        <div class="dos-moviles">
-          <app-medio-caso [medio]="movilCasa"></app-medio-caso>
-          <app-medio-caso [medio]="movilCamaras"></app-medio-caso>
-        </div>
+<section class="que">
+  <div class="ancho que__rejilla">
+    <div>
+      <h2>Qué instalamos en tu casa</h2>
+      <p class="intro">Empieza por lo que más te haga falta y añade el resto cuando quieras. Todo va a la misma app.</p>
+      <ul class="que__lista">
+        <li *ngFor="let q of enCasa"><a [routerLink]="q.ruta"><strong>{{ q.nombre }}</strong><span>{{ q.texto }}</span></a></li>
+      </ul>
+      <div class="enlaces">
+        <a routerLink="/domotica-informacion">Ver todos los servicios</a>
+        <a routerLink="/precios-domotica">Cuánto cuesta</a>
       </div>
     </div>
+    <app-medio-caso class="que__movil" [medio]="movilCasa"></app-medio-caso>
   </div>
 </section>
 
@@ -64,191 +46,32 @@
 
 <app-sistemas></app-sistemas>
 
-<!-- CTA Demo -->
-<section data-aos="fade-up" style="padding:72px 20px;background:#003DD6;color:#fff;text-align:center">
-  <div style="max-width:760px;margin:0 auto">
-    <h2 style="color:#fff;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15;margin:0 0 14px">¿Quieres verlo funcionando antes de decidir?</h2>
-    <p style="opacity:.92;margin:0 0 28px;line-height:1.6">Te damos acceso a una <b>demo real</b> de una vivienda o de un negocio, según lo tuyo. Pruébala tú mismo desde el móvil: luces, persianas, consumo en tiempo real.</p>
-    <a href="https://wa.me/34624074920?text=Hola,%20quiero%20probar%20una%20demo%20gratis%20de%20Civitec%20Dom%C3%B3tica" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#003DD6;font-weight:700;padding:1rem 2.2rem;border-radius:6px;text-decoration:none">Solicita demo gratis</a>
+<section class="empresas">
+  <div class="ancho">
+    <h2>Y en tu negocio</h2>
+    <p class="intro">Cámaras, alarma, accesos, luces y clima, manejados desde el móvil.</p>
+    <ul class="empresas__lista">
+      <li *ngFor="let e of enEmpresas"><a [routerLink]="e.ruta"><strong>{{ e.nombre }}</strong><span>{{ e.texto }}</span></a></li>
+    </ul>
+    <div class="enlaces">
+      <a routerLink="/empresas">Ver todos los negocios</a>
+      <a routerLink="/empresas/alarmas-camaras">Cámaras y alarmas</a>
+      <a routerLink="/empresas/control-acceso">Control de acceso</a>
+    </div>
   </div>
 </section>
 
-<div class="beneficios-content">
-  <div class="container">
-    <div class="row align-items-center">
-      <!-- Grid of Benefits -->
-      <div class="col-lg-7">
-        <div class="beneficios-grid">
-          <div class="card-beneficio" data-aos="zoom-in" data-aos-delay="100">
-            <div class="container-icon-beneficio">
-              <i class="fas fa-rocket"></i>
-            </div>
-            <p class="titulo">Innovación y evolución</p>
-            <p>Siempre al día con las últimas tecnologías para mejorar la experiencia del usuario.</p>
-          </div>
-
-          <div class="card-beneficio" data-aos="zoom-in" data-aos-delay="200">
-            <div class="container-icon-beneficio">
-              <i class="fas fa-bullhorn"></i>
-            </div>
-            <p class="titulo">Limpio y por partes</p>
-            <p>Puedes empezar por una cosa y añadir el resto cuando quieras.</p>
-          </div>
-
-          <div class="card-beneficio" data-aos="zoom-in" data-aos-delay="300">
-            <div class="container-icon-beneficio">
-              <i class="fas fa-bolt"></i>
-            </div>
-            <p class="titulo">Ahorro energético</p>
-            <p>Ves qué gasta la casa y programas los aparatos para que no gasten de más.</p>
-          </div>
-
-          <div class="card-beneficio" data-aos="zoom-in" data-aos-delay="400">
-            <div class="container-icon-beneficio">
-              <i class="fas fa-house-signal"></i>
-            </div>
-            <p class="titulo">Flexibilidad total</p>
-            <p>Independencia de fabricantes: adaptamos cualquier sistema a tus necesidades reales.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Message -->
-      <div class="col-lg-5" data-aos="fade-left" data-aos-delay="500">
-        <div class="mensaje-beneficio">
-          <i class="fas fa-quote-left"></i>
-          <h2>Domótica en Zaragoza: ¿Qué beneficios tendrás en tu hogar?</h2>
-          <p>Con Civitec Domótica, tu hogar será más cómodo, seguro y eficiente. Controla luces, persianas, calefacción y
-            alarmas
-            desde una app única. Ahorra energía con automatizaciones y refuerza la seguridad con sensores inteligentes.
-            Instalación rápida, flexible y escalable.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ============================================================ -->
-<!-- SECCIÓN: NUESTROS SERVICIOS                                   -->
-<!-- ============================================================ -->
-<section class="servicios-home-section">
-  <div class="container servicios-container">
-
-    <div class="servicios-header" data-aos="fade-up">
-      <span class="servicios-eyebrow">Lo que hacemos</span>
-      <h2 class="servicios-title">Nuestros <span class="servicios-highlight">Servicios</span></h2>
-      <p class="servicios-subtitle">Selecciona el servicio que más te interesa y descubre cómo podemos transformar tu
-        hogar o negocio.</p>
-    </div>
-
-    <div class="servicios-grid">
-
-      <a routerLink="/domotica/energia-inteligente" class="servicio-card" data-aos="fade-up" data-aos-delay="0">
-        <div class="servicio-icon-wrap"><i class="fas fa-solar-panel"></i></div>
-        <div class="servicio-body">
-          <h3>Energía Inteligente</h3>
-          <p>Ves lo que producen tus placas y pones en marcha los aparatos cuando te sobra energía.</p>
-        </div>
-        <span class="servicio-cta">Ver más <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-      <a routerLink="/domotica/seguridad-inteligente" class="servicio-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="servicio-icon-wrap"><i class="fas fa-shield-halved"></i></div>
-        <div class="servicio-body">
-          <h3>Seguridad Inteligente</h3>
-          <p>Alarma y cámaras con el aviso en tu móvil y la grabación en tu casa.</p>
-        </div>
-        <span class="servicio-cta">Ver más <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-      <a routerLink="/domotica/confort" class="servicio-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="servicio-icon-wrap"><i class="fas fa-couch"></i></div>
-        <div class="servicio-body">
-          <h3>Confort y Estilo de Vida</h3>
-          <p>Iluminación circadiana, escenas de cine y control por voz en cualquier rincón del hogar.</p>
-        </div>
-        <span class="servicio-cta">Ver más <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-    </div>
-
-    <div class="servicios-cta-bottom" data-aos="fade-up">
-      <a routerLink="/domotica-informacion" class="btn-ver-todos">
-        Ver todos los servicios <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ============================================================ -->
-<!-- SECCIÓN: SOLUCIONES PARA EMPRESAS                            -->
-<!-- ============================================================ -->
-<section class="servicios-home-section empresas-home-section">
-  <div class="container servicios-container">
-
-    <div class="servicios-header" data-aos="fade-up">
-      <span class="servicios-eyebrow">Para negocios</span>
-      <h2 class="servicios-title">Soluciones para <span class="servicios-highlight">Empresas</span></h2>
-      <p class="servicios-subtitle">Control total de tu negocio desde el móvil.</p>
-    </div>
-
-    <div class="servicios-grid">
-
-      <a routerLink="/empresas/hoteles" class="servicio-card" data-aos="fade-up" data-aos-delay="0">
-        <div class="servicio-icon-wrap"><i class="fas fa-bed"></i></div>
-        <div class="servicio-body">
-          <h3>Hoteles</h3>
-          <p>Control de temperatura por habitación, monitorización de consumo real y un panel único para el gestor.
-          </p>
-        </div>
-        <span class="servicio-cta">Ver solución <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-      <a routerLink="/empresas/hosteleria" class="servicio-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="servicio-icon-wrap"><i class="fas fa-utensils"></i></div>
-        <div class="servicio-body">
-          <h3>Hostelería</h3>
-          <p>Escenas de iluminación automáticas, climatización por zonas y cámaras de seguridad con grabación en el local.
-          </p>
-        </div>
-        <span class="servicio-cta">Ver solución <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-      <a routerLink="/empresas/lavanderias" class="servicio-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="servicio-icon-wrap"><i class="fas fa-shirt"></i></div>
-        <div class="servicio-body">
-          <h3>Lavanderías</h3>
-          <p>Puerta, luces, cámaras y alarma de noche. Gestiona tu lavandería desde el
-            móvil.</p>
-        </div>
-        <span class="servicio-cta">Ver solución <i class="fas fa-arrow-right"></i></span>
-      </a>
-
-    </div>
-
-    <div class="servicios-cta-bottom" data-aos="fade-up">
-      <a routerLink="/empresas" class="btn-ver-todos">
-        Ver todas las soluciones para empresas <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- Sección Ecosistema de Integraciones -->
-<app-ecosystem-grid></app-ecosystem-grid>
-
-<tecnologia-civitech mensaje="Encuentra todo lo que necesitas" boton="Contáctanos" urlBoton="/contactanos"
-  data-aos="fade-up"></tecnologia-civitech>
-
-<mensaje-civitech data-aos="fade-up"></mensaje-civitech>
 <app-faq-civitech></app-faq-civitech>
 
-<br><br>
+<section class="cierre">
+  <div class="ancho">
+    <h2>¿Quieres verlo funcionando antes de decidir?</h2>
+    <p>Te damos acceso a una demo de una vivienda o de un negocio, para que la manejes desde tu móvil.</p>
+    <div class="acciones">
+      <a href="https://wa.me/34624074920?text=Hola,%20quiero%20probar%20una%20demo%20gratis%20de%20Civitec%20Dom%C3%B3tica" target="_blank" rel="noopener" class="boton boton--blanco">Pide la demo por WhatsApp</a>
+      <a routerLink="/contactanos" class="boton boton--linea">Pide presupuesto</a>
+    </div>
+  </div>
+</section>
 
-<!-- Testimonios retirados: solo reseñas REALES (Google Business Profile). Reactivar cuando se muestren
-     reseñas verificables via widget/API de Google. Testimonios inventados = ilegales en ES + penalización. -->
+<!-- Sin testimonios a propósito: solo reseñas reales de la ficha de Google, cuando se puedan mostrar verificadas. -->

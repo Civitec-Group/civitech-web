@@ -1,5 +1,6 @@
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
 import { SeoService } from './core/services/seo.service';
 import { AnalyticsService } from './core/services/analytics.service';
 import { OrigenService } from './core/services/origen.service';
@@ -16,6 +17,7 @@ export class AppComponent implements OnInit {
   urlPrincipal: string = '/../../../../assets/images/contact_3.jpg';
 
   constructor(
+    private router: Router,
     private seoService: SeoService,
     private analyticsService: AnalyticsService,
     private origenService: OrigenService,
@@ -23,6 +25,8 @@ export class AppComponent implements OnInit {
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
+
+  get enPortada(): boolean { return this.router.url.split(/[?#]/)[0] === '/'; }
 
   ngOnInit(): void {
     // La ficha de empresa (LocalBusiness) va estática en index.html: no se inyecta otra.

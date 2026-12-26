@@ -1,9 +1,10 @@
-<section class="casa">
+<section class="casa" [class.casa--portada]="portada">
   <div class="casa__marco">
     <div class="casa__texto">
       <h1 *ngIf="esH1; else subtitulo">{{ titulo }}</h1>
       <ng-template #subtitulo><h2>{{ titulo }}</h2></ng-template>
       <p class="casa__intro">{{ intro }}</p>
+      <ng-content></ng-content>
     </div>
 
     <div class="casa__escena">

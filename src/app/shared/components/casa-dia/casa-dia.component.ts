@@ -16,6 +16,8 @@ export class CasaDiaComponent implements AfterViewInit, OnDestroy {
     @Input() titulo = '';
     @Input() intro = '';
     @Input() esH1 = false;
+    /** Primera vista de la web: momentos en una fila debajo y sin su texto en el móvil. */
+    @Input() portada = false;
 
     @ViewChild('video') videoRef?: ElementRef<HTMLVideoElement>;
 

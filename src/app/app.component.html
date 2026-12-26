@@ -12,6 +12,6 @@
   <!-- Transparency/GDPR -->
   <app-cookie-banner></app-cookie-banner>
 
-  <!-- AI Chatbot -->
-  <app-chatbot></app-chatbot>
+  <!-- Asistente. En la portada no: allí manda el WhatsApp. -->
+  <app-chatbot *ngIf="!enPortada"></app-chatbot>
 </ng-container>
