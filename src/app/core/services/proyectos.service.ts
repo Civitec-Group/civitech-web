@@ -28,7 +28,7 @@ const movil = { tipo: 'movil' as const, ancho: 780, alto: 1688 };
 /** Paneles de nuestras demostraciones. Datos simulados; las imágenes de cámara son vistas de la casa 3D. */
 export const PANELES: MedioCaso[] = [
     { ...movil, demo: true, src: 'assets/casos/panel-camaras.webp', alt: 'Panel en el móvil con la cámara de la entrada, la cerradura, la alarma y la cámara del salón', pie: 'Cámaras, cerradura y alarma' },
-    { ...movil, demo: true, src: 'assets/casos/panel-energia.webp', alt: 'Panel en el móvil con la energía que va del sol, la red y la batería a la casa y al coche', pie: 'Placas, batería y coche' },
+    { ...movil, demo: true, src: 'assets/casos/panel-energia.webp', video: 'assets/casos/panel-energia.mp4', alt: 'Panel en el móvil con la energía que va del sol, la red y la batería a la casa y al coche', pie: 'Placas, batería y coche' },
     { ...movil, demo: true, src: 'assets/casos/panel-lavanderia.webp', alt: 'Panel en el móvil de una lavandería: la cámara de la entrada y la de las máquinas, sin nadie, con las luces y la puerta', pie: 'Lavandería' },
     { ...movil, demo: true, src: 'assets/casos/panel-turistico.webp', alt: 'Panel en el móvil de un piso turístico con la reserva, el código del huésped, la cerradura y el clima', pie: 'Piso turístico' },
     { ...movil, demo: true, src: 'assets/casos/panel-comunidad.webp', alt: 'Panel en el móvil con el consumo del ascensor, la piscina, el garaje y el alumbrado de una comunidad', pie: 'Comunidad de vecinos' },
