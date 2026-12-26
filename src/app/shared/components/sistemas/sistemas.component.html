@@ -5,8 +5,13 @@
         <div class="sistemas__rejilla" [class.solo]="!conHome">
             <a *ngIf="conHome" class="home" routerLink="/civitec-home">
                 <div class="home__texto">
-                    <img class="home__logo" src="assets/logos/civitec-home-oscuro.svg" width="1090" height="240" alt="Civitec Home" loading="lazy">
+                    <div class="home__cab">
+                        <img class="home__logo" src="assets/logos/civitec-home-oscuro.svg" width="1090" height="240" alt="Civitec Home" loading="lazy">
+                        <span class="home__sello">Nuestro sistema</span>
+                    </div>
                     <p class="home__lema">Tu casa entera en una sola app, aunque cada cosa sea de una marca.</p>
+                    <p class="home__para">Viviendas ya hechas y reformas</p>
+                    <p class="home__detalle">Lo montamos, lo adaptamos a tu casa y lo mantenemos nosotros.</p>
                     <span class="home__ver">Conoce Civitec Home</span>
                 </div>
                 <img class="home__foto" src="assets/casos/casa3d-tableta.webp" width="1600" height="1112" loading="lazy"
