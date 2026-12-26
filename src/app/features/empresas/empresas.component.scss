@@ -197,8 +197,30 @@
 
 .segmentos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: $spacing-6;
+
+    &--caso {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: $spacing-12;
+    }
+
+    // 10 negocios: 4 + 6, sin huecos sueltos en ningún ancho.
+    @include responsive($breakpoint-lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive($breakpoint-sm) {
+        grid-template-columns: 1fr;
+        gap: $spacing-3;
+    }
+}
+
+.segmentos-titulo {
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+    color: $dark-bg;
+    margin-bottom: $spacing-5;
 }
 
 .segmento-card {
@@ -233,7 +255,7 @@
         color: white;
     }
 
-    h3 {
+    h4 {
         font-size: $text-xl;
         font-weight: $font-bold;
         color: $dark-bg;
@@ -274,6 +296,38 @@ a.segmento-card {
     color: inherit;
     display: flex;
     flex-direction: column;
+}
+
+// En el móvil son diez tarjetas seguidas: el icono al lado del nombre las deja en la mitad de alto.
+@include responsive($breakpoint-sm) {
+    a.segmento-card {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: $spacing-4;
+        align-items: center;
+        padding: $spacing-5;
+
+        .segmento-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 1.15rem;
+            margin-bottom: 0;
+        }
+
+        h4 {
+            font-size: $text-lg;
+            margin-bottom: 0;
+        }
+
+        p,
+        .segmento-link {
+            grid-column: 2;
+        }
+
+        p {
+            margin: $spacing-1 0 $spacing-2;
+        }
+    }
 }
 
 // ===== PACKS =====

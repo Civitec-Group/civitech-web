@@ -10,22 +10,41 @@ import { AnalyticsService } from '../../core/services/analytics.service';
 })
 export class EmpresasComponent implements OnInit {
 
-    segmentos: EmpresaSegmento[] = [];
+    /** Negocios donde ya hemos instalado: van primero y en este orden. */
+    private readonly CON_CASO = ['lavanderias', 'trasteros', 'comunidades', 'oficinas'];
+    /** No son tipos de negocio: salen abajo, en «Por lo que necesitas». */
+    private readonly NECESIDADES = ['alarmas-camaras', 'control-acceso'];
+
+    conCaso: EmpresaSegmento[] = [];
+    otros: EmpresaSegmento[] = [];
 
     /** Entradas por necesidad: llevan a la página que responde a esa búsqueda. */
     packs = [
         {
             icon: 'fa-video',
-            nombre: 'Cámaras de seguridad y sensores',
-            descripcion: 'Un sistema propio que graba en tu local y te avisa a ti, sin contrato de permanencia.',
+            nombre: 'Cámaras',
+            descripcion: 'Ves tu local desde el móvil y repasas lo grabado cuando te haga falta.',
             incluye: [
-                'Cámaras con grabador dentro del negocio',
-                'Sensores de puerta, movimiento, agua y temperatura',
-                'Aviso al móvil, con foto si hay cámara en la zona',
-                'No está conectada a una central receptora'
+                'Grabador dentro del negocio',
+                'Te decimos dónde ponerlas y qué se verá en cada una',
+                'Puedes añadir sensores de agua y de temperatura',
+                'Las claves y el equipo son tuyos'
             ],
             ruta: '/empresas/alarmas-camaras',
             enlace: 'Ver cámaras y sensores'
+        },
+        {
+            icon: 'fa-bell',
+            nombre: 'Alarma',
+            descripcion: 'Si alguien entra con el local cerrado, suena la sirena y te llega el aviso al móvil.',
+            incluye: [
+                'Sensores de puerta y de movimiento',
+                'Aviso con foto si hay cámara en la zona',
+                'Sin permanencia',
+                'Te avisa a ti: no está conectada a una central'
+            ],
+            ruta: '/empresas/comercio',
+            enlace: 'Ver alarma para locales'
         },
         {
             icon: 'fa-key',
@@ -39,19 +58,6 @@ export class EmpresasComponent implements OnInit {
             ],
             ruta: '/empresas/control-acceso',
             enlace: 'Ver control de acceso'
-        },
-        {
-            icon: 'fa-building',
-            nombre: 'Comunidades y garajes',
-            descripcion: 'Cámaras en el garaje y en las zonas comunes, con el sistema a nombre de la comunidad.',
-            incluye: [
-                'Cámaras en accesos, rampas y calles del garaje',
-                'Grabador dentro del edificio',
-                'Lo ve quien la comunidad designe',
-                'Presupuesto cerrado para llevar a la junta'
-            ],
-            ruta: '/empresas/comunidades',
-            enlace: 'Ver comunidades y garajes'
         }
     ];
 
@@ -70,7 +76,9 @@ export class EmpresasComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.segmentos = this.segmentosService.getAll();
+        const negocios = this.segmentosService.getAll().filter(s => !this.NECESIDADES.includes(s.slug));
+        this.conCaso = this.CON_CASO.map(slug => negocios.find(s => s.slug === slug)).filter((s): s is EmpresaSegmento => !!s);
+        this.otros = negocios.filter(s => !this.CON_CASO.includes(s.slug));
 
         this.seo.aplicarRuta('/empresas');
     }

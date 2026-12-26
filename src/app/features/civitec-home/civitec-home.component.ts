@@ -17,7 +17,7 @@ export class CivitecHomeComponent implements OnInit, OnDestroy {
     readonly casa: MedioCaso = CASA_3D;
     readonly alarma: MedioCaso = ALARMA_3D;
     readonly pantallas: { titulo: string; texto: string; medio: MedioCaso }[] = [
-        { titulo: 'Quién llama a la puerta', texto: 'La cámara, la cerradura y la alarma, en la misma pantalla.', medio: PANELES[0] },
+        { titulo: 'Quién llama a la puerta', texto: 'Te llega el aviso, ves quién es y le abres desde el móvil.', medio: PANELES[0] },
         { titulo: 'Calor donde estás', texto: 'Cada habitación a su temperatura, y «Me voy» para bajarlo todo al salir.', medio: PANEL_CALEFACCION },
         { titulo: 'El sol, aprovechado', texto: 'Ves lo que producen tus placas y a dónde va: a la casa, a la batería o al coche.', medio: PANELES[1] }
     ];
