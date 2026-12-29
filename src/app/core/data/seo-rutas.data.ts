@@ -74,10 +74,10 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
     },
     '/instaladores': {
         title: 'Partner de domótica para instaladores | Civitec Domótica',
-        description: 'Tú haces la obra o la instalación eléctrica y nosotros la domótica: propuesta, material, programación y puesta en marcha. Trabajamos desde Zaragoza.',
+        description: 'Tú haces la obra o la instalación eléctrica y nosotros la domótica: propuesta, material, programación y puesta en marcha. Programa de partners de Civitec Domótica en Zaragoza.',
         keywords: 'partner domótica, domótica para instaladores, domótica para reformistas, colaborador domótica zaragoza',
         url: `${BASE}/instaladores`,
-        image: `${BASE}/assets/casos/knx-cuadro.webp`
+        image: `${BASE}/assets/images/partnership_collaboration.webp`
     },
     '/empresas': {
         title: 'Domótica para empresas y negocios en Zaragoza | Civitec Domótica',

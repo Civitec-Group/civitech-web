@@ -1,100 +1,408 @@
-<!-- Fuentes: src/app/core/data/instaladores.data.ts -->
-<article class="knx in">
-    <section class="knx-hero">
-        <div class="container knx-wrap in-hero">
-            <div>
-                <h1>Tú haces la instalación. Nosotros, la domótica.</h1>
-                <p class="knx-lead">Para electricistas, instaladores y reformistas que quieren ofrecer domótica sin tener
-                    que aprender a programarla.</p>
-                <div class="knx-acciones">
-                    <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero colaborar
-                    </a>
-                    <a class="knx-link-claro" routerLink="/contactanos">o escríbenos</a>
+<div class="partners-page">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+            <div class="hero-logo">
+                <div class="logo-circle">
+                    <img src="assets/images/logo_blanco.png" alt="Civitec Domótica Icon" width="40" height="40"
+                        style="width: 40px; position: absolute; top:50%; left:50%; transform: translate(-50%, -50%);">
                 </div>
+                <p class="brand-name">Civitec Domótica</p>
             </div>
-            <figure class="in-hero__foto">
-                <img src="assets/casos/knx-cuadro.webp" width="800" height="825"
-                    alt="Cuadro con los aparatos KNX de Gira montados, cableados y encendidos">
-                <figcaption>Lo montó el electricista de la obra. Lo programamos nosotros.</figcaption>
-            </figure>
+            <h1 class="hero-title">
+                Tu partner en <span class="highlight-brand">domótica</span>
+                para instaladores y reformistas
+            </h1>
+            <!-- Removed Subtitle per user request -->
+
+            <a href="https://wa.me/34624074920?text=Hola%2C%20os%20escribo%20desde%20la%20web%3A%20soy%20instalador%20y%20quiero%20colaborar%20con%20Civitec." target="_blank" rel="noopener" class="cta-button">
+                Quiero ser Partner
+            </a>
+            <p class="hero-otro">Se abre WhatsApp. Si lo prefieres, <a routerLink="/contactanos">escríbenos por el formulario</a>.</p>
+            <p class="hero-otro">¿Eres arquitecto o interiorista? <a routerLink="/arquitectos-interioristas">Esta es tu página</a></p>
+        </div>
+
+        <!-- Hero Image (Dashboard) - Eager Loading (Critical) -->
+        <div class="hero-image" data-aos="fade-left" data-aos-duration="1200">
+            <div class="dashboard-mockup">
+                <!-- Background image set via CSS to force load -->
+            </div>
         </div>
     </section>
 
-    <section class="knx-sec">
-        <div class="container knx-wrap">
-            <h2>Quién hace qué</h2>
-            <div class="in-reparto">
-                <div>
-                    <h3>Tú</h3>
+    <!-- Value Proposition -->
+    <section class="value-section">
+        <div class="value-content" data-aos="fade-up">
+            <h2 class="section-title">
+                CIVITEC TE PERMITE<br>
+                DAR EL SALTO A LA<br>
+                DOMÓTICA<br>
+                <span class="highlight-brand">SIN ESFUERZO Y<br>SIN COSTE.</span>
+            </h2>
+            <div class="value-text">
+                <p>
+                    Impulsa tu negocio con nuestras soluciones diseñadas para instaladores y profesionales del sector.
+                </p>
+                <p>
+                    Te damos las <strong>herramientas</strong>, el <strong>soporte</strong> y los
+                    <strong>productos necesarios</strong> para que ofrezcas domótica a tus clientes –sin complicarte,
+                    sin inversión inicial y con el respaldo técnico que necesitas para destacar.
+                </p>
+                <div class="separator-line"></div>
+            </div>
+        </div>
+        <div class="value-image" data-aos="zoom-in" data-aos-delay="200"></div>
+    </section>
+
+    <!-- Novedades Section (Separated) -->
+    <section class="novedades-section" style="padding-bottom: 4rem; width: 100%;">
+        <div class="novedades-section-container" data-aos="fade-up">
+            <h3>¿QUÉ NOVEDADES PODRÁS OFRECER A TUS CLIENTES?</h3>
+            <p style="text-align: center; margin-bottom: 3rem; color: #64748b; font-size: 1.1rem;">Tus clientes podrán,
+                entre otras cosas...</p>
+            <ul class="features-list">
+                <li>
+                    <div class="icon-box"><span>💡</span></div>
+                    <p>Domotizar luces y persianas</p>
+                </li>
+                <li>
+                    <div class="icon-box"><span>🚪</span></div>
+                    <p>Abrir puertas o garajes de forma remota</p>
+                </li>
+                <li>
+                    <div class="icon-box"><span>🔥</span></div>
+                    <p>Encender el termo, el aire acondicionado o la maquinaria a distancia</p>
+                </li>
+                <li>
+                    <div class="icon-box"><span>⚡</span></div>
+                    <p>Monitorizar el consumo eléctrico</p>
+                </li>
+                <li>
+                    <div class="icon-box"><span>☀️</span></div>
+                    <p>Gestionar la energía de forma inteligente</p>
+                </li>
+                <li>
+                    <div class="icon-box"><span>📷</span></div>
+                    <p>Visualizar las cámaras en tiempo real</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Motivos Section -->
+    <section class="motivos-section">
+        <div class="motivos-container">
+            <div class="motivos-content" data-aos="fade-right">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    4 MOTIVOS PARA<br>
+                    INTEGRAR <span class="highlight-brand">DOMÓTICA</span> EN<br>
+                    TUS INSTALACIONES
+                </h2>
+                <ul class="motivos-list">
+                    <li>
+                        <div class="circle-number">1</div>
+                        <div class="motivo-text">
+                            <strong>Mayor ticket medio por proyecto:</strong> puedes ofrecer soluciones completas
+                            (iluminación, climatización, seguridad, voz, etc.), aumentando el valor de cada instalación.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="circle-number">2</div>
+                        <div class="motivo-text">
+                            <strong>Más rentabilidad y menos competencia:</strong> la mayoría de electricistas no
+                            dominan domótica, lo que te permite posicionarte en un nicho técnico y premium.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="circle-number">3</div>
+                        <div class="motivo-text">
+                            <strong>Proyectos de mayor nivel:</strong> accede a obras nuevas, viviendas inteligentes y
+                            colaboraciones con arquitectos o interioristas mientras ofreces un mejor servicio a tus
+                            clientes.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="circle-number">4</div>
+                        <div class="motivo-text">
+                            <strong>Percepción de profesional innovador:</strong> mejora tu reputación profesional y
+                            atrae
+                            clientes que buscan innovación y eficiencia energética.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="motivos-image" data-aos="fade-left">
+                <img src="assets/images/smart_home_phone_es.webp" alt="Control de Casa Inteligente" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration / Process Section -->
+    <section class="collaboration-section" style="padding: 4rem 1rem;">
+        <h2 class="section-title" data-aos="fade-up"
+            style="text-align:center; font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem; color: #1e293b;">
+            ¿COMO COLABORAMOS?
+        </h2>
+
+        <!-- Top: Roles Grid -->
+        <div class="collab-roles"
+            style="display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto 4rem; gap: 2rem; flex-wrap: wrap;">
+            <!-- Instalador Column -->
+            <div class="role-column instalador-col" data-aos="fade-right">
+                <h3 class="role-title">
+                    <!-- Helmet Icon SVG (Standard Hard Hat - Simplified) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                        fill="currentColor" style="margin-right: 12px;">
+                        <path
+                            d="M12 2c-4.97 0-9 4.03-9 9v3h-1v2h20v-2h-1v-3c0-4.97-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7v3H5v-3c0-3.87 3.13-7 7-7z" />
+                    </svg>
+                    Instalador
+                </h3>
+                <ul class="role-list">
+                    <li>Capta al cliente</li>
+                    <li>Detecta necesidades</li>
+                    <li>Realiza su instalación y cableado</li>
+                    <li>Entrega el sistema al cliente</li>
+                </ul>
+            </div>
+
+            <!-- Civitec Domótica Column -->
+            <div class="role-column civitech-col" data-aos="fade-left">
+                <h3 class="role-title">
+                    <!-- Laptop Code Icon SVG (Exact Match) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 640 512"
+                        fill="currentColor" style="margin-right: 12px;">
+                        <path
+                            d="M255.03 261.65c6.25 6.25 16.38 6.25 22.63 0l11.31-11.31c6.25-6.25 6.25-16.38 0-22.63L253.25 192l35.71-35.72c6.25-6.25 6.25-16.38 0-22.63l-11.31-11.31c-6.25-6.25-16.38-6.25-22.63 0l-58.34 58.34c-6.25 6.25-6.25 16.38 0 22.63l58.35 58.34zm96.01-11.3l11.31 11.31c6.25 6.25 16.38 6.25 22.63 0l58.34-58.34c6.25-6.25 6.25-16.38 0-22.63l-58.34-58.34c-6.25-6.25-16.38-6.25-22.63 0l-11.31 11.31c-6.25 6.25-6.25 16.38 0 22.63L386.75 192l-35.71 35.72c-6.25 6.25-6.25 16.38 0 22.63zM624 416H381.54c-.74 19.81-14.71 32-32.74 32H288c-18.69 0-33.02-17.47-32.77-32H16c-8.8 0-16 7.2-16 16v16c0 35.2 28.8 64 64 64h512c35.2 0 64-28.8 64-64v-16c0-8.8-7.2-16-16-16zM576 48c0-26.4-21.6-48-48-48H112C85.6 0 64 21.6 64 48v336h512V48zm-64 272H128V64h384v256z" />
+                    </svg>
+                    Civitec Domótica
+                </h3>
+                <ul class="role-list">
+                    <li>Da material comercial (Demos y vídeos)</li>
+                    <li>Selecciona proveedores de calidad</li>
+                    <li>Gestiona la compra de material relacionado</li>
+                    <li>Diseña la domótica del proyecto</li>
+                    <li>Acompaña en la instalación realizando test y configurando los dispositivos y app.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom: Process Timeline Grid -->
+        <div class="collab-timeline" data-aos="fade-up" data-aos-delay="200">
+
+            <!-- Step 1 (Blue) -->
+            <div class="timeline-step step-blue">
+                <div class="step-icon">1</div>
+                <img src="assets/images/step_1_client.webp" alt="Capta al cliente" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
                     <ul>
-                        <li>Hablas con tu cliente y nos cuentas qué necesita.</li>
-                        <li>Haces la instalación y el cableado.</li>
-                        <li>Montas y conectas los aparatos.</li>
-                        <li>Entregas la obra.</li>
+                        <li>Capta al cliente</li>
+                        <li>Detecta necesidades</li>
                     </ul>
                 </div>
-                <div>
-                    <h3>Nosotros</h3>
+            </div>
+
+            <!-- Step 2 (Red) -->
+            <div class="timeline-step step-red">
+                <div class="step-icon">2</div>
+                <img src="assets/images/step_4_proposal.webp" alt="Material comercial" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
                     <ul>
-                        <li>Preparamos la propuesta de domótica y te damos vídeos y demos para enseñarla.</li>
-                        <li>Elegimos y compramos el material.</li>
-                        <li>Configuramos, programamos y probamos.</li>
-                        <li>Atendemos la domótica después de la entrega.</li>
+                        <li>Da material comercial (Demos y vídeos)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 3 (Red) -->
+            <div class="timeline-step step-red">
+                <div class="step-icon">3</div>
+                <img src="assets/images/step_3_shopping.webp" alt="Gestión de compra" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
+                    <ul>
+                        <li>Gestiona la compra de material relacionado</li>
+                        <li>Selecciona proveedores de calidad</li>
+                        <li>Diseña la domótica del proyecto</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 4 (Blue) -->
+            <div class="timeline-step step-blue">
+                <div class="step-icon">4</div>
+                <img src="assets/images/step_5_installation.webp" alt="Instalación" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
+                    <ul>
+                        <li>Realiza la instalación y cableado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 5 (Red) -->
+            <div class="timeline-step step-red">
+                <div class="step-icon">5</div>
+                <img src="assets/images/step_6_configuration.webp" alt="Puesta en marcha" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
+                    <ul>
+                        <li>Acompaña en la instalación realizando test y configurando los dispositivos y
+                            app.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 6 (Blue) -->
+            <div class="timeline-step step-blue">
+                <div class="step-icon">6</div>
+                <img src="assets/images/step_7_delivery.webp" alt="Entrega del sistema" class="step-illustration"
+                    loading="lazy">
+                <div class="step-content">
+                    <ul>
+                        <li>Entrega el sistema al cliente</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="knx-sec gris">
-        <div class="container knx-wrap">
-            <h2>Cómo va una obra contigo</h2>
-            <ol class="knx-pasos">
-                <li><h3>Nos cuentas la obra</h3><p>Con los planos o unas fotos y lo que ha pedido el cliente.</p></li>
-                <li><h3>Te decimos qué sistema encaja</h3><p>Civitec Home, KNX, Delta Dore o Yubii Home, y qué hay que dejar previsto antes de cerrar paredes.</p></li>
-                <li><h3>Instalas con un mapa delante</h3><p>Una sola hoja con cada circuito y lo que controla, la misma para los dos.</p></li>
-                <li><h3>Lo ponemos en marcha</h3><p>Configuramos y probamos cada estancia, en la obra o en remoto, antes de que entregues.</p></li>
-            </ol>
+    <!-- Duplicate Collaboration Model Removed -->
+
+    <!-- Conditions Circles -->
+    <section class="conditions-section">
+        <h2 class="section-title" data-aos="fade-up">CONDICIONES <span class="highlight-brand">EXCLUSIVAS PARA
+                INSTALADORES.</span></h2>
+
+        <div class="conditions-circles overlapping-circles">
+            <!-- Left: Red -->
+            <div class="circle circle-red" data-aos="fade-right">
+                <p>
+                    Llegar a nuevos clientes.<br><br>
+                    Una red de profesionales cualificada.
+                </p>
+            </div>
+
+            <!-- Center: Dark (Top Z) -->
+            <div class="circle circle-dark" data-aos="zoom-in" data-aos-delay="200">
+                <p>Mejores<br>proyectos<br>juntos.</p>
+            </div>
+
+            <!-- Right: Blue -->
+            <div class="circle circle-blue" data-aos="fade-left">
+                <p>
+                    Margen directo de las soluciones Civitec Domótica.<br><br>
+                    Más horas de instalación<br>
+                    Mejores proyectos.<br><br>
+                    Acompañamiento.<br><br>
+                    Sin stock, sin complicaciones.
+                </p>
+            </div>
         </div>
     </section>
 
-    <section class="knx-sec">
-        <div class="container knx-wrap in-caso">
-            <img src="assets/casos/knx-antes.webp" width="800" height="825" loading="lazy"
-                alt="Cuadro eléctrico vacío, con el cable verde del bus KNX enrollado">
-            <div>
-                <h2>Así trabajamos en un chalet con KNX</h2>
-                <p>En noviembre, un cuadro vacío con el cable esperando. En diciembre, treinta y un aparatos KNX en marcha:
-                    las persianas, la iluminación, el clima y el portero. El electricista montó y cableó; nosotros
-                    programamos y pusimos en marcha.</p>
-                <a class="knx-link" routerLink="/proyectos/chalet-con-knx">Ver el caso completo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                <div class="in-partner">
-                    <img src="/assets/images/knx-partner-logo.jpg" width="140" height="87" alt="KNX Partner" loading="lazy">
-                    <p>{{ partner }}</p>
+    <!-- FAQs -->
+    <section class="faqs-section">
+        <h2 class="section-title" data-aos="fade-up">FAQS_</h2>
+
+        <!-- Category 1: Sobre el funcionamiento del acuerdo -->
+        <div class="faq-category" data-aos="fade-up">
+            <h3 class="category-title">Sobre el funcionamiento del acuerdo</h3>
+
+            <div class="faq-item">
+                <h4>1. ¿Tengo que saber de domótica para ofrecer estos servicios?</h4>
+                <p>No. Civitec Domótica se encarga del diseño, configuración y programación de los sistemas. Tú solo realizas la
+                    instalación eléctrica o técnica habitual.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>2. ¿Quién trata con el cliente final?</h4>
+                <p>Depende del modelo: puedes ser tú quien proponga la solución y mantenga el contacto, o podemos
+                    hacerlo en conjunto. En cualquier caso, el cliente siempre te reconoce como el instalador de
+                    confianza.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>3. ¿Cómo se reparten los ingresos del proyecto?</h4>
+                <p>El instalador obtiene un porcentaje sobre el ticket de domótica,
+                    además de sus honorarios habituales por instalación y montaje.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>4. ¿Qué pasa si el cliente necesita soporte después de la instalación?</h4>
+                <p>El servicio postventa lo cubre civitech, sin que tú tengas que involucrarte. Si hay alguna
+                    intervención física, se coordina contigo</p>
+            </div>
+        </div>
+
+        <!-- Category 2: Sobre el trabajo técnico -->
+        <div class="faq-category" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="category-title">Sobre el trabajo técnico</h3>
+
+            <div class="faq-item">
+                <h4>5. ¿Qué tipo de instalaciones puedo ofrecer con este partnership?</h4>
+                <p>Control de climatización, energía solar, iluminación, persianas, cámaras, sensores, WiFi, asistentes
+                    de voz y sistemas de ahorro energético. También proyectos KNX: tú cableas y nosotros proyectamos,
+                    programamos con ETS y lo ponemos en marcha (<a routerLink="/knx-zaragoza">integración KNX</a>).</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>6. ¿Qué necesito en obra para poder ofrecer domótica?</h4>
+                <p>Solo asegurar cableado adecuado y red estable (WiFi o Ethernet). civitech te asesora en cada caso
+                    para preverlo antes de ejecutar.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>7. ¿Cómo se entregan los equipos y quién los configura?</h4>
+                <p>Los equipos llegan listos para instalar o preconfigurados. Una vez conectados, civitech realiza la
+                    integración y pruebas en remoto o presencialmente.</p>
+            </div>
+        </div>
+
+        <!-- Category 3: Sobre rentabilidad y crecimiento -->
+        <div class="faq-category" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="category-title">Sobre rentabilidad y crecimiento</h3>
+
+            <div class="faq-item">
+                <h4>8. ¿Cuánto puedo ganar con cada proyecto?</h4>
+                <p>Un proyecto domótico suma una partida más al presupuesto de la obra, y con ella más margen y más valor
+                    percibido por el cliente.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>9. ¿Puedo ofrecer mantenimiento o contratos de servicio?</h4>
+                <p>Sí. Civitec ofrece planes de mantenimiento que tú puedes revender o incluir como parte de tu oferta
+                    para generar ingresos recurrentes.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>10. ¿Qué apoyo me dais para vender estos proyectos?</h4>
+                <p>Te facilitamos argumentarios comerciales, presupuestos tipo, materiales visuales y formación básica
+                    para detectar oportunidades en tus obras.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-final-section">
+        <div class="cta-container">
+            <div class="cta-image" data-aos="fade-right">
+                <!-- User requested image of signing a contract -->
+                <img src="assets/images/signing_contract.webp" alt="Firmando acuerdo de colaboración" loading="lazy">
+            </div>
+            <div class="cta-content" data-aos="fade-left">
+                <h2>¿CÓMO<br>EMPEZAMOS?</h2>
+                <div class="cta-body">
+                    <p>Firmamos un acuerdo de colaboración para crecer juntos.</p>
+                    <p><strong>Civitec Domótica: tu aliado tecnológico para impulsar tu negocio.</strong></p>
                 </div>
+                <a href="https://wa.me/34624074920?text=Hola%2C%20os%20escribo%20desde%20la%20web%3A%20soy%20instalador%20y%20quiero%20colaborar%20con%20Civitec." target="_blank" rel="noopener" class="cta-button-large">
+                    EMPECEMOS A TRABAJAR
+                </a>
             </div>
         </div>
     </section>
 
-    <section class="knx-sec gris">
-        <div class="container knx-wrap knx-estrecho">
-            <h2>Preguntas de instaladores</h2>
-            <div class="knx-faq">
-                <details *ngFor="let f of faqs"><summary>{{ f.pregunta }}</summary><p>{{ f.respuesta }}</p></details>
-            </div>
-            <p class="in-otro"><a class="knx-link" routerLink="/arquitectos-interioristas">¿Eres arquitecto o interiorista? Esta es tu página</a></p>
-        </div>
-    </section>
-
-    <section class="knx-cta">
-        <div class="container knx-wrap">
-            <h2>¿Tienes una obra donde encaje?</h2>
-            <p>Mándanos unas fotos o los planos y te decimos qué se puede hacer.</p>
-            <div class="knx-acciones">
-                <a class="knx-btn" [href]="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
-                <a class="knx-link-claro" href="tel:+34624074920">o llámanos al 624 074 920</a>
-            </div>
-        </div>
-    </section>
-</article>
+</div>
