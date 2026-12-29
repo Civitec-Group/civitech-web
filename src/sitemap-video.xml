@@ -102,12 +102,12 @@
   <url>
     <loc>https://civitech.es/domotica/persianas-automaticas/</loc>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/eOB21XePYa0/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Domótica sin obra: el módulo que va detrás de tu interruptor | Civitec Domótica Zaragoza</video:title>
-      <video:description>Detrás del interruptor ya hay una caja, y ahí dentro cabe un módulo pequeño que no se ve. El interruptor sigue funcionando como siempre, y además se maneja desde el móvil o con la voz.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/eOB21XePYa0</video:player_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XSvMXV7UYsQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Persianas automáticas: maneja tu persiana motorizada desde el móvil | Civitec Domótica Zaragoza</video:title>
+      <video:description>Si la persiana ya tiene motor, en la caja del pulsador va un módulo pequeño que no se ve. El pulsador sigue funcionando igual, y además la persiana se maneja desde el móvil o se mueve sola a la hora elegida.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XSvMXV7UYsQ</video:player_loc>
       <video:duration>31</video:duration>
-      <video:publication_date>2026-12-03T09:00:34+00:00</video:publication_date>
+      <video:publication_date>2026-12-29T15:23:31+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
       <video:live>no</video:live>

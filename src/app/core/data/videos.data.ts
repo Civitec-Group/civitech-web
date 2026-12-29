@@ -5,7 +5,7 @@
  * REGLA: solo se declara VideoObject / se embebe de videos PUBLICOS. Declarar
  * uno privado es una senal rota hacia Google.
  *
- * 23-dic-2026: nueve videos publicos. Fecha, duracion y titulo salen de la API de YouTube
+ * 23-dic-2026: nueve videos publicos; 29-dic, diez (persianas). Fecha, duracion y titulo salen de la API de YouTube
  * (assistant: projects/civitec-domotica-web-fotos/seo-2026-12-23/videos_youtube.json).
  * TRANSCRIPCION: solo lo que se dice en el audio publicado. Si el video no tiene voz, o lo
  * que dice no se puede poner en la web, va vacia ([]) y la plantilla no pinta ese bloque.
@@ -110,6 +110,16 @@ export const VIDEOS: { [clave: string]: VideoDato } = {
         // Sin voz: animación con rótulos y música.
         transcripcion: []
     },
+    persianas: {
+        id: 'XSvMXV7UYsQ',
+        titulo: 'Persianas automáticas: maneja tu persiana motorizada desde el móvil | Civitec Domótica Zaragoza',
+        descripcion: 'Si la persiana ya tiene motor, en la caja del pulsador va un módulo pequeño que no se ve. El pulsador sigue funcionando igual, y además la persiana se maneja desde el móvil o se mueve sola a la hora elegida.',
+        duracionISO: 'PT31S',
+        duracionSeg: 31,
+        subidoISO: '2026-12-29T15:23:31Z',
+        // Sin voz: animación con rótulos y música.
+        transcripcion: []
+    },
     navidad: {
         id: 'CWPOMngM-BU',
         titulo: 'Luces de Navidad que se encienden solas con un enchufe inteligente | Civitec Domótica Zaragoza',
@@ -166,7 +176,7 @@ export const VIDEO_POR_USECASE: { [slug: string]: string[] } = {
     'confort': ['modulo', 'voz', 'tvninos'],
     'climatizacion-inteligente': ['calefaccion'],
     'optimizacion-solar': ['placas'],
-    'persianas-automaticas': ['modulo']
+    'persianas-automaticas': ['persianas']
 };
 
 /** ruta /empresas/:slug -> claves de VIDEOS (LISTA, solo publicos) */
