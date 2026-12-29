@@ -39,6 +39,7 @@
             text-decoration: none;
             display: flex;
             align-items: center;
+            min-height: 44px;
             gap: $spacing-1;
             @include tr-smooth;
 
@@ -752,7 +753,7 @@
     h2 { font-size: 1.45rem; line-height: 1.25; color: #0b1530; margin: 0 0 12px; }
     p { color: #3a4560; line-height: 1.65; margin: 0 0 12px; }
 }
-.apartado__fuente { font-size: .875rem; a { color: #0068F8; } }
+.apartado__fuente { font-size: .875rem; a { display: inline-flex; align-items: center; min-height: 44px; color: #0068F8; } }
 .tabla-scroll { overflow-x: auto; }
 .tabla-comparativa {
     width: 100%; border-collapse: collapse; background: #fff;

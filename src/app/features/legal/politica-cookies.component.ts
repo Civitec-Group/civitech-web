@@ -40,7 +40,7 @@ import { Component } from '@angular/core';
     styles: [`
     .legal-page { padding: 120px 0 80px; background: #f9fafb; min-height: 100vh; }
     .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-    .page-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2.5rem; margin-bottom: 2rem; color: #1a1a1a; text-align: center; }
+    .page-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 2rem; color: #1a1a1a; text-align: center; }
     .legal-content { background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
     .last-updated { color: #666; font-style: italic; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
     h2 { font-size: 1.5rem; color: #2d3748; margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; }

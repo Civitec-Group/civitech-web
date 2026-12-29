@@ -1,6 +1,8 @@
-import { Component, OnInit, OnDestroy, Inject, Renderer2, PLATFORM_ID } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
+import { SEO_RUTAS } from '../../core/data/seo-rutas.data';
+import { INSTALADORES_FAQS, INSTALADORES_WHATSAPP } from '../../core/data/instaladores.data';
+import { KNX_PARTNER_TEXTOS } from '../../core/data/knx.data';
 
 @Component({
   selector: 'app-instaladores',
@@ -8,80 +10,37 @@ import { SeoService } from '../../core/services/seo.service';
   styleUrls: ['./instaladores.component.scss']
 })
 export class InstalladoresComponent implements OnInit, OnDestroy {
-  private jsonLdScript: HTMLScriptElement | null = null;
-  private isBrowser: boolean;
+  readonly faqs = INSTALADORES_FAQS;
+  readonly whatsapp = INSTALADORES_WHATSAPP;
+  readonly partner = KNX_PARTNER_TEXTOS.certificado.linea;
 
-  constructor(
-    private seo: SeoService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document,
-    @Inject(PLATFORM_ID) platformId: Object
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
+  constructor(private seo: SeoService) { }
 
   ngOnInit(): void {
-    // 1. Configurar Metadatos SEO
     this.seo.aplicarRuta('/instaladores');
-
-    // 2. Insertar Schema.org JSON-LD (ProfessionalService)
-    this.addStructuredData();
-
-    // 3. Scroll suave (browser only)
-    if (this.isBrowser) {
-      this.setupSmoothScroll();
-    }
+    // Con id: en el navegador sustituye al del prerender (antes salían dos iguales).
+    this.seo.addStructuredData({
+      '@context': 'https://schema.org', '@type': 'Service', name: 'Domótica para instaladores y reformistas',
+      serviceType: 'Diseño, suministro, programación y puesta en marcha de domótica para instaladores eléctricos y reformistas',
+      description: SEO_RUTAS['/instaladores'].description,
+      provider: { '@id': 'https://civitech.es/#negocio' },
+      areaServed: [{ '@type': 'City', name: 'Zaragoza' }, { '@type': 'AdministrativeArea', name: 'Aragón' }],
+      url: 'https://civitech.es/instaladores/'
+    }, 'schema-service');
+    this.seo.addStructuredData({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://civitech.es/' },
+        { '@type': 'ListItem', position: 2, name: 'Domótica para instaladores', item: 'https://civitech.es/instaladores/' }
+      ]
+    }, 'schema-breadcrumb');
+    this.seo.addStructuredData({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: this.faqs.map(f => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } }))
+    }, 'schema-FAQPage');
   }
 
   ngOnDestroy(): void {
-    if (this.jsonLdScript) {
-      this.renderer.removeChild(this.document.head, this.jsonLdScript);
-    }
+    ['schema-service', 'schema-breadcrumb', 'schema-FAQPage'].forEach(id => this.seo.removeStructuredData(id));
   }
-
-  private addStructuredData(): void {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Civitec Domótica - Programa de Partners",
-      "description": "Servicio de instalación y consultoría domótica para reformistas e instaladores eléctricos.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Civitec Domótica",
-        "url": "https://civitech.es"
-      },
-      "areaServed": "Zaragoza",
-      "offers": {
-        "@type": "Offer",
-        "description": "Diseño, suministro y configuración de sistemas domóticos"
-      }
-    };
-
-    this.jsonLdScript = this.renderer.createElement('script');
-
-    if (this.jsonLdScript) {
-      this.jsonLdScript.type = 'application/ld+json';
-      this.jsonLdScript.text = JSON.stringify(schema);
-      this.renderer.appendChild(this.document.head, this.jsonLdScript);
-    }
-  }
-
-  private setupSmoothScroll(): void {
-    setTimeout(() => {
-      const links = this.document.querySelectorAll('a[href^="#"]');
-      links.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const href = (link as HTMLAnchorElement).getAttribute('href');
-          if (href) {
-            const target = this.document.querySelector(href);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        });
-      });
-    }, 100);
-  }
-
 }

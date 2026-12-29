@@ -59,7 +59,9 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
     gap: 8px;
     flex-wrap: wrap;
 
-    a { color: rgba(255, 255, 255, 0.78); }
+    align-items: center;
+
+    a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: rgba(255, 255, 255, 0.78); }
     a:hover { color: #fff; }
 }
 
@@ -113,6 +115,9 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 }
 
 .knx-link-claro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: rgba(255, 255, 255, 0.8);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -123,6 +128,7 @@ $knx-azul-claro: #7aa3ff; // sobre $dark-bg: contraste 7,5:1
 .knx-link {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 8px;
     font-family: $font-primary;
     font-weight: 700;

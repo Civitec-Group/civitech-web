@@ -94,7 +94,7 @@ export class ProyectosService {
             enlace: { texto: 'Cómo trabajamos con KNX', ruta: '/knx-zaragoza' },
             ficha: {
                 titulo: 'Un chalet entero con KNX, del cable a la pantalla',
-                seoTitle: 'Caso real de KNX en un chalet: del cuadro a la pantalla | Civitec Domótica',
+                seoTitle: 'Caso real de KNX en un chalet: del cuadro a la pantalla | Civitec',
                 seoDescription: 'Un chalet con 31 aparatos KNX, diez persianas, pantallas Gira y cuatro escenas. Fotos del cuadro antes y después y la pantalla funcionando.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -133,7 +133,7 @@ export class ProyectosService {
             enlace: { texto: 'Termostato wifi y calefacción por habitaciones', ruta: '/domotica/climatizacion-inteligente' },
             ficha: {
                 titulo: 'Calefacción por habitaciones en una casa con radiadores',
-                seoTitle: 'Calefacción por habitaciones en Zaragoza: caso real | Civitec Domótica',
+                seoTitle: 'Calefacción por habitaciones en Zaragoza: caso real | Civitec',
                 seoDescription: 'Cómo pasamos una casa con radiadores de calentarlo todo a la vez a controlar cada habitación desde el móvil: termostato, cinco cabezales y un panel.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -200,7 +200,7 @@ export class ProyectosService {
             medios: [{ ...PANELES[2], pie: 'Nuestro panel de demostración para lavanderías, con datos simulados. Las cámaras son públicas y de otros locales, no de este.' }],
             ficha: {
                 titulo: 'Una lavandería sin personal que se maneja a distancia',
-                seoTitle: 'Domótica en una lavandería autoservicio: caso real | Civitec Domótica',
+                seoTitle: 'Domótica en una lavandería autoservicio: caso real | Civitec',
                 seoDescription: 'Una lavandería autoservicio con las luces, la puerta, las cámaras y la alarma de noche en el móvil del dueño. Qué lleva y qué cambió.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -230,7 +230,7 @@ export class ProyectosService {
             enlace: { texto: 'Control de acceso para trasteros', ruta: '/empresas/trasteros' },
             ficha: {
                 titulo: 'Trasteros de alquiler sin repartir llaves',
-                seoTitle: 'Control de acceso con código en trasteros: caso real | Civitec Domótica',
+                seoTitle: 'Control de acceso con código en trasteros: caso real | Civitec',
                 seoDescription: 'Trasteros con un código para cada inquilino, tres cámaras y registro de entradas. El dueño da y quita códigos desde su móvil.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -268,7 +268,7 @@ export class ProyectosService {
             enlace: { texto: 'Domótica para naves, talleres y oficinas', ruta: '/empresas/oficinas' },
             ficha: {
                 titulo: 'Accesos, cámaras y alarma en un taller industrial',
-                seoTitle: 'Control de accesos y cámaras en un taller de Zaragoza | Civitec Domótica',
+                seoTitle: 'Control de accesos y cámaras en un taller de Zaragoza | Civitec',
                 seoDescription: 'Un taller industrial con entrada por tarjeta, cámaras motorizadas y una alarma que se arma sola por la noche, todo en un mismo panel.',
                 publicado: '2026-02-01',
                 actualizado: '2026-12-23'
@@ -301,7 +301,7 @@ export class ProyectosService {
             enlace: { texto: 'Delta Dore Tydom: revisión y arreglo', ruta: '/domotica/delta-dore-tydom' },
             ficha: {
                 titulo: 'Los horarios de la calefacción no saltaban, y era el reloj',
-                seoTitle: 'Delta Dore Tydom: los horarios no funcionan, caso real | Civitec Domótica',
+                seoTitle: 'Delta Dore Tydom: los horarios no funcionan, caso real | Civitec',
                 seoDescription: 'La calefacción Delta Dore obedecía desde el móvil, pero los horarios no saltaban. La pasarela creía estar en 2014 por culpa de la conexión 4G.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -329,7 +329,7 @@ export class ProyectosService {
             enlace: { texto: 'Cámaras para comunidades y garajes', ruta: '/empresas/comunidades' },
             ficha: {
                 titulo: 'Las cámaras de un garaje, a nombre de la comunidad',
-                seoTitle: 'Cámaras en el garaje de una comunidad: caso real | Civitec Domótica',
+                seoTitle: 'Cámaras en el garaje de una comunidad: caso real | Civitec',
                 seoDescription: 'Ocho cámaras que se ven desde el móvil sin abrir puertos en el router, con el sistema a nombre de la comunidad de propietarios.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -358,7 +358,7 @@ export class ProyectosService {
             medios: [{ ...PANELES[1], pie: 'Nuestro panel de demostración de energía, con datos simulados. Enseña más aparatos de los que lleva esta casa.' }],
             ficha: {
                 titulo: 'El aire se enciende cuando sobra sol',
-                seoTitle: 'Aprovechar excedentes solares con domótica: caso real | Civitec Domótica',
+                seoTitle: 'Aprovechar excedentes solares con domótica: caso real | Civitec',
                 seoDescription: 'Una casa con placas donde el aire acondicionado se pone en marcha con la energía que sobra, y luces y persianas van en el mismo panel.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'
@@ -390,7 +390,7 @@ export class ProyectosService {
             enlace: { texto: 'Persianas motorizadas y automáticas', ruta: '/domotica/persianas-automaticas' },
             ficha: {
                 titulo: 'Persianas y suelo radiante en una sola central Yubii',
-                seoTitle: 'Yubii Home en una vivienda: persianas y suelo radiante | Civitec Domótica',
+                seoTitle: 'Yubii Home en una vivienda: persianas y suelo radiante | Civitec',
                 seoDescription: 'Seis persianas y cinco zonas de suelo radiante reunidas en una central Yubii Home de Nice. Las persianas se mueven desde el móvil.',
                 publicado: '2026-12-23',
                 actualizado: '2026-12-23'

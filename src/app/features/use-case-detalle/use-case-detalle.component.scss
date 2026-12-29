@@ -10,8 +10,7 @@
 // ==========================================
 .hero-section {
     position: relative;
-    height: 60vh;
-    min-height: 400px;
+    min-height: max(60vh, 400px);
     background-size: cover;
     background-position: center;
     display: flex;
@@ -45,6 +44,7 @@
 }
 
 .btn-volver {
+    min-height: 44px;
     background: transparent;
     border: none;
     color: rgba(255, 255, 255, 0.9);
@@ -776,7 +776,7 @@
 // ==========================================
 @media (max-width: 768px) {
     .hero-section {
-        height: 50vh;
+        min-height: 50vh;
     }
 
     .stats-grid {
@@ -842,14 +842,18 @@
 // ==========================================
 a.btn-volver, a.btn-cta-primary, a.btn-cta-secondary { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .cta-trust a { color: inherit; font-weight: 700; }
-.enlace-presupuesto { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 700; color: #0068F8; text-decoration: none; }
+.hero-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; margin-top: 24px; }
+.hero-boton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: $p-500; color: #fff; font-weight: 700; text-decoration: none; &:hover, &:focus-visible { background: $p-600; color: #fff; } }
+.hero-tel { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 4px; &:hover { color: #fff; } }
+
+.enlace-presupuesto { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 700; color: #0068F8; text-decoration: none; }
 .section-apartados, .section-caso, .section-relacionados { max-width: 820px; padding: 24px 24px 8px; }
 .apartado + .apartado { margin-top: 32px; }
 .apartado, .section-relacionados {
     h2 { font-size: 1.45rem; line-height: 1.25; color: #0b1530; margin: 0 0 12px; }
     p { color: #3a4560; line-height: 1.65; margin: 0 0 12px; }
 }
-.apartado__fuente { font-size: .875rem; a { color: #0068F8; } }
+.apartado__fuente { font-size: .875rem; a { display: inline-flex; align-items: center; min-height: 44px; color: #0068F8; } }
 .caso-real__link {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 20px;
     border: 1px solid #dfe6f2; border-radius: 12px; background: #f6f9ff; color: #0b1530; text-decoration: none;

@@ -139,7 +139,7 @@ export class EmpresaSegmentosService {
                 }
             ],
             seo: {
-                title: 'Domótica para lavanderías autoservicio en Zaragoza | Civitec Domótica',
+                title: 'Domótica para lavanderías autoservicio en Zaragoza | Civitec',
                 description: 'Abre y cierra por horario, mira las cámaras y recibe un aviso si algo se mueve de noche. Domótica para tu lavandería autoservicio en Zaragoza.',
                 keywords: 'domótica lavandería autoservicio, automatizar lavandería, cámaras para lavandería, abrir lavandería desde el móvil, alarma lavandería autoservicio, lavandería autoservicio zaragoza'
             },
@@ -649,7 +649,7 @@ export class EmpresaSegmentosService {
                 { numero: 'Zaragoza', label: 'Lo mantenemos desde aquí' }
             ],
             seo: {
-                title: 'Cerraduras y domótica para pisos turísticos en Zaragoza | Civitec Domótica',
+                title: 'Cerraduras y domótica para pisos turísticos en Zaragoza | Civitec',
                 description: 'Tus huéspedes entran con su código, sin entregar llaves. Clima, luces y avisos de fuga desde el móvil. Lo instalamos y mantenemos en Zaragoza.',
                 keywords: 'cerradura con código piso turístico, domótica apartamentos turísticos, check in sin llaves, cerradura electrónica airbnb, domótica vivienda turística zaragoza'
             },
@@ -832,7 +832,7 @@ export class EmpresaSegmentosService {
                 { numero: 'Móvil', label: 'Altas y bajas de códigos' }
             ],
             seo: {
-                title: 'Control de acceso y clima para clínicas en Zaragoza | Civitec Domótica',
+                title: 'Control de acceso y clima para clínicas en Zaragoza | Civitec',
                 description: 'Puertas que solo abre quien debe, temperatura distinta en cada consulta y cámaras donde sí se pueden poner. Lo instalamos en Zaragoza.',
                 keywords: 'domótica clínicas zaragoza, control de acceso clínica, cámaras en clínica dental, climatización consultas, domótica consultas médicas'
             },
@@ -892,7 +892,7 @@ export class EmpresaSegmentosService {
                 { numero: 'Por horario', label: 'Luces y clima' }
             ],
             seo: {
-                title: 'Domótica para naves, talleres y oficinas en Zaragoza | Civitec Domótica',
+                title: 'Domótica para naves, talleres y oficinas en Zaragoza | Civitec',
                 description: 'Tarjeta para entrar, cámaras que se mueven desde el móvil y una alarma que se arma sola al cerrar. Para naves, talleres y oficinas en Zaragoza.',
                 keywords: 'domótica naves industriales, alarma para nave industrial, cámaras para taller, control de acceso oficina, domótica oficinas zaragoza, cámaras nave industrial zaragoza'
             },

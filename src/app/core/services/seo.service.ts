@@ -62,7 +62,7 @@ export class SeoService {
         this.metaService.updateTag({ property: 'og:title', content: config.title });
         this.metaService.updateTag({ property: 'og:description', content: config.description });
         this.metaService.updateTag({ property: 'og:image', content: imagen });
-        this.metaService.updateTag({ property: 'og:url', content: config.url || this.baseUrl });
+        this.metaService.updateTag({ property: 'og:url', content: this.conBarra(config.url || this.baseUrl) });
         this.metaService.updateTag({ property: 'og:locale', content: 'es_ES' });
 
         // Twitter Card
@@ -81,13 +81,15 @@ export class SeoService {
         this.updateCanonicalUrl(config.url || this.baseUrl);
     }
 
+    private conBarra(url: string): string { return url.endsWith('/') ? url : `${url}/`; }
+
     private updateCanonicalUrl(url: string): void {
         // Cloudflare Pages sirve cada ruta CON barra final y devuelve 308 a la version sin
         // barra. Un canonical que apunta a un 308 no se indexa nunca: medido el 21-oct-2026,
         // Google tenia 36 paginas enviadas y 0 indexadas por esto desde la migracion del
         // 15-oct. Se normaliza aqui, en el unico sitio que escribe el canonical, en vez de
         // en las ~36 rutas de getSeoConfigForRoute.
-        const canonical = url.endsWith('/') ? url : `${url}/`;
+        const canonical = this.conBarra(url);
 
         let link: HTMLLinkElement | null = this.document.querySelector('link[rel="canonical"]');
 

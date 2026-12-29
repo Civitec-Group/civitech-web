@@ -1,113 +1,20 @@
-.not-found-section {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
-  padding: 80px 0;
+@import '../../../styles/variables';
 
-  .not-found-content {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
-
-    .error-badge {
-      font-size: clamp(5rem, 15vw, 10rem);
-      font-weight: 900;
-      color: transparent;
-      background: linear-gradient(135deg, #003DD6, #ff4444);
-      -webkit-background-clip: text;
-      background-clip: text;
-      line-height: 1;
-      margin-bottom: 1rem;
-      letter-spacing: -4px;
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 1rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: #666;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-
-    .helpful-links {
-      h2 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #444;
-        margin-bottom: 1.5rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .links-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
-
-        @media (max-width: 576px) {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .link-card {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 0.5rem;
-          padding: 1.2rem 1rem;
-          background: #fff;
-          border: 2px solid #eee;
-          border-radius: 12px;
-          text-decoration: none;
-          color: #333;
-          font-weight: 500;
-          font-size: 0.9rem;
-          transition: all 0.2s ease;
-
-          i {
-            font-size: 1.5rem;
-            color: #003DD6;
-          }
-
-          &:hover {
-            border-color: #003DD6;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,61,214,0.12);
-            color: #003DD6;
-          }
-
-          &.cta {
-            background: #003DD6;
-            border-color: #003DD6;
-            color: #fff;
-            i { color: #fff; }
-            &:hover {
-              background: #0031ab;
-              box-shadow: 0 8px 24px rgba(0,61,214,0.3);
-              color: #fff;
-            }
-          }
-
-          &.whatsapp {
-            background: #25D366;
-            border-color: #25D366;
-            color: #fff;
-            i { color: #fff; }
-            &:hover {
-              background: #128C7E;
-              border-color: #128C7E;
-              box-shadow: 0 8px 24px rgba(37,211,102,0.3);
-              color: #fff;
-            }
-          }
-        }
-      }
-    }
-  }
+.perdida { background: #fff; padding: 72px 20px 88px; }
+.perdida__ancho { max-width: 1080px; margin: 0 auto; }
+.perdida__num { font-family: $font-primary; font-weight: 700; font-size: clamp(5rem, 16vw, 9rem); line-height: .95; letter-spacing: -.03em; color: $p-500; margin: 0 0 16px; }
+h1 { font-family: $font-primary; font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; color: $dark-bg; margin: 0 0 12px; }
+p { color: $text-secondary; font-size: 1.08rem; line-height: 1.6; max-width: 36em; }
+ul { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+li a {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 0; border-top: 1px solid #d5dce8; color: $text-secondary; text-decoration: none;
+  strong { font-family: $font-primary; font-size: 1.15rem; color: $dark-bg; }
+  &:hover strong { color: $p-500; text-decoration: underline; text-underline-offset: 4px; }
 }
+.perdida__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.boton {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: $p-500; color: #fff; font-weight: 700; text-decoration: none;
+  &:hover, &:focus-visible { background: $p-600; color: #fff; }
+}
+.enlace { display: inline-flex; align-items: center; min-height: 44px; color: $p-500; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) { ul { grid-template-columns: 1fr; } }

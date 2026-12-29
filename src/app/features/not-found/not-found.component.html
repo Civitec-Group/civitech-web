@@ -1,45 +1,17 @@
-<section class="not-found-section">
-  <div class="container">
-    <div class="not-found-content" data-aos="zoom-in">
-
-      <div class="error-badge">404</div>
-
-      <h1>¡Ups! Esta página no existe</h1>
-      <p class="subtitle">
-        Parece que la página que buscas ha sido movida o no existe.<br>
-        Pero no te preocupes, tu hogar inteligente sigue esperándote. 🏠
-      </p>
-
-      <div class="helpful-links">
-        <h2>¿Qué estabas buscando?</h2>
-        <div class="links-grid">
-          <a routerLink="/" class="link-card">
-            <i class="fas fa-home"></i>
-            <span>Inicio</span>
-          </a>
-          <a routerLink="/domotica-informacion" class="link-card">
-            <i class="fas fa-microchip"></i>
-            <span>Servicios Domótica</span>
-          </a>
-          <a routerLink="/empresas" class="link-card">
-            <i class="fas fa-building"></i>
-            <span>Soluciones Empresas</span>
-          </a>
-          <a routerLink="/proyectos" class="link-card">
-            <i class="fas fa-images"></i>
-            <span>Proyectos Realizados</span>
-          </a>
-          <a routerLink="/contactanos" class="link-card cta">
-            <i class="fas fa-comments"></i>
-            <span>Solicitar Presupuesto</span>
-          </a>
-          <a href="https://wa.me/34624074920?text=Hola%2C%20os%20escribo%20desde%20la%20web." target="_blank" class="link-card whatsapp">
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp Directo</span>
-          </a>
-        </div>
-      </div>
-
+<section class="perdida">
+  <div class="perdida__ancho">
+    <p class="perdida__num" aria-hidden="true">404</p>
+    <h1>Esta página no existe</h1>
+    <p>Puede que haya cambiado de dirección. Seguro que lo que buscas está en una de estas:</p>
+    <ul>
+      <li><a routerLink="/domotica-informacion"><strong>Domótica para casa</strong><span>Calefacción, persianas, luces, alarma</span></a></li>
+      <li><a routerLink="/empresas"><strong>Empresas y negocios</strong><span>Accesos, cámaras y alarma</span></a></li>
+      <li><a routerLink="/proyectos"><strong>Casos reales</strong><span>Lo que ya funciona en otras casas y negocios</span></a></li>
+      <li><a routerLink="/precios-domotica"><strong>Cuánto cuesta</strong><span>Precios y qué los hace subir</span></a></li>
+    </ul>
+    <div class="perdida__acciones">
+      <a class="boton" routerLink="/contactanos">Pide presupuesto</a>
+      <a class="enlace" routerLink="/">Ir al inicio</a>
     </div>
   </div>
 </section>

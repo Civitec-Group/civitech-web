@@ -72,8 +72,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         border-radius: $radius-full;
         background: rgba(255, 255, 255, 0.05);
         @include tr-smooth;
@@ -125,6 +125,9 @@
     }
 
     a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: inherit;
       @include tr-smooth;
 
@@ -140,18 +143,20 @@
     margin-top: $spacing-4;
 
     li {
-      margin-bottom: $spacing-3;
 
       a {
         color: $text-light;
         font-size: $text-sm;
         @include tr-smooth;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        min-width: 44px;
+        min-height: 44px;
 
         &:hover {
           color: white;
-          transform: translateX(5px);
-          @include gradient-text($primary-gradient);
+          text-decoration: underline !important;
+          text-underline-offset: 4px;
         }
       }
     }
@@ -166,50 +171,6 @@
 
     @include responsive($breakpoint-md) {
       display: none;
-    }
-  }
-
-  .tecnologias-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding-top: $spacing-6;
-
-    .tech-badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: $spacing-4;
-
-      .tech-badge {
-        background: rgba(255, 255, 255, 0.05);
-        color: rgba(255, 255, 255, 0.7);
-        padding: $spacing-2 $spacing-4;
-        border-radius: $radius-full;
-        font-size: $text-xs;
-        font-weight: $font-medium;
-        display: inline-flex;
-        align-items: center;
-        gap: $spacing-2;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        @include tr-smooth;
-        cursor: default;
-
-        i {
-          font-size: 1rem;
-          color: $p-400;
-        }
-
-        &:hover {
-          background: rgba($p-500, 0.15);
-          border-color: rgba($p-500, 0.4);
-          color: white;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-
-          i {
-            color: $p-300;
-          }
-        }
-      }
     }
   }
 
@@ -254,8 +215,15 @@
       border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
+    // En móvil, dos columnas: zonas de 44 px sin alargar el pie
     .contact-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: $spacing-4;
+      text-align: left;
       margin-bottom: $spacing-10;
+
+      li a { width: 100%; line-height: 1.3; }
     }
   }
 }

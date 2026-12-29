@@ -4,7 +4,7 @@
 .cabecera { background: #e9eef7; padding: clamp(2rem, 5vw, 4rem) $spacing-5; }
 .cabecera__rejilla { display: grid; gap: $spacing-10; }
 
-nav { color: $text-secondary; margin-bottom: $spacing-5; a { text-decoration: underline; text-underline-offset: 4px; } }
+nav { color: $text-secondary; margin-bottom: $spacing-5; a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; } }
 h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 $spacing-4; text-align: left; text-wrap: balance; }
 .cabecera__intro { font-size: $text-xl; line-height: 1.5; color: $text-primary; margin: 0 0 $spacing-6; max-width: 32em; }
 .cabecera__medios { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-4; align-items: start; &.uno { grid-template-columns: minmax(0, 270px); justify-content: center; } }

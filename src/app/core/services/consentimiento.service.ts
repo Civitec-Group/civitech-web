@@ -42,7 +42,7 @@ export class ConsentimientoService {
     this.origen.persistir();
     if (antes === 'si') return;
     (window as any).cargarMedicion?.();
-    this.analytics.trackPageView(window.location.pathname);
+    this.analytics.trackPageView(window.location.pathname.replace(/(.)\/$/, '$1'));
   }
 
   rechazar(): void {

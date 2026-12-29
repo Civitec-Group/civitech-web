@@ -72,6 +72,7 @@
 }
 
 .boton-proyectos {
+  min-height: 44px;
   @extend %btn-modern;
   @extend %btn-glass;
   color: white;

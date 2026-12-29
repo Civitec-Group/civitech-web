@@ -21,6 +21,8 @@ header {
   justify-content: space-between;
 }
 
+.logo a { display: block; }
+
 .logo img {
   height: 74px; // igualado con Civitec Reformas
   width: auto;
@@ -131,6 +133,8 @@ header {
 
       .close-btn {
         display: block; // Show close button only when menu is active on mobile
+        min-width: 44px;
+        min-height: 44px;
         position: absolute;
         top: 20px;
         right: 20px;
@@ -148,6 +152,8 @@ header {
 
   .hamburger {
     display: block; // Show hamburger on mobile
+    min-width: 44px;
+    min-height: 44px;
   }
 
 

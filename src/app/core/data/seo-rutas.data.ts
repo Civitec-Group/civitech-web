@@ -32,7 +32,7 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
     },
     '/domotica-informacion': {
         title: 'Qué se puede automatizar en una casa | Civitec Domótica',
-        description: 'Lo que hacemos en una vivienda, tema a tema: calefacción, persianas, luces, alarma, cámaras, placas solares, consumo y avisos de fuga. Cada tema con su página y su caso real.',
+        description: 'Lo que hacemos en una vivienda, tema a tema: calefacción, persianas, luces, alarma, cámaras, placas solares, consumo y fugas de agua. Cada uno con su página.',
         keywords: 'qué se puede automatizar en casa, soluciones de domótica, casa inteligente, automatizar vivienda',
         url: `${BASE}/domotica-informacion`,
         image: `${BASE}/assets/images/smart_home_control.webp`
@@ -59,7 +59,7 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
         image: `${BASE}/assets/casos/civitec-home-compartir.jpg`
     },
     '/proyectos': {
-        title: 'Casos reales: viviendas, lavanderías, trasteros y garajes | Civitec Domótica',
+        title: 'Casos reales: casas, lavanderías, trasteros y garajes | Civitec',
         description: 'Casos reales en viviendas, lavanderías, trasteros, talleres y garajes, con Civitec Home, KNX, Yubii Home, Delta Dore y Hikvision. Con fotos y paneles.',
         keywords: 'casos de domótica, instalaciones de domótica, domótica en viviendas, domótica en negocios, knx',
         url: `${BASE}/proyectos`,
@@ -74,14 +74,14 @@ export const SEO_RUTAS: { [ruta: string]: SeoConfig } = {
     },
     '/instaladores': {
         title: 'Partner de domótica para instaladores | Civitec Domótica',
-        description: 'Tú haces la obra o la instalación eléctrica y nosotros la domótica: propuesta, material, programación y puesta en marcha. Programa de partners de Civitec Domótica en Zaragoza.',
+        description: 'Tú haces la obra o la instalación eléctrica y nosotros la domótica: propuesta, material, programación y puesta en marcha. Trabajamos desde Zaragoza.',
         keywords: 'partner domótica, domótica para instaladores, domótica para reformistas, colaborador domótica zaragoza',
         url: `${BASE}/instaladores`,
-        image: `${BASE}/assets/images/partnership_collaboration.webp`
+        image: `${BASE}/assets/casos/knx-cuadro.webp`
     },
     '/empresas': {
         title: 'Domótica para empresas y negocios en Zaragoza | Civitec Domótica',
-        description: 'Control de acceso, cámaras, alarma, clima y luces para negocios en Zaragoza: lavanderías, trasteros, comunidades, gimnasios, tiendas, hoteles y clínicas. Todo desde el móvil.',
+        description: 'Control de acceso, cámaras, alarma, clima y luces para negocios en Zaragoza: lavanderías, trasteros, comunidades, gimnasios, tiendas, hoteles y clínicas.',
         keywords: 'domótica para empresas, domótica para negocios zaragoza, control de acceso empresas, cámaras para negocios, alarma para negocios',
         url: `${BASE}/empresas`,
         image: `${BASE}/assets/images/usecase-business.webp`
